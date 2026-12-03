@@ -170,18 +170,18 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Cloudflare Pages/D1 setup documentation.
 - [x] Create the production D1 database and record its ID in `wrangler.toml`.
 - [x] Apply the five application tables and indexes in the D1 SQL Console.
-- [ ] Confirm the existing Pages `DB` binding targets this exact D1 database.
-- [ ] Add the Google account as an OAuth test user (confirm in Audience).
-- [ ] Configure `GOOGLE_CLIENT_ID` and `SESSION_SECRET` in Cloudflare Pages.
+- [x] Confirm the Pages D1 binding is operational through live authenticated API and link creation tests.
+- [x] Complete Google sign-in successfully with the configured account.
+- [x] Configure `GOOGLE_CLIENT_ID` and `SESSION_SECRET` in Cloudflare Pages; live sign-in/session verified.
 - [x] Create Google Auth Platform project and configure app branding/audience for testing.
 - [x] Create Google OAuth Web Client and configure the Smolr Pages JavaScript origin.
 - [x] Add the Google OAuth Client ID to the dashboard source.
 - [x] Add `_routes.json` exclusions so static pages, dashboard assets and docs bypass Pages Functions.
-- [x] Move short-link redirects to the dedicated `/s/:slug` route to avoid collisions with root-level static pages (deployment verification pending).\n- [x] Update dashboard short-link display and API `short_url` responses to use `/s/:slug`.\n- [x] Remove the conflicting root-level `/:slug` Function route.
-- [ ] Verify Google sign-in and session lifecycle on the live site.
-- [ ] Verify link creation, custom aliases, redirect and click tracking end-to-end.
+- [x] Move short-link redirects to the dedicated `/s/:slug` route to avoid collisions with root-level static pages.\n- [x] Update dashboard short-link display and API `short_url` responses to use `/s/:slug`.\n- [x] Remove the conflicting root-level `/:slug` Function route.
+- [x] Verify Google sign-in and authenticated dashboard session on the live site.
+- [x] Verify link creation, custom alias, `/s/:slug` redirect and click tracking end-to-end (user confirmed redirect and click count).
 - [ ] Verify API key creation and authenticated API requests end-to-end.
-- [x] Add link editing, pausing, resuming, expiry updates and deletion controls in the dashboard (live verification pending).
+- [x] Implement dashboard controls for editing, pausing, resuming, expiry updates and deletion (production testing still pending).
 - [ ] Add QR record persistence from the QR Studio UI and dynamic QR workflows.
 - [ ] Add richer analytics and date/device/referrer reports.
 - [ ] Add API rate limiting, scopes, quotas, key revocation UI and usage reporting.
@@ -190,7 +190,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Deploy the link-management controls and test Edit, Pause, Resume, Expiry and Delete against the production D1 database. Then continue with QR record persistence and dynamic QR workflows. Existing saved links use the `/s/{slug}` format; root-style URLs are no longer handled. Do not add the OAuth client secret to the frontend or repository.
+**Resume here:** Wait for the latest deployment containing the link-management controls. Test Edit, Pause, Resume, Expiry and Delete against the production D1 database. Then continue with QR record persistence and dynamic QR workflows. Existing saved links use the `/s/{slug}` format; root-style URLs are no longer handled. Do not add the OAuth client secret to the frontend or repository.
 
 ### Progress log
 
