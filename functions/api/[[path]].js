@@ -148,9 +148,27 @@ export async function onRequest({ request, env }) {
       const body = await request.json().catch(() => ({}));
       if (body.destination_url !== undefined && !validDestination(body.destination_url)) return fail("Invalid destination URL.");
       if (body.slug !== undefined && !slugValid(body.slug)) return fail("Invalid alias.");
+      if (body.expires_at) {
+        const expiry = Date.parse(body.expires_at);
+        if (!Number.isFinite(expiry) || expiry <= Date.now()) return fail("Expiry must be a valid future date and time.");
+      }
       try {
-        await env.DB.prepare("UPDATE links SET destination_url=COALESCE(?, destination_url), slug=COALESCE(?, slug), title=COALESCE(?, title), is_active=COALESCE(?, is_active), updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=?")
-          .bind(body.destination_url ?? null, body.slug ?? null, body.title ?? null, body.is_active === undefined ? null : (body.is_active ? 1 : 0), link.id, user.id).run();
+        await env.DB.prepare(`UPDATE links SET
+          destination_url=CASE WHEN ? THEN ? ELSE destination_url END,
+          slug=CASE WHEN ? THEN ? ELSE slug END,
+          title=CASE WHEN ? THEN ? ELSE title END,
+          is_active=CASE WHEN ? THEN ? ELSE is_active END,
+          expires_at=CASE WHEN ? THEN ? ELSE expires_at END,
+          updated_at=CURRENT_TIMESTAMP
+          WHERE id=? AND user_id=?`)
+          .bind(
+            body.destination_url !== undefined ? 1 : 0, body.destination_url ?? null,
+            body.slug !== undefined ? 1 : 0, body.slug ?? null,
+            body.title !== undefined ? 1 : 0, body.title ?? null,
+            body.is_active !== undefined ? 1 : 0, body.is_active ? 1 : 0,
+            body.expires_at !== undefined ? 1 : 0, body.expires_at || null,
+            link.id, user.id
+          ).run();
       } catch { return fail("Alias is already in use."); }
       return json({ data: await env.DB.prepare("SELECT * FROM links WHERE id = ?").bind(link.id).first() });
     }
