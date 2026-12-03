@@ -136,7 +136,7 @@ After changing Pages Functions or bindings, wait for the Pages deployment to com
 3. Create an OAuth Client ID of type **Web application**.
 4. Add `https://smolr.pages.dev` to Authorized JavaScript origins.
 5. Add any custom production domain later when configured.
-6. Put the client ID in the `google-client-id` meta tag in `dashboard.html` and the Cloudflare Pages `GOOGLE_CLIENT_ID` secret.
+6. The Google Web OAuth Client ID is configured in the dashboard `google-client-id` meta tag and must also be configured as the Cloudflare Pages `GOOGLE_CLIENT_ID` secret.
 7. Never put the session secret in frontend code.
 
 The backend verifies the Google ID token audience and verified email before creating a session. For production launch, complete Google's consent-screen verification requirements applicable to the chosen scopes.
@@ -170,8 +170,11 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Create the production D1 database and record its ID in `wrangler.toml`.
 - [x] Apply the five application tables and indexes in the D1 SQL Console.
 - [ ] Confirm the existing Pages `DB` binding targets this exact D1 database.
+- [ ] Add the Google account as an OAuth test user (confirm in Audience).
 - [ ] Configure `GOOGLE_CLIENT_ID` and `SESSION_SECRET` in Cloudflare Pages.
-- [ ] Configure the Google OAuth Web client and authorized origins.
+- [x] Create Google Auth Platform project and configure app branding/audience for testing.
+- [x] Create Google OAuth Web Client and configure the Smolr Pages JavaScript origin.
+- [x] Add the Google OAuth Client ID to the dashboard source.
 - [ ] Verify Google sign-in and session lifecycle on the live site.
 - [ ] Verify link creation, custom aliases, redirect and click tracking end-to-end.
 - [ ] Verify API key creation and authenticated API requests end-to-end.
@@ -184,7 +187,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Confirm the existing Pages `DB` binding points to the D1 database whose ID is `2d42551c-3199-470b-8a77-4c990ca64993`. Then configure the Google OAuth Web client and the `GOOGLE_CLIENT_ID` and `SESSION_SECRET` runtime secrets. After deployment, test the API health endpoint and authentication before relying on the backend.
+**Resume here:** Configure the Cloudflare Pages `GOOGLE_CLIENT_ID` value using the OAuth Client ID created for the Smolr Google Cloud project, and create a strong `SESSION_SECRET` using Cloudflare's encrypted secret input. Verify the Pages `DB` binding targets D1 database ID `2d42551c-3199-470b-8a77-4c990ca64993`. Then deploy and test the health endpoint and Google sign-in. Do not add the OAuth client secret to the frontend or repository.
 
 ### Progress log
 
@@ -195,6 +198,7 @@ This section is the source of truth for project progress. Update it in the same 
 | Earlier | Backend foundation | Added to repository; requires Cloudflare configuration |
 | 2026-12-03 | D1 database created | Database ID added to `wrangler.toml` |
 | 2026-12-03 | D1 schema applied | Five application tables and indexes created; Pages binding target still needs confirmation |
+| 2026-12-03 | Google OAuth setup | Smolr Cloud project and Web Client created; Pages origin configured; Client ID added to dashboard source |
 
 ## Commit and progress-maintenance rule
 
