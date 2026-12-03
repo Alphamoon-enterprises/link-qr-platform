@@ -1,9 +1,10 @@
 export async function onRequest({ request, env, params, next }) {
+  const pathname = new URL(request.url).pathname;
   const slug = String(params.slug || "");
 
-  // Let Pages serve real static files (for example /dashboard.html) and
-  // reserve this handler for extension-free short-link slugs.
-  if (slug.includes(".") || !/^[a-zA-Z0-9_-]{3,40}$/.test(slug)) {
+  // Decide using the actual URL path, not only the route parameter: Pages may
+  // normalize route params for filenames. Static file paths must reach Assets.
+  if (pathname.includes(".") || pathname === "/" || !/^\/[a-zA-Z0-9_-]{3,40}\/?$/.test(pathname)) {
     return next();
   }
   if (!env.DB) {
