@@ -45,7 +45,7 @@ Request:
 
 Only `destination_url` is required. Custom aliases must be 3–40 characters using letters, numbers, hyphens or underscores. Destination URLs must use HTTP or HTTPS.
 
-Successful responses include the link record and `short_url`.
+Successful responses include the link record and `short_url` in the format `https://smolr.pages.dev/s/{slug}`.
 
 ## Browser/session endpoints
 
