@@ -175,6 +175,7 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Create Google Auth Platform project and configure app branding/audience for testing.
 - [x] Create Google OAuth Web Client and configure the Smolr Pages JavaScript origin.
 - [x] Add the Google OAuth Client ID to the dashboard source.
+- [x] Fix static asset routing so the short-link route passes file paths such as `dashboard.html` through to Pages assets.
 - [ ] Verify Google sign-in and session lifecycle on the live site.
 - [ ] Verify link creation, custom aliases, redirect and click tracking end-to-end.
 - [ ] Verify API key creation and authenticated API requests end-to-end.
@@ -187,7 +188,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Configure the Cloudflare Pages `GOOGLE_CLIENT_ID` value using the OAuth Client ID created for the Smolr Google Cloud project, and create a strong `SESSION_SECRET` using Cloudflare's encrypted secret input. Verify the Pages `DB` binding targets D1 database ID `2d42551c-3199-470b-8a77-4c990ca64993`. Then deploy and test the health endpoint and Google sign-in. Do not add the OAuth client secret to the frontend or repository.
+**Resume here:** Wait for the latest Pages deployment containing the static asset routing fix. Open `https://smolr.pages.dev/dashboard.html`, verify the Google sign-in UI loads, then test sign-in with the configured OAuth test user. If the dashboard still returns 404, inspect the Pages deployment status and build output. Do not add the OAuth client secret to the frontend or repository.
 
 ### Progress log
 
@@ -199,6 +200,7 @@ This section is the source of truth for project progress. Update it in the same 
 | 2026-12-03 | D1 database created | Database ID added to `wrangler.toml` |
 | 2026-12-03 | D1 schema applied | Five application tables and indexes created; Pages binding target still needs confirmation |
 | 2026-12-03 | Google OAuth setup | Smolr Cloud project and Web Client created; Pages origin configured; Client ID added to dashboard source |
+| 2026-12-03 | Dashboard 404 fix | Updated root slug Function to pass dotted static asset paths through to Pages assets; redeploy and verify dashboard URL |
 
 ## Commit and progress-maintenance rule
 
