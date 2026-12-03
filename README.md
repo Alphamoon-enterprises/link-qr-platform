@@ -181,7 +181,7 @@ This section is the source of truth for project progress. Update it in the same 
 - [ ] Verify Google sign-in and session lifecycle on the live site.
 - [ ] Verify link creation, custom aliases, redirect and click tracking end-to-end.
 - [ ] Verify API key creation and authenticated API requests end-to-end.
-- [ ] Add link editing, pausing, expiry validation and deletion UX.
+- [x] Add link editing, pausing, resuming, expiry updates and deletion controls in the dashboard (live verification pending).
 - [ ] Add QR record persistence from the QR Studio UI and dynamic QR workflows.
 - [ ] Add richer analytics and date/device/referrer reports.
 - [ ] Add API rate limiting, scopes, quotas, key revocation UI and usage reporting.
@@ -190,7 +190,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Wait for production deployment of the `/s/:slug` routing change (latest source commits begin `8b46888`, `5b445d8`, `a447e78`, `e100fec`, and `c70630b`). First verify `https://smolr.pages.dev/dashboard.html` loads. Then create a test short link in the dashboard and verify its `/s/{slug}` URL redirects and records a click. Existing saved links remain in D1, but their old root-style URLs (`/{slug}`) are no longer handled; share the new `/s/{slug}` format. Do not change authentication or add the OAuth client secret to the frontend or repository.
+**Resume here:** Deploy the link-management controls and test Edit, Pause, Resume, Expiry and Delete against the production D1 database. Then continue with QR record persistence and dynamic QR workflows. Existing saved links use the `/s/{slug}` format; root-style URLs are no longer handled. Do not add the OAuth client secret to the frontend or repository.
 
 ### Progress log
 
@@ -202,7 +202,7 @@ This section is the source of truth for project progress. Update it in the same 
 | 2026-12-03 | D1 database created | Database ID added to `wrangler.toml` |
 | 2026-12-03 | D1 schema applied | Five application tables and indexes created; Pages binding target still needs confirmation |
 | 2026-12-03 | Google OAuth setup | Smolr Cloud project and Web Client created; Pages origin configured; Client ID added to dashboard source |
-| 2026-12-03 | Dashboard routing follow-up | Root-level `/:slug` Function conflicted with static asset routing. Moved redirects to `/s/:slug`, updated dashboard/API URL generation, and removed the root catch-all; production verification pending |
+| 2026-12-03 | Dashboard routing follow-up | Root-level `/:slug` Function conflicted with static asset routing. Moved redirects to `/s/:slug`, updated dashboard/API URL generation, and removed the root catch-all; dashboard and short-link redirect manually verified by user |\n| 2026-12-03 | Link management | Added dashboard Edit, Pause/Resume and Delete controls, plus expiry editing support in the authenticated API; production verification pending |
 
 ## Commit and progress-maintenance rule
 
