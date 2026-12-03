@@ -3,7 +3,43 @@ async function api(path,options={}){const response=await fetch(path,{...options,
 function message(id,text,error=false){const el=$(id);el.textContent=text;el.style.color=error?"#c0392b":"#697386"}
 function renderGoogle(){const clientId=document.querySelector('meta[name="google-client-id"]').content;if(!clientId||clientId.startsWith("REPLACE_")){message("authMessage","Google sign-in needs a Google OAuth Web client ID configured in dashboard.html and Cloudflare.",true);return}const timer=setInterval(()=>{if(window.google?.accounts?.id){clearInterval(timer);google.accounts.id.initialize({client_id:clientId,callback:async response=>{try{const result=await api("/api/auth/google",{method:"POST",body:JSON.stringify({credential:response.credential})});currentUser=result.user;await showDashboard()}catch(e){message("authMessage",e.message,true)}}});google.accounts.id.renderButton($("googleButton"),{theme:"outline",size:"large",shape:"rectangular",text:"continue_with",width:300})}},150)}
 async function showDashboard(){ $("authCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("userLabel").textContent=currentUser.name+" · "+currentUser.email;await Promise.all([loadLinks(),loadKeys(),loadStats(),loadQrCount()])}
-async function loadLinks(){const result=await api("/api/links");const body=$("linksBody");body.innerHTML="";if(!result.data.length){body.innerHTML='<tr><td colspan="4">No links yet. Create your first one above.</td></tr>';return}for(const link of result.data){const row=document.createElement("tr");const short=document.createElement("a");short.href="/s/"+encodeURIComponent(link.slug);short.target="_blank";short.textContent=location.host+"/s/"+link.slug;const dest=document.createElement("span");dest.textContent=link.destination_url;dest.style.wordBreak="break-all";const cells=[short,dest,String(link.clicks||0),link.is_active?"Active":"Paused"];for(let i=0;i<cells.length;i++){const td=document.createElement("td");if(cells[i] instanceof Node)td.append(cells[i]);else td.textContent=cells[i];row.append(td)}body.append(row)}}
+async function loadLinks(){
+ const result=await api("/api/links");const body=$("linksBody");body.innerHTML="";
+ if(!result.data.length){body.innerHTML='<tr><td colspan="5">No links yet. Create your first one above.</td></tr>';return}
+ for(const link of result.data){
+  const row=document.createElement("tr");
+  const short=document.createElement("a");short.href="/s/"+encodeURIComponent(link.slug);short.target="_blank";short.rel="noopener";short.textContent=location.host+"/s/"+link.slug;
+  const dest=document.createElement("span");dest.textContent=link.destination_url;dest.style.wordBreak="break-all";
+  const cells=[short,dest,String(link.clicks||0),link.is_active?"Active":"Paused"];
+  for(const cell of cells){const td=document.createElement("td");if(cell instanceof Node)td.append(cell);else td.textContent=cell;row.append(td)}
+  const actions=document.createElement("td");actions.style.whiteSpace="nowrap";
+  const edit=document.createElement("button");edit.className="btn secondary";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>editLink(link));
+  const toggle=document.createElement("button");toggle.className="btn secondary";toggle.type="button";toggle.textContent=link.is_active?"Pause":"Resume";toggle.addEventListener("click",()=>toggleLink(link));
+  const remove=document.createElement("button");remove.className="btn secondary";remove.type="button";remove.textContent="Delete";remove.addEventListener("click",()=>deleteLink(link));
+  for(const button of [edit,toggle,remove]){button.style.padding="7px 9px";button.style.margin="2px";button.style.fontSize="12px";actions.append(button)}
+  row.append(actions);body.append(row);
+ }
+}
+async function editLink(link){
+ const destination=prompt("Destination URL:",link.destination_url);if(destination===null)return;
+ const slug=prompt("Custom alias (3–40 characters):",link.slug);if(slug===null)return;
+ const title=prompt("Link title (leave blank to clear):",link.title||"");if(title===null)return;
+ const currentExpiry=link.expires_at?new Date(link.expires_at).toISOString().slice(0,16):"";
+ const expiry=prompt("Expiry date/time in YYYY-MM-DDTHH:MM format. Leave blank for no expiry:",currentExpiry);if(expiry===null)return;
+ try{
+  await api("/api/links/"+encodeURIComponent(link.id),{method:"PATCH",body:JSON.stringify({destination_url:destination.trim(),slug:slug.trim(),title:title.trim(),expires_at:expiry.trim()?new Date(expiry).toISOString():null})});
+  await Promise.all([loadLinks(),loadStats()]);
+ }catch(e){alert(e.message)}
+}
+async function toggleLink(link){
+ try{await api("/api/links/"+encodeURIComponent(link.id),{method:"PATCH",body:JSON.stringify({is_active:!link.is_active})});await loadLinks()}
+ catch(e){alert(e.message)}
+}
+async function deleteLink(link){
+ if(!confirm("Delete the short link /s/"+link.slug+"? This cannot be undone."))return;
+ try{await api("/api/links/"+encodeURIComponent(link.id),{method:"DELETE"});await Promise.all([loadLinks(),loadStats()])}
+ catch(e){alert(e.message)}
+}
 async function loadStats(){try{const r=await api("/api/analytics/summary");$("linkCount").textContent=r.data.links||0;$("clickCount").textContent=r.data.clicks||0}catch{}}
 async function loadQrCount(){try{const r=await api("/api/qr");$("qrCount").textContent=r.data.length}catch{}}
 async function loadKeys(){const r=await api("/api/keys");$("keysList").innerHTML=r.data.map(k=>'<div class="key-row"><strong>'+escapeHtml(k.name)+'</strong> · '+escapeHtml(k.key_prefix)+'•••• · <span class="muted">Created '+new Date(k.created_at).toLocaleDateString()+'</span></div>').join("")||'<p class="muted tiny">No API keys created yet.</p>'}
