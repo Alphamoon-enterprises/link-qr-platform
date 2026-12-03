@@ -83,7 +83,7 @@ The current deployment is a static Pages site. The server-side functions become 
 ├── functions/
 │   ├── api/
 │   │   └── [[path]].js        # Auth, account, links, QR, keys and REST API
-│   └── [slug].js              # Short-link redirect handler
+│   └── s/\n│       └── [slug].js          # Short-link redirect handler at /s/:slug
 ├── _routes.json               # Pages Functions route exclusions for static assets
 ├── schema.sql                 # D1 database schema
 ├── wrangler.toml              # Pages/D1 configuration
@@ -177,7 +177,7 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Create Google OAuth Web Client and configure the Smolr Pages JavaScript origin.
 - [x] Add the Google OAuth Client ID to the dashboard source.
 - [x] Add `_routes.json` exclusions so static pages, dashboard assets and docs bypass Pages Functions.
-- [x] Pass non-slug paths through the short-link Function to Pages static asset serving using the actual request pathname (deployment verification pending).
+- [x] Move short-link redirects to the dedicated `/s/:slug` route to avoid collisions with root-level static pages (deployment verification pending).\n- [x] Update dashboard short-link display and API `short_url` responses to use `/s/:slug`.\n- [x] Remove the conflicting root-level `/:slug` Function route.
 - [ ] Verify Google sign-in and session lifecycle on the live site.
 - [ ] Verify link creation, custom aliases, redirect and click tracking end-to-end.
 - [ ] Verify API key creation and authenticated API requests end-to-end.
@@ -190,7 +190,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Wait for production deployment of commit `31b5d33` (pathname-based static asset pass-through). Then test `https://smolr.pages.dev/dashboard.html?check=1`. If it still returns the short-link unavailable response, inspect Pages asset upload/build output and consider moving short links under a dedicated `/s/:slug` route to avoid root-level asset collisions. Do not change authentication or add the OAuth client secret to the frontend or repository.
+**Resume here:** Wait for production deployment of the `/s/:slug` routing change (latest source commits begin `8b46888`, `5b445d8`, `a447e78`, `e100fec`, and `c70630b`). First verify `https://smolr.pages.dev/dashboard.html` loads. Then create a test short link in the dashboard and verify its `/s/{slug}` URL redirects and records a click. Existing saved links remain in D1, but their old root-style URLs (`/{slug}`) are no longer handled; share the new `/s/{slug}` format. Do not change authentication or add the OAuth client secret to the frontend or repository.
 
 ### Progress log
 
@@ -202,7 +202,7 @@ This section is the source of truth for project progress. Update it in the same 
 | 2026-12-03 | D1 database created | Database ID added to `wrangler.toml` |
 | 2026-12-03 | D1 schema applied | Five application tables and indexes created; Pages binding target still needs confirmation |
 | 2026-12-03 | Google OAuth setup | Smolr Cloud project and Web Client created; Pages origin configured; Client ID added to dashboard source |
-| 2026-12-03 | Dashboard routing follow-up | Added `_routes.json` exclusions, restored `next()` pass-through, and changed the guard to inspect the actual request pathname; production verification pending |
+| 2026-12-03 | Dashboard routing follow-up | Root-level `/:slug` Function conflicted with static asset routing. Moved redirects to `/s/:slug`, updated dashboard/API URL generation, and removed the root catch-all; production verification pending |
 
 ## Commit and progress-maintenance rule
 
