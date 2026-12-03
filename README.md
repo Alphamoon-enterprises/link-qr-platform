@@ -84,6 +84,7 @@ The current deployment is a static Pages site. The server-side functions become 
 │   ├── api/
 │   │   └── [[path]].js        # Auth, account, links, QR, keys and REST API
 │   └── [slug].js              # Short-link redirect handler
+├── _routes.json               # Pages Functions route exclusions for static assets
 ├── schema.sql                 # D1 database schema
 ├── wrangler.toml              # Pages/D1 configuration
 ├── docs/
@@ -175,7 +176,8 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Create Google Auth Platform project and configure app branding/audience for testing.
 - [x] Create Google OAuth Web Client and configure the Smolr Pages JavaScript origin.
 - [x] Add the Google OAuth Client ID to the dashboard source.
-- [x] Fix static asset routing so the short-link route passes file paths such as `dashboard.html` through to Pages assets.
+- [x] Add `_routes.json` exclusions so static pages, dashboard assets and docs bypass Pages Functions.
+- [x] Simplify the short-link handler to process only function-routed slug requests (deployment verification pending).
 - [ ] Verify Google sign-in and session lifecycle on the live site.
 - [ ] Verify link creation, custom aliases, redirect and click tracking end-to-end.
 - [ ] Verify API key creation and authenticated API requests end-to-end.
@@ -200,7 +202,7 @@ This section is the source of truth for project progress. Update it in the same 
 | 2026-12-03 | D1 database created | Database ID added to `wrangler.toml` |
 | 2026-12-03 | D1 schema applied | Five application tables and indexes created; Pages binding target still needs confirmation |
 | 2026-12-03 | Google OAuth setup | Smolr Cloud project and Web Client created; Pages origin configured; Client ID added to dashboard source |
-| 2026-12-03 | Dashboard routing follow-up | Added pathname-based static asset bypass to prevent route-param extension normalization from treating dashboard files as slugs; production verification pending |
+| 2026-12-03 | Dashboard routing follow-up | Added `_routes.json` exclusions for static assets and removed the unreliable `next()` fallback from the slug route; production verification pending |
 
 ## Commit and progress-maintenance rule
 
