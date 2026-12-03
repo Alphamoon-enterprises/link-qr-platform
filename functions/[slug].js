@@ -1,17 +1,8 @@
-export async function onRequest({ request, env, params, next }) {
-  const pathname = new URL(request.url).pathname;
+export async function onRequest({ request, env, params }) {
   const slug = String(params.slug || "");
 
-  // Static Pages assets must never be interpreted as short-link slugs.
-  // Check the URL path itself because route params may omit file extensions.
-  if (
-    pathname === "/" ||
-    /\.(?:html|css|js|json|svg|png|jpe?g|webp|ico|woff2?|txt|md)$/i.test(pathname) ||
-    pathname.startsWith("/docs/")
-  ) {
-    return next();
-  }
-
+  // Static assets are excluded from Functions by the root _routes.json.
+  // This handler only resolves extension-free short-link slugs.
   if (!env.DB || !/^[a-zA-Z0-9_-]{3,40}$/.test(slug)) {
     return new Response("Not found", { status: 404 });
   }
