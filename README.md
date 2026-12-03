@@ -1,39 +1,208 @@
 # Smolr
 
-A minimal URL-shortening and QR platform by Alpha Moon Enterprises.
+**Make links smaller. Make impact bigger.**
 
-## Current build
+Smolr is a link-management and QR platform by **Alpha Moon Enterprises**. It brings short links, QR codes, link analytics and developer API access into one clean workspace.
 
-- Responsive, mobile-first landing page
-- Inter typography and the approved Smolr colour system
-- Light/dark theme toggle
-- Browser-based QR generation and PNG download
-- URL shortener interface preview (live redirects are not active until the Worker API is deployed)
-- Alpha Moon attribution and parent-site link
+- Production site: https://smolr.pages.dev
+- Parent brand: https://alpha-moon.pages.dev
+- Repository: https://github.com/Alphamoon-enterprises/link-qr-platform
 
-## Deploy to Cloudflare Pages
+© 2026 Alphamoon Enterprises. All rights reserved.
 
-This is currently a static HTML frontend.
+---
 
-1. Create a Cloudflare Pages project connected to this repository.
-2. Select the `main` branch.
-3. Framework preset: **None**.
-4. Build command: leave blank.
-5. Build output directory: `/`.
-6. Deploy.
+## Product overview
 
-Target project name: `smolr` (for `smolr.pages.dev`).
+Smolr is planned as a multi-user SaaS platform with a responsive public site, authenticated workspace and REST API.
 
-## Next implementation phase
+### 1. URL shortener
+- Shorten long HTTP/HTTPS URLs.
+- Generate random short codes.
+- Support user-selected custom aliases.
+- Edit destinations and titles.
+- Pause, resume and delete links.
+- Optional expiration dates.
+- Redirect visitors and record click events.
 
-The live shortening and management features require a Cloudflare Worker API and D1 database. Do not treat the front-end preview slug as a working redirect.
+### 2. QR Studio
+- Generate QR codes for URLs and text.
+- Download QR images.
+- Associate saved QR records with a user and optionally a short link.
+- Planned customization: foreground/background colours, logo, eyes, error correction and SVG/PNG exports.
+- Planned dynamic QR codes that resolve through a Smolr short link so the destination can be changed later.
 
-Planned backend:
-- Create, resolve, edit and delete short links
-- Custom aliases and expiry options
-- Click event collection and analytics
-- Dynamic QR destinations and saved QR management
-- Authentication and user dashboard
+### 3. Dashboard and accounts
+- Google sign-in using Google Identity Services.
+- Secure, signed, HttpOnly session cookie.
+- User profile and personal workspace.
+- Manage links, QR records and developer API keys.
+- Account-level link and click summaries.
+
+### 4. Analytics
+- Record redirect events.
+- Store timestamp, referrer, country and coarse device category.
+- Show click totals in the dashboard.
+- Planned: date ranges, unique visitors, top links, device breakdown, country breakdown, referrer breakdown and export.
+
+### 5. Developer API
+- REST API with user-owned API keys.
+- Bearer-token authentication.
+- Create and list short links.
+- Planned: update/delete links, QR endpoints, analytics endpoints, webhooks, scopes, quotas, rate limits and versioned API documentation.
+
+### 6. Billing
+Payment gateway and paid subscription activation are deliberately **on hold** until GST registration and business/payment prerequisites are ready. The application should remain useful without payment integration. Do not add payment secrets or enable paid checkout until explicitly resumed.
+
+---
+
+## Technology
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, vanilla JavaScript |
+| Hosting | Cloudflare Pages |
+| Server-side endpoints | Cloudflare Pages Functions |
+| Database | Cloudflare D1 (SQLite) |
+| Authentication | Google Identity Services + server-verified ID token |
+| Sessions | HMAC-signed HttpOnly cookie |
+| Developer API | REST + hashed Bearer API keys |
+| QR generation | Browser-side QR library initially |
+| Analytics | D1 click-event records initially |
+
+The current deployment is a static Pages site. The server-side functions become active after the D1 database is created and bound to the Pages project.
+
+## Repository structure
+
+```text
+.
+├── index.html                 # Public landing page and QR generator
+├── dashboard.html             # Google sign-in and user workspace
+├── app.css                    # Dashboard styles
+├── app.js                     # Dashboard client logic
+├── functions/
+│   ├── api/
+│   │   └── [[path]].js        # Auth, account, links, QR, keys and REST API
+│   └── [slug].js              # Short-link redirect handler
+├── schema.sql                 # D1 database schema
+├── wrangler.toml              # Pages/D1 configuration template
+├── docs/
+│   └── API.md                 # Developer API reference
+├── _headers                   # Static security headers
+└── README.md                  # Product specification and living progress
+```
+
+## Local development
+
+Requirements: Node.js and Wrangler CLI.
+
+1. Install Wrangler: `npm install --save-dev wrangler`.
+2. Create a D1 database: `npx wrangler d1 create smolr-db`.
+3. Put the returned database ID into `wrangler.toml`.
+4. Apply the schema: `npx wrangler d1 execute smolr-db --file=./schema.sql --remote`.
+5. Set local secrets in `.dev.vars` (never commit this file):
+
+```dotenv
+GOOGLE_CLIENT_ID=your-google-oauth-web-client-id
+SESSION_SECRET=replace-with-a-long-random-secret
+```
+
+6. Run locally with Pages Functions: `npx wrangler pages dev .`.
+
+## Cloudflare Pages setup
+
+Project: `smolr`  
+Production branch: `main`  
+Framework preset: None  
+Build command: leave blank  
+Build output directory: `.`
+
+Configure the D1 binding in Pages project settings:
+- Variable name: `DB`
+- Database: `smolr-db`
+
+Configure production environment variables/secrets:
+- `GOOGLE_CLIENT_ID`: Google OAuth Web application client ID.
+- `SESSION_SECRET`: long random secret (use a secret, not a plain variable).
+
+After changing Pages Functions or bindings, wait for the Pages deployment to complete and test `GET /api/health`.
+
+### Google OAuth setup
+
+1. Create/select a project in Google Cloud Console.
+2. Configure the OAuth consent screen and add authorized test users while in testing.
+3. Create an OAuth Client ID of type **Web application**.
+4. Add `https://smolr.pages.dev` to Authorized JavaScript origins.
+5. Add any custom production domain later when configured.
+6. Put the client ID in the `google-client-id` meta tag in `dashboard.html` and the Cloudflare Pages `GOOGLE_CLIENT_ID` secret.
+7. Never put the session secret in frontend code.
+
+The backend verifies the Google ID token audience and verified email before creating a session. For production launch, complete Google's consent-screen verification requirements applicable to the chosen scopes.
+
+## API authentication and security
+
+- Browser dashboard requests use the HttpOnly session cookie.
+- External server-to-server API requests use a Bearer API key.
+- Only a hash of each API key is stored in D1; the raw key is shown once.
+- Keep API keys on trusted servers. Never embed secret keys in websites or apps distributed to users.
+- Session signing depends on `SESSION_SECRET`.
+- Do not commit `.dev.vars`, secrets, OAuth client secrets or raw API keys.
+- Add rate limiting, abuse controls, API quotas, security review and privacy disclosures before broad public launch.
+
+## Living project tracker
+
+This section is the source of truth for project progress. Update it in the same commit whenever implementation status changes. Every future code commit should include a matching README tracker update and a short entry in the progress log.
+
+### Current status
+
+- [x] Initial Smolr landing page and visual identity.
+- [x] Responsive layout and light/dark theme toggle.
+- [x] Browser QR generation and PNG download.
+- [x] Link-to-QR handoff in the landing-page demo.
+- [x] D1 schema for users, links, click events, QR records and API keys.
+- [x] Pages Functions foundation for Google sign-in, sessions, links, QR records, API keys and analytics summary.
+- [x] Short-link redirect handler with click-event recording.
+- [x] Dashboard starter with Google sign-in, link creation/listing and API key generation.
+- [x] Developer API reference (initial v1).
+- [x] Cloudflare Pages/D1 setup documentation.
+- [ ] Create the production D1 database and bind it as `DB`.
+- [ ] Configure `GOOGLE_CLIENT_ID` and `SESSION_SECRET` in Cloudflare Pages.
+- [ ] Configure the Google OAuth Web client and authorized origins.
+- [ ] Apply `schema.sql` to the production D1 database.
+- [ ] Verify Google sign-in and session lifecycle on the live site.
+- [ ] Verify link creation, custom aliases, redirect and click tracking end-to-end.
+- [ ] Verify API key creation and authenticated API requests end-to-end.
+- [ ] Add link editing, pausing, expiry validation and deletion UX.
+- [ ] Add QR record persistence from the QR Studio UI and dynamic QR workflows.
+- [ ] Add richer analytics and date/device/referrer reports.
+- [ ] Add API rate limiting, scopes, quotas, key revocation UI and usage reporting.
+- [ ] Add automated tests, validation, security review and privacy/terms pages.
+- [ ] Add payment gateway and subscription billing (ON HOLD pending GST readiness).
+
+### Next action / resume point
+
+**Resume here:** Configure Cloudflare D1 and Google OAuth for the Pages Functions foundation. The code is committed, but the backend is not live until the Cloudflare bindings, secrets and schema are configured. After configuration, test authentication and the link/API flows before expanding features.
+
+### Progress log
+
+| Milestone | Result |
+|---|---|
+| Initial frontend | Published at smolr.pages.dev |
+| Mobile QR and theme refinements | Committed |
+| Backend foundation | Added to repository; requires Cloudflare configuration |
+
+## Commit and progress-maintenance rule
+
+For every future implementation commit:
+1. Update the relevant source files.
+2. Update the checklist above (check completed items; add new work if needed).
+3. Update the **Next action / resume point** to the next unfinished task.
+4. Add a dated entry to the progress log.
+5. Include the README update in the same commit as the code change.
+
+Do not mark an item complete merely because code exists; mark it complete only after the feature has been configured and verified in the target environment.
+
+---
 
 ## Brand system
 
@@ -43,5 +212,4 @@ Planned backend:
 - Ghost Grey: `#F2F3F6`
 - Obsidian: `#191D25`
 - Typeface: Inter
-
-© 2026 Alphamoon Enterprises. All rights reserved.
+- UI principle: minimal, modern, mobile-first, purposeful spacing and restrained curves.
