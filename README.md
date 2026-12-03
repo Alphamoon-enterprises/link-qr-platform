@@ -188,7 +188,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Wait for the latest Pages deployment containing the static asset routing fix. Open `https://smolr.pages.dev/dashboard.html`, verify the Google sign-in UI loads, then test sign-in with the configured OAuth test user. If the dashboard still returns 404, inspect the Pages deployment status and build output. Do not add the OAuth client secret to the frontend or repository.
+**Resume here:** Wait for production deployment of commit `b1d1a62` (static asset path guard). Then open `https://smolr.pages.dev/dashboard.html` directly and verify the dashboard loads. If it still shows the redirect-handler message, inspect Pages Functions routing/asset precedence and deployment build output before changing authentication. Do not add the OAuth client secret to the frontend or repository.
 
 ### Progress log
 
@@ -200,7 +200,7 @@ This section is the source of truth for project progress. Update it in the same 
 | 2026-12-03 | D1 database created | Database ID added to `wrangler.toml` |
 | 2026-12-03 | D1 schema applied | Five application tables and indexes created; Pages binding target still needs confirmation |
 | 2026-12-03 | Google OAuth setup | Smolr Cloud project and Web Client created; Pages origin configured; Client ID added to dashboard source |
-| 2026-12-03 | Dashboard 404 fix | Updated root slug Function to pass dotted static asset paths through to Pages assets; redeploy and verify dashboard URL |
+| 2026-12-03 | Dashboard routing follow-up | Added pathname-based static asset bypass to prevent route-param extension normalization from treating dashboard files as slugs; production verification pending |
 
 ## Commit and progress-maintenance rule
 
