@@ -70,7 +70,7 @@ Payment gateway and paid subscription activation are deliberately **on hold** un
 | QR generation | Browser-side QR library initially |
 | Analytics | D1 click-event records initially |
 
-The current deployment is a static Pages site. The server-side functions become active after the D1 database is bound to the Pages project and the required secrets/schema are configured.
+The current deployment is a static Pages site. The server-side functions become active after the D1 database binding and required secrets are configured.
 
 ## Repository structure
 
@@ -121,7 +121,7 @@ Configure the D1 binding in Pages project settings:
 - Variable name: `DB`
 - Database: `smolr-db`
 
-The D1 database has been created and its ID is now recorded in `wrangler.toml`. The Pages project still needs the runtime binding configured.
+The D1 database has been created, its ID is recorded in `wrangler.toml`, and the five application tables have been created in its SQL Console. Confirm that the existing Pages `DB` binding points to this exact D1 database before relying on the live Functions.
 
 Configure production environment variables/secrets:
 - `GOOGLE_CLIENT_ID`: Google OAuth Web application client ID.
@@ -168,10 +168,10 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Developer API reference (initial v1).
 - [x] Cloudflare Pages/D1 setup documentation.
 - [x] Create the production D1 database and record its ID in `wrangler.toml`.
-- [ ] Bind the production D1 database to the Cloudflare Pages project as `DB`.
+- [x] Apply the five application tables and indexes in the D1 SQL Console.
+- [ ] Confirm the existing Pages `DB` binding targets this exact D1 database.
 - [ ] Configure `GOOGLE_CLIENT_ID` and `SESSION_SECRET` in Cloudflare Pages.
 - [ ] Configure the Google OAuth Web client and authorized origins.
-- [ ] Apply `schema.sql` to the production D1 database.
 - [ ] Verify Google sign-in and session lifecycle on the live site.
 - [ ] Verify link creation, custom aliases, redirect and click tracking end-to-end.
 - [ ] Verify API key creation and authenticated API requests end-to-end.
@@ -184,16 +184,17 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Bind the existing `smolr-db` database to the Cloudflare Pages project using the binding name `DB`. Then apply `schema.sql` to that database. After the binding and schema are in place, configure Google OAuth and the two runtime secrets before testing the backend.
+**Resume here:** Confirm the existing Pages `DB` binding points to the D1 database whose ID is `2d42551c-3199-470b-8a77-4c990ca64993`. Then configure the Google OAuth Web client and the `GOOGLE_CLIENT_ID` and `SESSION_SECRET` runtime secrets. After deployment, test the API health endpoint and authentication before relying on the backend.
 
 ### Progress log
 
 | Date | Milestone | Result |
 |---|---|---|
-| Initial frontend | Published at smolr.pages.dev |
-| Mobile QR and theme refinements | Committed |
-| Backend foundation | Added to repository; requires Cloudflare configuration |
-| 2026-12-03 | D1 database created | Database ID added to `wrangler.toml`; Pages runtime binding and schema application remain pending |
+| Earlier | Initial frontend | Published at smolr.pages.dev |
+| Earlier | Mobile QR and theme refinements | Committed |
+| Earlier | Backend foundation | Added to repository; requires Cloudflare configuration |
+| 2026-12-03 | D1 database created | Database ID added to `wrangler.toml` |
+| 2026-12-03 | D1 schema applied | Five application tables and indexes created; Pages binding target still needs confirmation |
 
 ## Commit and progress-maintenance rule
 
