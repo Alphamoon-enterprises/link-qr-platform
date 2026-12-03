@@ -83,7 +83,8 @@ The current deployment is a static Pages site. The server-side functions become 
 ├── functions/
 │   ├── api/
 │   │   └── [[path]].js        # Auth, account, links, QR, keys and REST API
-│   └── s/\n│       └── [slug].js          # Short-link redirect handler at /s/:slug
+│   └── s/
+│       └── [slug].js          # Short-link redirect handler at /s/:slug
 ├── _routes.json               # Pages Functions route exclusions for static assets
 ├── schema.sql                 # D1 database schema
 ├── wrangler.toml              # Pages/D1 configuration
@@ -177,7 +178,9 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Create Google OAuth Web Client and configure the Smolr Pages JavaScript origin.
 - [x] Add the Google OAuth Client ID to the dashboard source.
 - [x] Add `_routes.json` exclusions so static pages, dashboard assets and docs bypass Pages Functions.
-- [x] Move short-link redirects to the dedicated `/s/:slug` route to avoid collisions with root-level static pages.\n- [x] Update dashboard short-link display and API `short_url` responses to use `/s/:slug`.\n- [x] Remove the conflicting root-level `/:slug` Function route.
+- [x] Move short-link redirects to the dedicated `/s/:slug` route to avoid collisions with root-level static pages.
+- [x] Update dashboard short-link display and API `short_url` responses to use `/s/:slug`.
+- [x] Remove the conflicting root-level `/:slug` Function route.
 - [x] Verify Google sign-in and authenticated dashboard session on the live site.
 - [x] Verify link creation, custom alias, `/s/:slug` redirect and click tracking end-to-end (user confirmed redirect and click count).
 - [ ] Verify API key creation and authenticated API requests end-to-end.
@@ -202,7 +205,8 @@ This section is the source of truth for project progress. Update it in the same 
 | 2026-12-03 | D1 database created | Database ID added to `wrangler.toml` |
 | 2026-12-03 | D1 schema applied | Five application tables and indexes created; live authenticated API and link creation confirmed the Pages binding works |
 | 2026-12-03 | Google OAuth setup | Smolr Cloud project and Web Client created; Pages origin configured; Client ID added to dashboard source |
-| 2026-12-03 | Dashboard routing follow-up | Root-level `/:slug` Function conflicted with static asset routing. Moved redirects to `/s/:slug`, updated dashboard/API URL generation, and removed the root catch-all; dashboard and short-link redirect manually verified by user |\n| 2026-12-03 | Link management | Added dashboard Edit, Pause/Resume and Delete controls, plus expiry editing support in the authenticated API; production verification pending |
+| 2026-12-03 | Dashboard routing follow-up | Root-level `/:slug` Function conflicted with static asset routing. Moved redirects to `/s/:slug`, updated dashboard/API URL generation, and removed the root catch-all; dashboard and short-link redirect manually verified by user |
+| 2026-12-03 | Link management | Added dashboard Edit, Pause/Resume and Delete controls, plus expiry editing support in the authenticated API; production verification pending |
 
 ## Commit and progress-maintenance rule
 
