@@ -96,7 +96,7 @@ async function apiV1(request, env, path) {
     const body = await request.json().catch(() => ({}));
     try {
       const link = await createLink(user.id, body, env);
-      return json({ data: { ...link, short_url: new URL("/" + link.slug, request.url).toString() } }, 201);
+      return json({ data: { ...link, short_url: new URL("/s/" + link.slug, request.url).toString() } }, 201);
     } catch (e) { return fail(e.message); }
   }
   return fail("API endpoint not found.", 404);
