@@ -177,7 +177,7 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Create Google OAuth Web Client and configure the Smolr Pages JavaScript origin.
 - [x] Add the Google OAuth Client ID to the dashboard source.
 - [x] Add `_routes.json` exclusions so static pages, dashboard assets and docs bypass Pages Functions.
-- [x] Pass non-slug paths through the short-link Function to Pages static asset serving (deployment verification pending).
+- [x] Pass non-slug paths through the short-link Function to Pages static asset serving using the actual request pathname (deployment verification pending).
 - [ ] Verify Google sign-in and session lifecycle on the live site.
 - [ ] Verify link creation, custom aliases, redirect and click tracking end-to-end.
 - [ ] Verify API key creation and authenticated API requests end-to-end.
@@ -190,7 +190,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Wait for production deployment of commit `972116e` (pass-through for non-slug paths). Then open `https://smolr.pages.dev/dashboard.html` directly and verify the dashboard loads. If it still returns 404, inspect the deployed static asset list/build output and Pages asset configuration. Do not change authentication or add the OAuth client secret to the frontend or repository.
+**Resume here:** Wait for production deployment of commit `31b5d33` (pathname-based static asset pass-through). Then test `https://smolr.pages.dev/dashboard.html?check=1`. If it still returns the short-link unavailable response, inspect Pages asset upload/build output and consider moving short links under a dedicated `/s/:slug` route to avoid root-level asset collisions. Do not change authentication or add the OAuth client secret to the frontend or repository.
 
 ### Progress log
 
@@ -202,7 +202,7 @@ This section is the source of truth for project progress. Update it in the same 
 | 2026-12-03 | D1 database created | Database ID added to `wrangler.toml` |
 | 2026-12-03 | D1 schema applied | Five application tables and indexes created; Pages binding target still needs confirmation |
 | 2026-12-03 | Google OAuth setup | Smolr Cloud project and Web Client created; Pages origin configured; Client ID added to dashboard source |
-| 2026-12-03 | Dashboard routing follow-up | Added `_routes.json` exclusions, then restored a `next()` pass-through for non-slug paths so Pages can serve static assets; production verification pending |
+| 2026-12-03 | Dashboard routing follow-up | Added `_routes.json` exclusions, restored `next()` pass-through, and changed the guard to inspect the actual request pathname; production verification pending |
 
 ## Commit and progress-maintenance rule
 
