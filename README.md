@@ -200,7 +200,7 @@ This section is the source of truth for project progress. Update it in the same 
 | Earlier | Mobile QR and theme refinements | Committed |
 | Earlier | Backend foundation | Added to repository; requires Cloudflare configuration |
 | 2026-12-03 | D1 database created | Database ID added to `wrangler.toml` |
-| 2026-12-03 | D1 schema applied | Five application tables and indexes created; Pages binding target still needs confirmation |
+| 2026-12-03 | D1 schema applied | Five application tables and indexes created; live authenticated API and link creation confirmed the Pages binding works |
 | 2026-12-03 | Google OAuth setup | Smolr Cloud project and Web Client created; Pages origin configured; Client ID added to dashboard source |
 | 2026-12-03 | Dashboard routing follow-up | Root-level `/:slug` Function conflicted with static asset routing. Moved redirects to `/s/:slug`, updated dashboard/API URL generation, and removed the root catch-all; dashboard and short-link redirect manually verified by user |\n| 2026-12-03 | Link management | Added dashboard Edit, Pause/Resume and Delete controls, plus expiry editing support in the authenticated API; production verification pending |
 
