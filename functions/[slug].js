@@ -1,9 +1,12 @@
-export async function onRequest({ request, env, params }) {
+export async function onRequest({ request, env, params, next }) {
   const slug = String(params.slug || "");
 
-  // Static assets are excluded from Functions by the root _routes.json.
-  // This handler only resolves extension-free short-link slugs.
-  if (!env.DB || !/^[a-zA-Z0-9_-]{3,40}$/.test(slug)) {
+  // Let Pages serve real static files (for example /dashboard.html) and
+  // reserve this handler for extension-free short-link slugs.
+  if (slug.includes(".") || !/^[a-zA-Z0-9_-]{3,40}$/.test(slug)) {
+    return next();
+  }
+  if (!env.DB) {
     return new Response("Not found", { status: 404 });
   }
 
