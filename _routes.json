@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/",
+    "/index.html",
+    "/dashboard.html",
+    "/app.css",
+    "/app.js",
+    "/docs/*",
+    "/assets/*",
+    "/*.png",
+    "/*.jpg",
+    "/*.jpeg",
+    "/*.svg",
+    "/*.webp",
+    "/*.ico",
+    "/*.txt",
+    "/*.xml",
+    "/*.json",
+    "/*.woff",
+    "/*.woff2"
+  ]
+}
