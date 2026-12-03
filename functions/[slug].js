@@ -1,5 +1,8 @@
-export async function onRequest({ request, env, params }) {
+export async function onRequest({ request, env, params, next }) {
   const slug = String(params.slug || "");
+  // Let Pages serve real static files such as dashboard.html, app.css and app.js.
+  // This route is only for extension-free short-link slugs.
+  if (slug.includes(".")) return next();
   if (!env.DB || !/^[a-zA-Z0-9_-]{3,40}$/.test(slug)) return new Response("Not found", { status: 404 });
   const link = await env.DB.prepare("SELECT id, destination_url, is_active, expires_at FROM links WHERE slug = ?").bind(slug).first();
   if (!link || !link.is_active || (link.expires_at && Date.parse(link.expires_at) <= Date.now())) {
