@@ -137,7 +137,7 @@ export async function onRequest({ request, env }) {
   }
   if (path === "/api/links" && request.method === "POST") {
     const body = await request.json().catch(() => ({}));
-    try { const link = await createLink(user.id, body, env); return json({ data: link }, 201); }
+    try { const link = await createLink(user.id, body, env); const short_url = new URL("/s/" + encodeURIComponent(link.slug), request.url).toString(); return json({ data: { ...link, short_url } }, 201); }
     catch (e) { return fail(e.message); }
   }
   const linkMatch = path.match(/^\/api\/links\/([a-f0-9]+)$/);
