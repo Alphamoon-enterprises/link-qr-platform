@@ -169,6 +169,9 @@ The current deployment is a static Pages site. The server-side functions become 
 ├── _routes.json               # Pages Functions route exclusions for static assets
 ├── schema.sql                 # D1 database schema
 ├── wrangler.toml              # Pages/D1 configuration
+├── terms.html                 # Terms of Service draft
+├── privacy.html               # Privacy Policy draft
+├── acceptable-use.html        # Acceptable Use Policy draft
 ├── docs/
 │   └── API.md                 # Developer API reference
 ├── _headers                   # Static security headers
