@@ -162,7 +162,7 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Initial Smolr landing page and visual identity.
 - [x] Responsive layout and light/dark theme toggle.
 - [x] Browser QR generation and PNG download.
-- [x] Homepage Quick Link now creates real links through the authenticated API and displays the canonical `/s/:slug` URL.
+- [x] Homepage Quick Link creates real links through the authenticated API and displays the canonical `/s/:slug` URL; signed-out visitors are redirected to the dedicated account creation page.
 - [x] Homepage copy action copies the saved short URL; QR handoff encodes the live short URL.
 - [x] D1 schema for users, links, click events, QR records and API keys.
 - [x] Pages Functions foundation for Google sign-in, sessions, links, QR records, API keys and analytics summary.
@@ -195,7 +195,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** After the homepage update deploys, test Quick Link while signed in: create a URL, confirm the result uses `/s/{slug}`, open it and confirm redirect/click tracking, then test the homepage QR handoff. Also test the sign-in-required state when signed out. Next, verify dashboard Edit, Pause, Resume, Expiry and Delete against production D1, then continue with QR record persistence and dynamic QR workflows. Existing saved links use `/s/{slug}`; root-style URLs are no longer handled. Do not add the OAuth client secret to the frontend or repository.
+**Resume here:** After this authentication UX update deploys, test the homepage Quick Link while signed out: confirm it opens `/signup.html`, complete Google sign-up, and confirm the browser returns to the homepage Quick Link section. Test the signup and dashboard Google buttons at narrow mobile, tablet and desktop widths. Then create a link, confirm the result uses `/s/{slug}`, open it and confirm redirect/click tracking, and test the QR handoff. Next, verify dashboard Edit, Pause, Resume, Expiry and Delete against production D1, then continue with QR record persistence and dynamic QR workflows. Existing saved links use `/s/{slug}`; root-style URLs are no longer handled. Do not add the OAuth client secret to the frontend or repository.
 
 ### Progress log
 
@@ -210,6 +210,7 @@ This section is the source of truth for project progress. Update it in the same 
 | 2026-12-03 | Dashboard routing follow-up | Root-level `/:slug` Function conflicted with static asset routing. Moved redirects to `/s/:slug`, updated dashboard/API URL generation, and removed the root catch-all; dashboard and short-link redirect manually verified by user |
 | 2026-12-03 | Link management | Added dashboard Edit, Pause/Resume and Delete controls, plus expiry editing support in the authenticated API; production verification pending |
 | 2026-12-05 | Homepage Quick Link | Replaced the fake demo slug with authenticated `/api/links` creation, canonical `/s/:slug` display/copy, and QR handoff using the live short URL; production verification pending |
+| 2026-12-05 | Authentication UX and responsive Google sign-in | Added a dedicated `/signup.html` page, redirected signed-out homepage link creation directly to signup, preserved return navigation to Quick Link after authentication, and made Google Identity Services buttons responsive to container width; live-device verification pending |
 
 ## Commit and progress-maintenance rule
 

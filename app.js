@@ -1,7 +1,29 @@
 const $=id=>document.getElementById(id);let currentUser=null;
 async function api(path,options={}){const response=await fetch(path,{...options,headers:{"content-type":"application/json",...(options.headers||{})},credentials:"same-origin"});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Request failed");return data}
 function message(id,text,error=false){const el=$(id);el.textContent=text;el.style.color=error?"#c0392b":"#697386"}
-function renderGoogle(){const clientId=document.querySelector('meta[name="google-client-id"]').content;if(!clientId||clientId.startsWith("REPLACE_")){message("authMessage","Google sign-in needs a Google OAuth Web client ID configured in dashboard.html and Cloudflare.",true);return}const timer=setInterval(()=>{if(window.google?.accounts?.id){clearInterval(timer);google.accounts.id.initialize({client_id:clientId,callback:async response=>{try{const result=await api("/api/auth/google",{method:"POST",body:JSON.stringify({credential:response.credential})});currentUser=result.user;await showDashboard()}catch(e){message("authMessage",e.message,true)}}});google.accounts.id.renderButton($("googleButton"),{theme:"outline",size:"large",shape:"rectangular",text:"continue_with",width:300})}},150)}
+function renderGoogle(){
+ const clientId=document.querySelector('meta[name="google-client-id"]').content;
+ if(!clientId||clientId.startsWith("REPLACE_")){message("authMessage","Google sign-in needs a Google OAuth Web client ID configured in dashboard.html and Cloudflare.",true);return}
+ const timer=setInterval(()=>{
+  if(!window.google?.accounts?.id)return;
+  clearInterval(timer);
+  google.accounts.id.initialize({client_id:clientId,callback:async response=>{
+   try{const result=await api("/api/auth/google",{method:"POST",body:JSON.stringify({credential:response.credential})});currentUser=result.user;await showDashboard()}
+   catch(e){message("authMessage",e.message,true)}
+  }});
+  let renderedWidth=0;
+  const mountButton=()=>{
+   const available=Math.floor($("googleButton").getBoundingClientRect().width);
+   if(!available||available===renderedWidth)return;
+   renderedWidth=available;
+   $("googleButton").innerHTML="";
+   google.accounts.id.renderButton($("googleButton"),{theme:"outline",size:"large",shape:"rectangular",text:"continue_with",width:Math.min(400,Math.max(200,available))});
+  };
+  mountButton();
+  if("ResizeObserver" in window)new ResizeObserver(mountButton).observe($("googleButton"));
+  else window.addEventListener("resize",mountButton);
+ },150);
+}
 async function showDashboard(){ $("authCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("userLabel").textContent=currentUser.name+" · "+currentUser.email;await Promise.all([loadLinks(),loadKeys(),loadStats(),loadQrCount()])}
 async function loadLinks(){
  const result=await api("/api/links");const body=$("linksBody");body.innerHTML="";
