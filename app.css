@@ -25,3 +25,22 @@
   .auth-page .app-shell{padding:0 12px}
   .auth-card{padding:22px 16px}
 }
+
+/* Smolr unified authentication experience */
+.auth-main{display:flex;align-items:center;justify-content:center;padding:clamp(30px,7vh,76px) 16px}
+.auth-card{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:480px;margin:0;padding:clamp(26px,5vw,42px);border-radius:16px;gap:0}
+.auth-brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:25px;font-weight:800;letter-spacing:-1.2px;text-decoration:none}
+.auth-brand .mark{width:42px;height:42px;border-radius:10px;font-size:25px}
+.auth-tagline{margin:16px 0 34px!important;font-size:clamp(21px,4vw,27px)!important;line-height:1.2!important;font-weight:800;letter-spacing:-.8px;color:var(--ink)}
+.auth-tagline span{color:var(--blue)}
+.auth-intro{margin-bottom:26px}
+.auth-intro h1{margin:12px 0;font-size:clamp(29px,6vw,38px);line-height:1.12;letter-spacing:-1.6px}
+.auth-intro>p{margin:0;font-size:14px}
+#googleButton{width:100%;min-height:48px;margin:0 0 14px;display:flex;justify-content:flex-start;overflow:hidden}
+#googleButton iframe{max-width:100%}
+.auth-message{margin:0 0 24px!important;font-size:12px!important;line-height:1.5}
+.auth-message.is-error{color:#c0392b!important}
+.auth-legal{border-top:1px solid var(--line);padding-top:18px;margin:0;font-size:11px;line-height:1.7;color:var(--muted)}
+.auth-legal a{color:var(--ink);font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.auth-page .auth-footer{width:100%;text-align:center}
+@media(max-width:640px){.auth-main{padding:24px 0}.auth-card{padding:26px 22px}.auth-tagline{margin:14px 0 28px!important}.auth-intro{margin-bottom:22px}}
