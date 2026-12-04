@@ -78,6 +78,8 @@ The current deployment is a static Pages site. The server-side functions become 
 .
 ├── index.html                 # Public landing page and QR generator
 ├── dashboard.html             # Google sign-in and user workspace
+├── signup.html                 # Dedicated Google account creation page
+├── signup.js                   # Sign-up flow and safe return navigation
 ├── app.css                    # Dashboard styles
 ├── app.js                     # Dashboard client logic
 ├── functions/
@@ -169,6 +171,8 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Short-link redirect handler with click-event recording.
 - [x] Dashboard starter with Google sign-in, link creation/listing and API key generation.
 - [x] Homepage quick-link creation uses the same authenticated link API as the dashboard.
+- [x] Dedicated responsive Google sign-up page with safe return navigation to the homepage Quick Link.
+- [x] Responsive Google sign-in button sizing and mobile auth-card layout on signup and dashboard pages.
 - [x] Developer API reference (initial v1).
 - [x] Cloudflare Pages/D1 setup documentation.
 - [x] Create the production D1 database and record its ID in `wrangler.toml`.
