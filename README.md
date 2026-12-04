@@ -159,7 +159,7 @@ The current deployment is a static Pages site. The server-side functions become 
 ├── dashboard.html             # Google sign-in and user workspace
 ├── signup.html                 # Unified Google sign-up/sign-in entry point
 ├── signup.js                   # Shared Google authentication flow and safe return navigation
-├── app.css                    # Dashboard styles
+├── app.css                    # Shared site, dashboard and authentication styles
 ├── app.js                     # Dashboard client logic
 ├── functions/
 │   ├── api/
@@ -273,7 +273,7 @@ This section is the source of truth for project progress. Update it in the same 
 - [ ] Add QR record persistence from the QR Studio UI and dynamic QR workflows.
 - [ ] Add richer analytics and date/device/referrer reports.
 - [ ] Add API rate limiting, scopes, quotas, key revocation UI and usage reporting.
-- [ ] Add automated tests, validation and security review.\n- [ ] Publish and legally review Terms of Service, Privacy Policy and Acceptable Use Policy pages.
+- [ ] Add automated tests, validation and security review.\n- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.\n- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and publish approved policy versions.
 - [ ] Add payment gateway and subscription billing (ON HOLD pending GST readiness).
 
 ### Next action / resume point
@@ -327,4 +327,4 @@ Do not mark an item complete merely because code exists; mark it complete only a
 - Redesigned the authentication card as a vertical, left-aligned layout with Smolr logo, bold brand caption and more deliberate spacing.
 - Updated homepage hero copy, Quick Link action (**Smolr it →**) and navigation CTA (**Get me in →**).
 - Standardized visible business attribution to **Alphamoon Enterprises**.
-- Policy links have been wired into the interface; the actual policy documents remain a pending publication task and must be completed before broad public launch.
+- Policy links have been wired into the interface; initial policy draft pages are now present; legal review, contact details and final operational commitments remain pending before public launch.
