@@ -162,11 +162,13 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Initial Smolr landing page and visual identity.
 - [x] Responsive layout and light/dark theme toggle.
 - [x] Browser QR generation and PNG download.
-- [x] Link-to-QR handoff in the landing-page demo.
+- [x] Homepage Quick Link now creates real links through the authenticated API and displays the canonical `/s/:slug` URL.
+- [x] Homepage copy action copies the saved short URL; QR handoff encodes the live short URL.
 - [x] D1 schema for users, links, click events, QR records and API keys.
 - [x] Pages Functions foundation for Google sign-in, sessions, links, QR records, API keys and analytics summary.
 - [x] Short-link redirect handler with click-event recording.
 - [x] Dashboard starter with Google sign-in, link creation/listing and API key generation.
+- [x] Homepage quick-link creation uses the same authenticated link API as the dashboard.
 - [x] Developer API reference (initial v1).
 - [x] Cloudflare Pages/D1 setup documentation.
 - [x] Create the production D1 database and record its ID in `wrangler.toml`.
@@ -193,7 +195,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Wait for the latest deployment containing the link-management controls. Test Edit, Pause, Resume, Expiry and Delete against the production D1 database. Then continue with QR record persistence and dynamic QR workflows. Existing saved links use the `/s/{slug}` format; root-style URLs are no longer handled. Do not add the OAuth client secret to the frontend or repository.
+**Resume here:** After the homepage update deploys, test Quick Link while signed in: create a URL, confirm the result uses `/s/{slug}`, open it and confirm redirect/click tracking, then test the homepage QR handoff. Also test the sign-in-required state when signed out. Next, verify dashboard Edit, Pause, Resume, Expiry and Delete against production D1, then continue with QR record persistence and dynamic QR workflows. Existing saved links use `/s/{slug}`; root-style URLs are no longer handled. Do not add the OAuth client secret to the frontend or repository.
 
 ### Progress log
 
@@ -207,6 +209,7 @@ This section is the source of truth for project progress. Update it in the same 
 | 2026-12-03 | Google OAuth setup | Smolr Cloud project and Web Client created; Pages origin configured; Client ID added to dashboard source |
 | 2026-12-03 | Dashboard routing follow-up | Root-level `/:slug` Function conflicted with static asset routing. Moved redirects to `/s/:slug`, updated dashboard/API URL generation, and removed the root catch-all; dashboard and short-link redirect manually verified by user |
 | 2026-12-03 | Link management | Added dashboard Edit, Pause/Resume and Delete controls, plus expiry editing support in the authenticated API; production verification pending |
+| 2026-12-05 | Homepage Quick Link | Replaced the fake demo slug with authenticated `/api/links` creation, canonical `/s/:slug` display/copy, and QR handoff using the live short URL; production verification pending |
 
 ## Commit and progress-maintenance rule
 
