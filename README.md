@@ -2,7 +2,7 @@
 
 **Make links smaller. Make impact bigger.**
 
-Smolr is a link-management and QR platform by **Alpha Moon Enterprises**. It brings short links, QR codes, link analytics and developer API access into one clean workspace.
+Smolr is a link-management and QR platform by **Alphamoon Enterprises**. It brings short links, QR codes, link analytics and developer API access into one clean workspace.
 
 - Production site: https://smolr.pages.dev
 - Parent brand: https://alpha-moon.pages.dev
@@ -33,7 +33,7 @@ Smolr is planned as a multi-user SaaS platform with a responsive public site, au
 - Planned dynamic QR codes that resolve through a Smolr short link so the destination can be changed later.
 
 ### 3. Dashboard and accounts
-- Google sign-in using Google Identity Services.
+- Unified Google sign-up/sign-in using Google Identity Services; the same flow creates new accounts and signs in returning accounts.
 - Secure, signed, HttpOnly session cookie.
 - User profile and personal workspace.
 - Manage links, QR records and developer API keys.
@@ -157,8 +157,8 @@ The current deployment is a static Pages site. The server-side functions become 
 .
 ├── index.html                 # Public landing page and QR generator
 ├── dashboard.html             # Google sign-in and user workspace
-├── signup.html                 # Dedicated Google account creation page
-├── signup.js                   # Sign-up flow and safe return navigation
+├── signup.html                 # Unified Google sign-up/sign-in entry point
+├── signup.js                   # Shared Google authentication flow and safe return navigation
 ├── app.css                    # Dashboard styles
 ├── app.js                     # Dashboard client logic
 ├── functions/
@@ -250,8 +250,8 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Short-link redirect handler with click-event recording.
 - [x] Dashboard starter with Google sign-in, link creation/listing and API key generation.
 - [x] Homepage quick-link creation uses the same authenticated link API as the dashboard.
-- [x] Dedicated responsive Google sign-up page with safe return navigation to the homepage Quick Link.
-- [x] Responsive Google sign-in button sizing and mobile auth-card layout on signup and dashboard pages.
+- [x] Unified responsive Google authentication entry point with intent-aware copy and safe return navigation; homepage Quick Link resumes after authentication.
+- [x] Responsive vertical authentication card with Smolr branding, generous spacing, left-aligned content and Google button sizing.
 - [x] Developer API reference (initial v1).
 - [x] Cloudflare Pages/D1 setup documentation.
 - [x] Create the production D1 database and record its ID in `wrangler.toml`.
@@ -273,7 +273,7 @@ This section is the source of truth for project progress. Update it in the same 
 - [ ] Add QR record persistence from the QR Studio UI and dynamic QR workflows.
 - [ ] Add richer analytics and date/device/referrer reports.
 - [ ] Add API rate limiting, scopes, quotas, key revocation UI and usage reporting.
-- [ ] Add automated tests, validation, security review and privacy/terms pages.
+- [ ] Add automated tests, validation and security review.\n- [ ] Publish and legally review Terms of Service, Privacy Policy and Acceptable Use Policy pages.
 - [ ] Add payment gateway and subscription billing (ON HOLD pending GST readiness).
 
 ### Next action / resume point
@@ -318,3 +318,13 @@ Do not mark an item complete merely because code exists; mark it complete only a
 - Obsidian: `#191D25`
 - Typeface: Inter
 - UI principle: minimal, modern, mobile-first, purposeful spacing and restrained curves.
+
+
+### 2026-12-05 — Unified authentication and homepage refresh
+- Reworked the account entry page into one Google sign-up/sign-in experience. Google Identity Services handles new and returning Google accounts through the same approved **Continue with Google** button.
+- Added intent-aware copy for dashboard entry and Quick Link creation. The Google button retains Google's approved wording; the page explains the action the visitor is completing.
+- Quick Link now returns visitors to the homepage after authentication and resumes the pending link creation.
+- Redesigned the authentication card as a vertical, left-aligned layout with Smolr logo, bold brand caption and more deliberate spacing.
+- Updated homepage hero copy, Quick Link action (**Smolr it →**) and navigation CTA (**Get me in →**).
+- Standardized visible business attribution to **Alphamoon Enterprises**.
+- Policy links have been wired into the interface; the actual policy documents remain a pending publication task and must be completed before broad public launch.
