@@ -71,4 +71,4 @@ $("refreshBtn").addEventListener("click",()=>Promise.all([loadLinks(),loadStats(
 $("logoutBtn").addEventListener("click",async()=>{await api("/api/auth/logout",{method:"POST",body:"{}"});location.reload()});
 $("createKeyBtn").addEventListener("click",async()=>{try{const r=await api("/api/keys",{method:"POST",body:JSON.stringify({name:$("apiKeyName").value||"My API key"})});$("newKey").textContent=r.data.key;$("newKeyBox").classList.remove("hidden");$("apiKeyName").value="";await loadKeys()}catch(e){alert(e.message)}});
 $("copyKeyBtn").addEventListener("click",async()=>{await navigator.clipboard.writeText($("newKey").textContent);$("copyKeyBtn").textContent="Copied"});
-(async()=>{try{const r=await api("/api/me");currentUser=r.user;await showDashboard()}catch{renderGoogle()}})();
+(async()=>{try{const r=await api("/api/me");currentUser=r.user;await showDashboard()}catch{location.replace("/signup.html?intent=signin&next=%2Fdashboard.html")}})();
