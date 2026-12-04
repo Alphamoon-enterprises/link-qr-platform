@@ -21,6 +21,8 @@
     "/*.xml",
     "/*.json",
     "/*.woff",
-    "/*.woff2"
+    "/*.woff2",
+    "/signup.html",
+    "/signup.js"
   ]
 }

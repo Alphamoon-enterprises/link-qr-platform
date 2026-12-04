@@ -179,7 +179,7 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Create Google Auth Platform project and configure app branding/audience for testing.
 - [x] Create Google OAuth Web Client and configure the Smolr Pages JavaScript origin.
 - [x] Add the Google OAuth Client ID to the dashboard source.
-- [x] Add `_routes.json` exclusions so static pages, dashboard assets and docs bypass Pages Functions.
+- [x] Add `_routes.json` exclusions so static pages, dashboard assets, signup assets and docs bypass Pages Functions.
 - [x] Move short-link redirects to the dedicated `/s/:slug` route to avoid collisions with root-level static pages.
 - [x] Update dashboard short-link display and API `short_url` responses to use `/s/:slug`.
 - [x] Remove the conflicting root-level `/:slug` Function route.
