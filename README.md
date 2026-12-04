@@ -273,7 +273,7 @@ This section is the source of truth for project progress. Update it in the same 
 - [ ] Add QR record persistence from the QR Studio UI and dynamic QR workflows.
 - [ ] Add richer analytics and date/device/referrer reports.
 - [ ] Add API rate limiting, scopes, quotas, key revocation UI and usage reporting.
-- [ ] Add automated tests, validation and security review.\n- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.\n- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and publish approved policy versions.
+- [ ] Add automated tests, validation and security review.\n- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.\n- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and approve policy versions for public launch.\n- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.\n- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and publish approved policy versions.
 - [ ] Add payment gateway and subscription billing (ON HOLD pending GST readiness).
 
 ### Next action / resume point
