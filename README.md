@@ -56,6 +56,85 @@ Payment gateway and paid subscription activation are deliberately **on hold** un
 
 ---
 
+## Planned product expansion: Smolr Pages
+
+**Product direction:** Smolr is not intended to be a Bitly clone. The goal is to grow it incrementally into a practical link-management and lightweight online-presence platform for small businesses, creators and professionals, beginning with customers in Kochi, Thiruvananthapuram, Kozhikode and urban/semi-urban areas across Kerala.
+
+Smolr Pages is a proposed product family, not an implemented feature. The initial objective is to help a business publish one mobile-friendly page that can be shared through WhatsApp, Instagram, a short link or a QR Code. The page should turn existing attention into useful actions such as calls, messages, directions, enquiries and bookings; publishing a page alone does not guarantee organic traffic.
+
+### Product principles
+
+- Keep Smolr distinct; use Bitly as market research, not as a product blueprint to clone.
+- Reuse one page engine and reusable content blocks across multiple templates.
+- Prioritize simple setup, mobile-first presentation and low operating costs.
+- Keep a useful free tier with transparent limits; do not promise unlimited hosting or storage.
+- Validate real customer demand and willingness to pay before expanding features or introducing subscriptions.
+- Keep full e-commerce, complex booking systems and enterprise features outside the initial scope.
+
+### Proposed launch templates (priority 1)
+
+| Template | What it provides | Initial customer groups |
+|---|---|---|
+| Link-in-bio | One shareable page with business information, social profiles and important links | Instagram sellers, boutiques, creators, freelancers and small businesses |
+| Digital business card | Profile, role, company, phone, email, social links, QR Code and downloadable vCard | Sales professionals, consultants, agents, freelancers and shop owners |
+| Products and services showcase | Photo cards, descriptions, optional prices and enquiry actions | Boutiques, restaurants, cafés, salons, bakeries, furniture shops and local manufacturers |
+| Promotions and campaign page | Offer, event or launch information, expiry and a clear call to action | Retailers, restaurants, gyms, event organizers and educational institutions |
+| Local business identity | Address, opening hours, map link, contact methods and services | Clinics, salons, workshops, repair shops, tuition centres and hospitality businesses |
+
+### Later template opportunities (priority 2)
+
+- Event information and registration pages.
+- Appointment/service pages linking to an existing booking tool.
+- Real-estate/property showcase pages.
+- Freelancer and creative portfolios.
+- Restaurant menus and order-enquiry pages.
+- Travel, homestay and resort experience pages.
+
+These should be built from the same page engine and content blocks, not as separate applications.
+
+### Proposed shared page-builder capabilities
+
+- Template selection and a simple guided editor; no complex drag-and-drop requirement for the first release.
+- Reusable blocks: logo/profile image, cover image, business name and description, action buttons, product/service cards, photo gallery, contact information and opening hours.
+- Mobile preview before publishing.
+- Public page URL under a Smolr path, with QR Code generation and sharing.
+- Basic page-view and button-click counts, subject to privacy-conscious measurement.
+- Image validation, resizing and compression; use external video embeds rather than hosting video initially.
+- Canva-friendly image/QR exports as the first integration step. A native Canva app is a later exploration, subject to platform requirements and demand.
+
+### Free-first operating model (proposal; not a commitment)
+
+The initial free tier may include one published page, basic templates, profile/contact buttons, up to 10 product or service cards, a limited compressed image gallery, QR generation, basic engagement counts and Smolr branding. Limits must be finalized after storage, bandwidth, abuse and support costs are measured.
+
+A possible later **Smolr Plus** experiment is ₹99–₹149/month for multiple pages, expanded templates/customization, removal of Smolr branding, larger media allowance and richer analytics. This is a hypothesis to validate with local businesses, not an approved price or active billing plan. Billing remains on hold until GST and payment prerequisites are ready.
+
+### Customer validation focus
+
+Start discovery and pilot conversations with five practical customer groups:
+1. Boutiques and clothing stores — product catalogue and WhatsApp enquiries.
+2. Restaurants and cafés — menu, location, order contact and promotions.
+3. Salons and beauty studios — services, prices and booking enquiries.
+4. Real-estate agents — digital business card and property showcase.
+5. Photographers and freelancers — portfolio, identity and enquiries.
+
+Measure whether customers publish a page, share it, receive useful enquiries and return to update it. Do not treat page views alone as proof of business value.
+
+### Proposed implementation phases
+
+1. **Business identity:** Link-in-bio and digital business card templates.
+2. **Business showcase:** Product/service cards, gallery and enquiry buttons.
+3. **Promotions:** Offer, event and campaign templates.
+4. **Insights:** Page views, button clicks, traffic sources and campaign summaries.
+5. **Integrations:** Canva app exploration, custom domains, booking integrations and APIs.
+
+### Cost and architecture considerations
+
+The existing Cloudflare Pages, Pages Functions and D1 stack is the starting point for public page delivery and page metadata. Evaluate Cloudflare R2 for uploaded media only after checking current plan quotas, expected image volume, egress/operations costs and abuse controls. Apply upload limits, image compression, ownership checks, rate limits and deletion policies. Keep all free-tier limits configurable and review actual usage before public expansion.
+
+**Status:** Product discovery and roadmap only. No Smolr Pages editor, page schema, templates, R2 integration, subscription or Canva app is claimed as implemented. Add implementation checklist items when a phase is approved for development.
+
+---
+
 ## Technology
 
 | Layer | Technology |
@@ -199,7 +278,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** After this authentication UX update deploys, test the homepage Quick Link while signed out: confirm it opens `/signup.html`, complete Google sign-up, and confirm the browser returns to the homepage Quick Link section. Test the signup and dashboard Google buttons at narrow mobile, tablet and desktop widths. Then create a link, confirm the result uses `/s/{slug}`, open it and confirm redirect/click tracking, and test the QR handoff. Next, verify dashboard Edit, Pause, Resume, Expiry and Delete against production D1, then continue with QR record persistence and dynamic QR workflows. Existing saved links use `/s/{slug}`; root-style URLs are no longer handled. Do not add the OAuth client secret to the frontend or repository.
+**Resume here:** Continue the existing core-platform verification before starting the Smolr Pages build: test the deployed signup flow and Google authentication at mobile/tablet/desktop widths, verify dashboard link-management actions against production D1, then complete QR record persistence and dynamic QR workflows. Also verify API-key creation and authenticated API requests. Smolr Pages is now documented as a proposed product roadmap only; do not begin its implementation until the core link/QR workflows are stable and the first local-business use cases are validated. Keep billing on hold pending GST readiness.
 
 ### Progress log
 
@@ -215,6 +294,7 @@ This section is the source of truth for project progress. Update it in the same 
 | 2026-12-03 | Link management | Added dashboard Edit, Pause/Resume and Delete controls, plus expiry editing support in the authenticated API; production verification pending |
 | 2026-12-05 | Homepage Quick Link | Replaced the fake demo slug with authenticated `/api/links` creation, canonical `/s/:slug` display/copy, and QR handoff using the live short URL; production verification pending |
 | 2026-12-05 | Authentication UX and responsive Google sign-in | Added a dedicated `/signup.html` page, redirected signed-out homepage link creation directly to signup, preserved return navigation to Quick Link after authentication, and made Google Identity Services buttons responsive to container width; live-device verification pending |
+| 2026-12-05 | Smolr Pages product roadmap | Documented the proposed free-first Pages direction, Kerala target segments, priority templates, shared page-builder capabilities, Canva-friendly exports, cost controls and phased validation plan; planning only, not implemented |
 
 ## Commit and progress-maintenance rule
 
