@@ -24,7 +24,20 @@ function renderGoogle(){
   else window.addEventListener("resize",mountButton);
  },150);
 }
-async function showDashboard(){ $("authCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("userLabel").textContent=currentUser.name+" · "+currentUser.email;await Promise.all([loadLinks(),loadKeys(),loadStats(),loadQrCount()])}
+async function showDashboard(){ $("authCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("userLabel").textContent=currentUser.name+" · "+currentUser.email;await Promise.all([loadLinks(),loadKeys(),loadStats(),loadQrCount(),loadOrganisation()])}
+let groups=[],campaigns=[];
+async function loadOrganisation(){
+ const [g,c]=await Promise.all([api("/api/groups"),api("/api/campaigns")]);groups=g.data||[];campaigns=c.data||[];
+ const fill=(id,items,label)=>{const el=$(id);const selected=el.value;el.innerHTML='<option value="">No '+label+'</option>';for(const item of items){const option=document.createElement("option");option.value=item.id;option.textContent=item.name;el.append(option)}el.value=selected};
+ fill("linkGroup",groups,"group");fill("linkCampaign",campaigns,"campaign");
+ $("groupsList").replaceChildren(...groups.map(item=>{const chip=document.createElement("span");chip.className="organise-chip";chip.textContent=item.name;return chip}));
+ $("campaignsList").replaceChildren(...campaigns.map(item=>{const chip=document.createElement("span");chip.className="organise-chip";chip.textContent=item.name;return chip}));
+}
+async function createOrganisationItem(type){
+ const isGroup=type==="groups",input=$(isGroup?"newGroupName":"newCampaignName"),name=input.value.trim();if(!name)return message("organisationMessage","Enter a name first.",true);
+ try{await api("/api/"+type,{method:"POST",body:JSON.stringify({name})});input.value="";await loadOrganisation();message("organisationMessage",(isGroup?"Group":"Campaign")+" created.");}
+ catch(e){message("organisationMessage",e.message,true)}
+}
 async function loadLinks(){
  const result=await api("/api/links");const body=$("linksBody");body.innerHTML="";
  if(!result.data.length){body.innerHTML='<tr><td colspan="5">No links yet. Create your first one above.</td></tr>';return}
@@ -32,7 +45,7 @@ async function loadLinks(){
   const row=document.createElement("tr");
   const short=document.createElement("a");short.href="/s/"+encodeURIComponent(link.slug);short.target="_blank";short.rel="noopener";short.textContent=location.host+"/s/"+link.slug;
   const dest=document.createElement("span");dest.textContent=link.destination_url;dest.style.wordBreak="break-all";
-  const cells=[short,dest,String(link.clicks||0),link.is_active?"Active":"Paused"];
+  const meta=document.createElement("div");meta.className="link-meta";for(const value of [link.group_name,link.campaign_name])if(value){const tag=document.createElement("span");tag.textContent=value;meta.append(tag)}const cells=[short,dest,meta,String(link.clicks||0),link.is_active?"Active":"Paused"];
   for(const cell of cells){const td=document.createElement("td");if(cell instanceof Node)td.append(cell);else td.textContent=cell;row.append(td)}
   const actions=document.createElement("td");actions.style.whiteSpace="nowrap";
   const edit=document.createElement("button");edit.className="btn secondary";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>editLink(link));
@@ -66,8 +79,10 @@ async function loadStats(){try{const r=await api("/api/analytics/summary");$("li
 async function loadQrCount(){try{const r=await api("/api/qr");$("qrCount").textContent=r.data.length}catch{}}
 async function loadKeys(){const r=await api("/api/keys");$("keysList").innerHTML=r.data.map(k=>'<div class="key-row"><strong>'+escapeHtml(k.name)+'</strong> · '+escapeHtml(k.key_prefix)+'•••• · <span class="muted">Created '+new Date(k.created_at).toLocaleDateString()+'</span></div>').join("")||'<p class="muted tiny">No API keys created yet.</p>'}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("linkForm").addEventListener("submit",async e=>{e.preventDefault();message("linkMessage","Creating link…");try{const result=await api("/api/links",{method:"POST",body:JSON.stringify({destination_url:$("destination").value,slug:$("alias").value,title:$("linkTitle").value})});$("linkForm").reset();const shortUrl=result.data.short_url||new URL("/s/"+encodeURIComponent(result.data.slug),location.origin).toString();message("linkMessage","Short link created: "+shortUrl);await Promise.all([loadLinks(),loadStats()])}catch(err){message("linkMessage",err.message,true)}});
-$("refreshBtn").addEventListener("click",()=>Promise.all([loadLinks(),loadStats(),loadKeys(),loadQrCount()]));
+$("linkForm").addEventListener("submit",async e=>{e.preventDefault();message("linkMessage","Creating link…");try{const result=await api("/api/links",{method:"POST",body:JSON.stringify({destination_url:$("destination").value,slug:$("alias").value,title:$("linkTitle").value,group_id:$("linkGroup").value||null,campaign_id:$("linkCampaign").value||null})});$("linkForm").reset();const shortUrl=result.data.short_url||new URL("/s/"+encodeURIComponent(result.data.slug),location.origin).toString();message("linkMessage","Short link created: "+shortUrl);await Promise.all([loadLinks(),loadStats()])}catch(err){message("linkMessage",err.message,true)}});
+$("refreshBtn").addEventListener("click",()=>Promise.all([loadLinks(),loadStats(),loadKeys(),loadQrCount(),loadOrganisation()]));
+$("createGroupBtn").addEventListener("click",()=>createOrganisationItem("groups"));
+$("createCampaignBtn").addEventListener("click",()=>createOrganisationItem("campaigns"));
 $("logoutBtn").addEventListener("click",async()=>{await api("/api/auth/logout",{method:"POST",body:"{}"});location.reload()});
 $("createKeyBtn").addEventListener("click",async()=>{try{const r=await api("/api/keys",{method:"POST",body:JSON.stringify({name:$("apiKeyName").value||"My API key"})});$("newKey").textContent=r.data.key;$("newKeyBox").classList.remove("hidden");$("apiKeyName").value="";await loadKeys()}catch(e){alert(e.message)}});
 $("copyKeyBtn").addEventListener("click",async()=>{await navigator.clipboard.writeText($("newKey").textContent);$("copyKeyBtn").textContent="Copied"});
