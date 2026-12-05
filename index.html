@@ -416,6 +416,55 @@ body.dark .hero-shortener{background:rgba(26,34,48,.97);border-color:#2a3342}
   }
 }
 
+
+/* Header wordmark: a small, balanced size increase. */
+.brand-mark{width:116px;height:50px}
+@media(max-width:760px){.brand-mark{width:112px;height:46px}}
+
+/* Tool icons: consistent, crisp vector sizing. */
+.tool-icon{width:40px;height:40px;flex:0 0 40px;border-radius:12px}
+.tool-icon svg{display:block;width:20px;height:20px;overflow:visible}
+.tool-icon svg path{vector-effect:non-scaling-stroke}
+
+/* Footer: brand and links grouped, copyright anchored opposite on wide screens. */
+.footer{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:24px;
+  padding:30px 0 36px;
+  color:var(--muted);
+  font-size:11px;
+}
+.footer-brand{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+  min-width:0;
+}
+.footer-logo{display:block;width:116px;height:48px;object-fit:contain;object-position:left center}
+.footer-credit{margin:0;line-height:1.6}
+.footer-links{display:flex;flex-wrap:wrap;gap:18px}
+.footer-links a{color:var(--ink);text-decoration:none;font-weight:700}
+.footer-copyright{
+  margin:0;
+  max-width:260px;
+  text-align:right;
+  line-height:1.6;
+}
+@media(max-width:760px){
+  .footer{
+    grid-template-columns:1fr;
+    align-items:start;
+    gap:18px;
+    padding:26px 0 32px;
+  }
+  .footer-brand{gap:10px}
+  .footer-links{gap:16px}
+  .footer-copyright{max-width:none;text-align:left}
+}
+
 </style>
 </head>
 <body><div class="shell">
@@ -453,7 +502,7 @@ body.dark .hero-shortener{background:rgba(26,34,48,.97);border-color:#2a3342}
     <div class="tools">
      <article class="tool">
       <div class="tool-head">
-       <h3>QR Studio</h3><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v2h-2zM19 19h2v2h-2zM14 19h3v2h-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></span></div>
+       <h3>QR Studio</h3><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h3v3h-3v-3Zm5 0h3v3h-3v-3Zm-5 5h3v3h-3v-3Zm5-1h3v4h-3v-4Zm3-1h1v2h-1v-2Z" fill="currentColor"></path></svg></span></div>
       <p>Create QR codes for links, events and everyday sharing. Generate and download them privately in your browser.</p><a class="btn primary" href="https://alphamoon-enterprises.github.io/link-qr-platform/qr-studio.html" style="display:inline-block;text-decoration:none">Open QR Studio →</a></article>
      <article class="tool">
       <div class="tool-head">
@@ -475,7 +524,20 @@ body.dark .hero-shortener{background:rgba(26,34,48,.97);border-color:#2a3342}
      </div>
     </div>
    </section>
-</main><footer class="footer"><span>© 2026 Alphamoon Enterprises. All rights reserved.</span><span><a href="./terms.html">Terms</a> &nbsp;·&nbsp; <a href="./privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="./acceptable-use.html">Acceptable Use</a> &nbsp;·&nbsp; Made with purpose by <a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener">Alphamoon Enterprises</a></span></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main><footer class="footer">
+  <div class="footer-brand">
+    <a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener" aria-label="Alphamoon Enterprises">
+      <img class="footer-logo" src="./assets/smolr-logo.webp" alt="Smolr">
+    </a>
+    <p class="footer-credit">Made with purpose by <a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener">Alphamoon Enterprises</a>.</p>
+    <nav class="footer-links" aria-label="Legal">
+      <a href="./terms.html">Terms</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./acceptable-use.html">Acceptable Use</a>
+    </nav>
+  </div>
+  <p class="footer-copyright">© 2026 Alphamoon Enterprises. All rights reserved.</p>
+</footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=id=>document.getElementById(id);
 let toastTimer;function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
