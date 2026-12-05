@@ -247,7 +247,7 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Replace prompt-based link editing with an owner-scoped edit dialog for destination, alias, title, group, campaign and expiry.
 - [x] Add owner-controlled expiry when creating a link; the API validates future expiry values.
 - [x] Add link duplication with a fresh generated slug and copied destination/title/group/campaign; duplicated links start without expiry.
-- [ ] Verify link filters, edits, duplication and expiry end-to-end against a test D1 database before production.
+- [ ] Verify link filters, edits, duplication and expiry end-to-end against a test D1 database before production.\n- [x] Correct the links-list SQL click-count subquery alias and return group/campaign IDs required by dashboard filters and editing.
 
 - [ ] Visually verify the dashboard experience layer on mobile and desktop.
 - [x] Add the initial dashboard experience layer on `feature/dashboard-experience`: warm-paper styling, workspace navigation, and clearly labelled QR Studio, Pages, Notifications and Plans preview cards. This is a UI foundation only; preview cards do not imply those services are fully implemented.
@@ -297,7 +297,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Progress log
 
-| 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |\n| 2026-12-05 | Dashboard experience layer | Added workspace navigation and clearly labelled QR Studio, Pages, Notifications and Plans previews with warm-paper styling on `feature/dashboard-experience`; visual verification pending |\n| 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
+| 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |\n| 2026-12-05 | Link API query correction | Fixed duplicate SQL alias in link click-count query and included group/campaign IDs for the dashboard editor and filters |\n| 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |\n| 2026-12-05 | Dashboard experience layer | Added workspace navigation and clearly labelled QR Studio, Pages, Notifications and Plans previews with warm-paper styling on `feature/dashboard-experience`; visual verification pending |\n| 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
 
 | Date | Milestone | Result |
 |---|---|---|
