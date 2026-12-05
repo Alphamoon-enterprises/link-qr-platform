@@ -25,11 +25,14 @@ function renderGoogle(){
  },150);
 }
 async function showDashboard(){ $("authCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("userLabel").textContent=currentUser.name+" · "+currentUser.email;await Promise.all([loadLinks(),loadKeys(),loadStats(),loadQrCount(),loadOrganisation()])}
-let groups=[],campaigns=[];
+let groups=[],campaigns=[],allLinks=[];
 async function loadOrganisation(){
  const [g,c]=await Promise.all([api("/api/groups"),api("/api/campaigns")]);groups=g.data||[];campaigns=c.data||[];
  const fill=(id,items,label)=>{const el=$(id);const selected=el.value;el.innerHTML='<option value="">No '+label+'</option>';for(const item of items){const option=document.createElement("option");option.value=item.id;option.textContent=item.name;el.append(option)}el.value=selected};
  fill("linkGroup",groups,"group");fill("linkCampaign",campaigns,"campaign");
+ const fillFilter=(id,items,label)=>{const el=$(id);const selected=el.value;el.innerHTML='<option value="">All '+label+'s</option>';for(const item of items){const option=document.createElement("option");option.value=item.id;option.textContent=item.name;el.append(option)}el.value=selected};
+ fillFilter("filterGroup",groups,"group");fillFilter("filterCampaign",campaigns,"campaign");
+ fill("editGroup",groups,"group");fill("editCampaign",campaigns,"campaign");
  $("groupsList").replaceChildren(...groups.map(item=>{const chip=document.createElement("span");chip.className="organise-chip";chip.textContent=item.name;return chip}));
  $("campaignsList").replaceChildren(...campaigns.map(item=>{const chip=document.createElement("span");chip.className="organise-chip";chip.textContent=item.name;return chip}));
 }
@@ -39,32 +42,56 @@ async function createOrganisationItem(type){
  catch(e){message("organisationMessage",e.message,true)}
 }
 async function loadLinks(){
- const result=await api("/api/links");const body=$("linksBody");body.innerHTML="";
- if(!result.data.length){body.innerHTML='<tr><td colspan="6">No links yet. Create your first one above.</td></tr>';return}
- for(const link of result.data){
+ const result=await api("/api/links");allLinks=result.data||[];renderLinks();
+}
+function linkStatus(link){
+ if(link.expires_at&&Date.parse(link.expires_at)<=Date.now())return "expired";
+ return link.is_active?"active":"paused";
+}
+function renderLinks(){
+ const body=$("linksBody");body.innerHTML="";
+ const query=$("linkSearch").value.trim().toLowerCase(),group=$("filterGroup").value,campaign=$("filterCampaign").value,status=$("filterStatus").value;
+ const filtered=allLinks.filter(link=>{
+  const haystack=[link.slug,link.title,link.destination_url,link.group_name,link.campaign_name].join(" ").toLowerCase();
+  return (!query||haystack.includes(query))&&(!group||link.group_id===group)&&(!campaign||link.campaign_id===campaign)&&(!status||linkStatus(link)===status);
+ });
+ $("filterCount").textContent=filtered.length+" of "+allLinks.length+" links";
+ if(!filtered.length){body.innerHTML='<tr><td colspan="6">'+(allLinks.length?'No links match these filters.':'No links yet. Create your first one above.')+'</td></tr>';return}
+ for(const link of filtered){
   const row=document.createElement("tr");
   const short=document.createElement("a");short.href="/s/"+encodeURIComponent(link.slug);short.target="_blank";short.rel="noopener";short.textContent=location.host+"/s/"+link.slug;
   const dest=document.createElement("span");dest.textContent=link.destination_url;dest.style.wordBreak="break-all";
-  const meta=document.createElement("div");meta.className="link-meta";for(const value of [link.group_name,link.campaign_name])if(value){const tag=document.createElement("span");tag.textContent=value;meta.append(tag)}const cells=[short,dest,meta,String(link.clicks||0),link.is_active?"Active":"Paused"];
+  const meta=document.createElement("div");meta.className="link-meta";for(const value of [link.group_name,link.campaign_name])if(value){const tag=document.createElement("span");tag.textContent=value;meta.append(tag)}
+  const status=linkStatus(link),statusCell=document.createElement("div");statusCell.className="link-status "+status;statusCell.textContent=status[0].toUpperCase()+status.slice(1);
+  if(link.expires_at){const expiry=document.createElement("small");expiry.textContent="Expiry: "+new Date(link.expires_at).toLocaleString();statusCell.append(expiry)}
+  const cells=[short,dest,meta,String(link.clicks||0),statusCell];
   for(const cell of cells){const td=document.createElement("td");if(cell instanceof Node)td.append(cell);else td.textContent=cell;row.append(td)}
-  const actions=document.createElement("td");actions.style.whiteSpace="nowrap";
+  const actions=document.createElement("td");actions.className="link-actions";
   const edit=document.createElement("button");edit.className="btn secondary";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>editLink(link));
+  const duplicate=document.createElement("button");duplicate.className="btn secondary";duplicate.type="button";duplicate.textContent="Duplicate";duplicate.addEventListener("click",()=>duplicateLink(link));
   const toggle=document.createElement("button");toggle.className="btn secondary";toggle.type="button";toggle.textContent=link.is_active?"Pause":"Resume";toggle.addEventListener("click",()=>toggleLink(link));
   const remove=document.createElement("button");remove.className="btn secondary";remove.type="button";remove.textContent="Delete";remove.addEventListener("click",()=>deleteLink(link));
-  for(const button of [edit,toggle,remove]){button.style.padding="7px 9px";button.style.margin="2px";button.style.fontSize="12px";actions.append(button)}
+  for(const button of [edit,duplicate,toggle,remove])actions.append(button);
   row.append(actions);body.append(row);
  }
 }
-async function editLink(link){
- const destination=prompt("Destination URL:",link.destination_url);if(destination===null)return;
- const slug=prompt("Custom alias (3–40 characters):",link.slug);if(slug===null)return;
- const title=prompt("Link title (leave blank to clear):",link.title||"");if(title===null)return;
- const currentExpiry=link.expires_at?new Date(link.expires_at).toISOString().slice(0,16):"";
- const expiry=prompt("Expiry date/time in YYYY-MM-DDTHH:MM format. Leave blank for no expiry:",currentExpiry);if(expiry===null)return;
+function localDateTime(value){
+ if(!value)return "";
+ const date=new Date(value);if(Number.isNaN(date.getTime()))return "";
+ return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);
+}
+function editLink(link){
+ $("editDestination").value=link.destination_url;$("editAlias").value=link.slug;$("editTitle").value=link.title||"";
+ $("editGroup").value=link.group_id||"";$("editCampaign").value=link.campaign_id||"";$("editExpiry").value=localDateTime(link.expires_at);
+ $("editLinkMessage").textContent="";$("linkEditDialog").showModal();
+}
+async function duplicateLink(link){
+ if(!confirm("Create a new short link with the same destination, title, group and campaign? The duplicate starts without an expiry."))return;
  try{
-  await api("/api/links/"+encodeURIComponent(link.id),{method:"PATCH",body:JSON.stringify({destination_url:destination.trim(),slug:slug.trim(),title:title.trim(),expires_at:expiry.trim()?new Date(expiry).toISOString():null})});
+  const result=await api("/api/links",{method:"POST",body:JSON.stringify({destination_url:link.destination_url,title:link.title||"",group_id:link.group_id||null,campaign_id:link.campaign_id||null})});
   await Promise.all([loadLinks(),loadStats()]);
- }catch(e){alert(e.message)}
+  message("linkMessage","Duplicate created: "+(result.data.short_url||new URL("/s/"+encodeURIComponent(result.data.slug),location.origin).toString()));
+ }catch(e){message("linkMessage",e.message,true)}
 }
 async function toggleLink(link){
  try{await api("/api/links/"+encodeURIComponent(link.id),{method:"PATCH",body:JSON.stringify({is_active:!link.is_active})});await loadLinks()}
@@ -79,7 +106,23 @@ async function loadStats(){try{const r=await api("/api/analytics/summary");$("li
 async function loadQrCount(){try{const r=await api("/api/qr");$("qrCount").textContent=r.data.length}catch{}}
 async function loadKeys(){const r=await api("/api/keys");$("keysList").innerHTML=r.data.map(k=>'<div class="key-row"><strong>'+escapeHtml(k.name)+'</strong> · '+escapeHtml(k.key_prefix)+'•••• · <span class="muted">Created '+new Date(k.created_at).toLocaleDateString()+'</span></div>').join("")||'<p class="muted tiny">No API keys created yet.</p>'}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("linkForm").addEventListener("submit",async e=>{e.preventDefault();message("linkMessage","Creating link…");try{const result=await api("/api/links",{method:"POST",body:JSON.stringify({destination_url:$("destination").value,slug:$("alias").value,title:$("linkTitle").value,group_id:$("linkGroup").value||null,campaign_id:$("linkCampaign").value||null})});$("linkForm").reset();const shortUrl=result.data.short_url||new URL("/s/"+encodeURIComponent(result.data.slug),location.origin).toString();message("linkMessage","Short link created: "+shortUrl);await Promise.all([loadLinks(),loadStats()])}catch(err){message("linkMessage",err.message,true)}});
+$("linkForm").addEventListener("submit",async e=>{
+ e.preventDefault();message("linkMessage","Creating link…");
+ try{
+  const expiry=$("linkExpiry").value;
+  if(expiry&&new Date(expiry).getTime()<=Date.now())throw new Error("Choose an expiry date and time in the future.");
+  const result=await api("/api/links",{method:"POST",body:JSON.stringify({destination_url:$("destination").value,slug:$("alias").value,title:$("linkTitle").value,group_id:$("linkGroup").value||null,campaign_id:$("linkCampaign").value||null,expires_at:expiry?new Date(expiry).toISOString():null})});
+  $("linkForm").reset();const shortUrl=result.data.short_url||new URL("/s/"+encodeURIComponent(result.data.slug),location.origin).toString();
+  message("linkMessage","Short link created: "+shortUrl);await Promise.all([loadLinks(),loadStats()]);
+ }catch(err){message("linkMessage",err.message,true)}
+});
+$("linkSearch").addEventListener("input",renderLinks);
+for(const id of ["filterGroup","filterCampaign","filterStatus"])$(id).addEventListener("change",renderLinks);
+$("linkEditForm").addEventListener("submit",async e=>{
+ e.preventDefault();const expiry=$("editExpiry").value;
+ if(expiry&&new Date(expiry).getTime()<=Date.now()){message("editLinkMessage","Choose an expiry date and time in the future, or clear it for Never expires.",true);return}
+ const link=allLinks.find(item=>item.id===$("editAlias").dataset.linkId)||editingLink;
+});
 $("refreshBtn").addEventListener("click",()=>Promise.all([loadLinks(),loadStats(),loadKeys(),loadQrCount(),loadOrganisation()]));
 $("createGroupBtn").addEventListener("click",()=>createOrganisationItem("groups"));
 $("createCampaignBtn").addEventListener("click",()=>createOrganisationItem("campaigns"));
