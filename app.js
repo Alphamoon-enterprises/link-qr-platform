@@ -119,7 +119,7 @@ function renderQrCodes(items){
   const details=document.createElement("div");details.className="qr-library-details";
   const title=document.createElement("strong");title.textContent=item.label||"Untitled QR";
   const content=document.createElement("p");content.textContent=item.content;content.title=item.content;
-  const meta=document.createElement("small");meta.textContent="Static QR · Created "+new Date(item.created_at).toLocaleDateString();
+  const meta=document.createElement("small");meta.textContent="Saved QR · Created "+new Date(item.created_at).toLocaleDateString();
   details.append(title,content,meta);
   const actions=document.createElement("div");actions.className="qr-library-actions";
   const download=document.createElement("button");download.type="button";download.className="btn secondary";download.textContent="Download";download.addEventListener("click",()=>downloadQrCard(preview,item));
@@ -134,7 +134,7 @@ function downloadQrCard(preview,item){
  const a=document.createElement("a");a.href=url;a.download=(item.label||"smolr-qr").trim().replace(/[^a-z0-9-_]+/gi,"-")+".png";document.body.append(a);a.click();a.remove();
 }
 async function duplicateQr(item){
- try{await api("/api/qr",{method:"POST",body:JSON.stringify({content:item.content,label:(item.label||"QR code")+" copy"})});await loadQrCodes();message("qrMessage","QR code duplicated.")}
+ try{await api("/api/qr",{method:"POST",body:JSON.stringify({content:item.content,label:(item.label||"QR code")+" copy",link_id:item.link_id||null})});await loadQrCodes();message("qrMessage","QR code duplicated.")}
  catch(e){message("qrMessage",e.message,true)}
 }
 async function deleteQr(item){
