@@ -1,28 +1,10 @@
 {
   "version": 1,
-  "include": [
-    "/*"
-  ],
+  "include": ["/*"],
   "exclude": [
-    "/",
-    "/index.html",
-    "/dashboard.html",
-    "/app.css",
-    "/app.js",
-    "/docs/*",
-    "/assets/*",
-    "/*.png",
-    "/*.jpg",
-    "/*.jpeg",
-    "/*.svg",
-    "/*.webp",
-    "/*.ico",
-    "/*.txt",
-    "/*.xml",
-    "/*.json",
-    "/*.woff",
-    "/*.woff2",
-    "/signup.html",
-    "/signup.js"
+    "/", "/index.html", "/dashboard.html", "/app.css", "/app.js",
+    "/docs/*", "/assets/*", "/*.png", "/*.jpg", "/*.jpeg", "/*.svg",
+    "/*.webp", "/*.ico", "/*.txt", "/*.xml", "/*.json", "/*.woff",
+    "/*.woff2", "/signup.html", "/signup.js", "/qr-studio.html"
   ]
 }
