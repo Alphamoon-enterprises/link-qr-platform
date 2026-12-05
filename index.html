@@ -116,16 +116,33 @@ h1 span::after{content:"";display:block;width:72%;height:5px;background:#FFC928;
 .brand>span{display:none}
 @media(max-width:760px){.brand-mark{width:104px;height:42px}}
 
-/* Hero artwork — keep the image in the hero grid; no absolute positioning or negative offsets */
-.hero-art{
+/* Hero artwork — layered background behind the hero content */
+.hero{
  position:relative;
+ display:block;
+ isolation:isolate;
+ min-height:620px;
+ padding:clamp(64px,8vw,100px) 0 64px;
+}
+.hero>div:first-child{
+ position:relative;
+ z-index:1;
+ width:min(560px,54%);
+ min-width:0;
+}
+.hero-art{
+ position:absolute;
+ z-index:-1;
+ inset:0;
  width:100%;
- height:clamp(340px,42vw,520px);
+ height:100%;
  min-width:0;
  margin:0;
  overflow:hidden;
+ border-radius:0;
  background:transparent;
- border-radius:8px;
+ -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 17%,#000 100%);
+ mask-image:linear-gradient(to right,transparent 0%,#000 17%,#000 100%);
 }
 .hero-art img{
  display:block;
@@ -133,29 +150,28 @@ h1 span::after{content:"";display:block;width:72%;height:5px;background:#FFC928;
  height:100%;
  max-height:none;
  object-fit:cover;
- object-position:center center;
+ object-position:center 40%;
 }
-.hero-art:after{
- content:"";
- position:absolute;
- inset:0;
- pointer-events:none;
- background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.88) 12%,rgba(255,255,255,.45) 30%,rgba(255,255,255,0) 58%);
-}
-@media(min-width:761px){
- .hero{position:relative;isolation:auto;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center}
- .hero>div:first-child{position:relative;z-index:1;max-width:510px;min-width:0}
+body.dark .hero-art img{filter:brightness(.9) contrast(1.04)}
+@media(max-width:900px) and (min-width:761px){
+ .hero{min-height:580px}
+ .hero>div:first-child{width:min(540px,58%)}
+ .hero-art img{object-position:58% 40%}
 }
 @media(max-width:760px){
- .hero{grid-template-columns:1fr;gap:30px}
- .hero-art{height:auto;aspect-ratio:16/9;max-height:none;margin:0;border-radius:8px}
- .hero-art img{height:100%;max-height:none;object-fit:cover;object-position:center center}
- .hero-art:after{content:none}
+ .hero{
+  min-height:0;
+  padding:36px 0 38px;
+ }
+ .hero>div:first-child{width:100%;max-width:560px}
+ .hero-art{
+  inset:auto 0 0;
+  height:38%;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 100%);
+ }
+ .hero-art img{object-position:center 40%}
 }
-.tool-icon{background:#fff3c5;color:#252525}
-.tool-icon svg{display:block;width:19px;height:19px}
-
-
 /* Smolr shape system: rounded rectangles, no pill/oval controls */
 .btn,
 .nav .login,
