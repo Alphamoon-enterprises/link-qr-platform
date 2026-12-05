@@ -243,6 +243,10 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Current status
 
+- [x] Add a static QR Studio create/list/download/duplicate/delete flow using the existing owner-scoped QR records API.
+- [x] Validate QR linked-link ownership and add owner-scoped QR deletion; dynamic QR remains a separate follow-up.
+- [ ] Verify QR create, download, duplicate and delete against a test D1 database and supported mobile browsers.
+
 - [x] Add link search and group/campaign/status filters to the dashboard library on `feature/dashboard-experience`.
 - [x] Replace prompt-based link editing with an owner-scoped edit dialog for destination, alias, title, group, campaign and expiry.
 - [x] Add owner-controlled expiry when creating a link; the API validates future expiry values.
@@ -294,11 +298,12 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Verify the new link search/filter/edit/duplicate/expiry flows against a test D1 database; then continue dashboard QR management and production checks for dashboard link-management actions, QR record persistence/dynamic QR workflows, and API-key creation/authenticated API requests. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
+**Resume here:** Verify link and static QR create/edit/duplicate/delete flows against a test D1 database and mobile browsers; then plan the dynamic QR schema and redirect implementation and production checks for dashboard link-management actions, QR record persistence/dynamic QR workflows, and API-key creation/authenticated API requests. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
 
 ### Progress log
 
-| 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |\n| 2026-12-05 | Link API query correction | Fixed duplicate SQL alias in link click-count query and included group/campaign IDs for the dashboard editor and filters |\nn| 2026-12-05 | Dashboard experience layer | Added workspace navigation and clearly labelled QR Studio, Pages, Notifications and Plans previews with warm-paper styling on `feature/dashboard-experience`; visual verification pending |\n| 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
+| 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |\n| 2026-12-05 | Static QR Studio foundation | Added saved static QR creation, previews, PNG download, duplication and owner-scoped deletion; dynamic QR remains a separate milestone |
+| 2026-12-05 | Link API query correction | Fixed duplicate SQL alias in link click-count query and included group/campaign IDs for the dashboard editor and filters |\nn| 2026-12-05 | Dashboard experience layer | Added workspace navigation and clearly labelled QR Studio, Pages, Notifications and Plans previews with warm-paper styling on `feature/dashboard-experience`; visual verification pending |\n| 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
 
 | Date | Milestone | Result |
 |---|---|---|
