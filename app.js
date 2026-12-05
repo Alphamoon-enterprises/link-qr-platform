@@ -40,7 +40,7 @@ async function createOrganisationItem(type){
 }
 async function loadLinks(){
  const result=await api("/api/links");const body=$("linksBody");body.innerHTML="";
- if(!result.data.length){body.innerHTML='<tr><td colspan="5">No links yet. Create your first one above.</td></tr>';return}
+ if(!result.data.length){body.innerHTML='<tr><td colspan="6">No links yet. Create your first one above.</td></tr>';return}
  for(const link of result.data){
   const row=document.createElement("tr");
   const short=document.createElement("a");short.href="/s/"+encodeURIComponent(link.slug);short.target="_blank";short.rel="noopener";short.textContent=location.host+"/s/"+link.slug;
