@@ -32,6 +32,9 @@ body.dark{color-scheme:dark;--ghost:#121722;--ink:#f1f3f8;--muted:#9ba5b5;--line
 @media(max-width:360px){.qr-layout{grid-template-columns:minmax(0,1fr) 96px}.qr-controls .btn{font-size:10px;padding:11px 5px}.hero-actions{flex-wrap:wrap}.url-row .btn{padding:12px}}
 
 /* Smolr V2 — whitespace-first editorial system */
+.hero-art{min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:0;background:#fff}
+.hero-art img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain;object-position:center}
+@media(max-width:760px){.hero-art img{max-height:360px}}
 :root{
  --blue:var(--smolr-yellow,#FFC928);--mint:#FFC928;--mist:#D8D8D2;--ghost:#FFFFFF;
  --ink:#252525;--muted:#64748B;--line:#E7E7E3;--surface:#FFFFFF;--soft:#FFFDF7;
