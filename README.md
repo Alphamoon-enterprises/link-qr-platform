@@ -243,6 +243,9 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Current status
 
+- [ ] Visually verify the dashboard experience layer on mobile and desktop.
+- [x] Add the initial dashboard experience layer on `feature/dashboard-experience`: warm-paper styling, workspace navigation, and clearly labelled QR Studio, Pages, Notifications and Plans preview cards. This is a UI foundation only; preview cards do not imply those services are fully implemented.
+
 - [x] Initial Smolr landing page and visual identity.
 - [x] Responsive layout and light/dark theme toggle.
 - [x] Browser QR generation and PNG download.
