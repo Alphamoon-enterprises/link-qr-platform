@@ -284,7 +284,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Visually verify the refreshed warm-beige signup page on mobile, tablet and desktop, then complete production checks for dashboard link-management actions, QR record persistence/dynamic QR workflows, and API-key creation/authenticated API requests. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
+**Resume here:** Verify the dashboard experience layer on mobile and desktop, fix any layout/accessibility issues, then continue dashboard QR management and production checks for dashboard link-management actions, QR record persistence/dynamic QR workflows, and API-key creation/authenticated API requests. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
 
 ### Progress log
 
