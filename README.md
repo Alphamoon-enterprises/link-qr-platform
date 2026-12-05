@@ -77,6 +77,25 @@ The facelift must follow a **simple landing page + independent product pages** s
 - Privacy: `/privacy.html`
 - Acceptable Use: `/acceptable-use.html`
 
+### Installable app (PWA)
+
+- Add a web app manifest defining Smolr's app name, icons, theme colour and installation/display configuration.
+- Make the authenticated Smolr experience installable from supported browsers, covering the homepage and dashboard workspace; do not force an install prompt on public visitors.
+- Add a service worker to cache the app shell and essential static assets so the app can open in a basic offline state. Do not imply that authenticated server actions work offline.
+- Provide a subtle, dismissible install prompt/card on the homepage or dashboard. Hide it after installation and never interrupt the URL-shortening flow.
+
+### Notifications (opt-in only)
+
+- Add a Notifications section under Dashboard Settings, with a clear enable/disable control and individual notification preferences.
+- Use Web Push with VAPID and store push subscriptions in D1. Request browser notification permission only after the user explicitly enables notifications.
+- Initial useful events: click milestones, link-expiry reminders, weekly insights and security alerts. Unusual-activity alerts can follow later.
+- Avoid noisy per-click notifications; use meaningful milestones and summaries instead.
+- Include notification history, links that open the relevant dashboard item, and handling for expired/failed push subscriptions.
+
+**Privacy rule:** Notifications remain off until the user explicitly opts in. Users must be able to disable them and manage individual categories.
+
+**Implementation status:** Manifest, service worker, install experience, push delivery, notification preferences and history are roadmap items until implemented and tested. Do not claim PWA/offline/push support merely because these requirements are documented.
+
 ### Navigation and homepage rules
 
 - Keep the top navigation simple: **Tools**, **FAQ**, **Support**, **Sign in** and **Get started** where appropriate to the viewport.
