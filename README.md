@@ -347,7 +347,7 @@ This is the new facelift direction on `facelift/blue-to-yellow`; it is not yet t
 
 Significant product and visual decisions are recorded separately so the main README remains a practical technical and product reference.
 
-- **[Smolr Brand Evolution — Blue to Yellow](docs/brand-evolution-blue-to-yellow.md):** bee identity, minimal visual direction, colour system, homepage structure, dedicated QR Studio and authentication-card facelift. This is the active facelift record; implementation and live verification are tracked separately.
+- **[Smolr Brand Evolution — Blue to Yellow](docs/brand-evolution-blue-to-yellow.md):** bee identity, minimal visual direction, colour system, homepage structure, dedicated QR Studio, authentication-card facelift, approved footer sign-off and subtle dashed flight-path guidance. This is the active facelift record; implementation and live verification are tracked separately.
 
 ### Active facelift branch: `facelift/blue-to-yellow`
 
@@ -356,6 +356,8 @@ Significant product and visual decisions are recorded separately so the main REA
 - [x] Move basic QR generation to a dedicated `/qr-studio.html` page.
 - [x] Refresh the unified Google authentication card styling.
 - [x] Exclude the new static QR Studio page from Pages Functions routing.
+- [x] Add the approved “Thanks for 🐝-ing here!” footer sign-off across the public, QR Studio and account surfaces.
+- [x] Record minimal, selective dashed bee flight-path guidance in the brand decision document.
 - [ ] Review the branch at mobile and desktop widths.
 - [ ] Verify Quick Link authentication return and link creation.
 - [ ] Verify QR generation, PNG download and homepage URL handoff.
@@ -372,3 +374,10 @@ Significant product and visual decisions are recorded separately so the main REA
 - Refreshed the unified Google authentication card while preserving the existing Google sign-in flow.
 - Added the QR Studio static-page exclusion to `_routes.json`.
 - Source changes are committed on the facelift branch; visual, functional and production verification remain pending.
+
+
+### 2026-12-05 — Bee brand language
+- Approved “Thanks for 🐝-ing here!” as Smolr's recurring footer sign-off.
+- Added the sign-off to the homepage, QR Studio, sign-in and dashboard footers using restrained footer styling.
+- Recorded the dashed flight path as a subtle, selective decorative brand detail; it should not clutter every screen or distract from product tasks.
+- Updated the separate Blue to Yellow facelift record and the main README tracker.
