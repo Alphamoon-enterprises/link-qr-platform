@@ -121,8 +121,14 @@ for(const id of ["filterGroup","filterCampaign","filterStatus"])$(id).addEventLi
 $("linkEditForm").addEventListener("submit",async e=>{
  e.preventDefault();const expiry=$("editExpiry").value;
  if(expiry&&new Date(expiry).getTime()<=Date.now()){message("editLinkMessage","Choose an expiry date and time in the future, or clear it for Never expires.",true);return}
- const link=allLinks.find(item=>item.id===$("editAlias").dataset.linkId)||editingLink;
+ if(!editingLink)return;
+ try{
+  await api("/api/links/"+encodeURIComponent(editingLink.id),{method:"PATCH",body:JSON.stringify({destination_url:$("editDestination").value.trim(),slug:$("editAlias").value.trim(),title:$("editTitle").value.trim(),group_id:$("editGroup").value||null,campaign_id:$("editCampaign").value||null,expires_at:expiry?new Date(expiry).toISOString():null})});
+  $("linkEditDialog").close();editingLink=null;await Promise.all([loadLinks(),loadStats()]);
+ }catch(err){message("editLinkMessage",err.message,true)}
 });
+$("closeLinkEdit").addEventListener("click",()=>{$("linkEditDialog").close();editingLink=null});
+$("cancelLinkEdit").addEventListener("click",()=>{$("linkEditDialog").close();editingLink=null});
 $("refreshBtn").addEventListener("click",()=>Promise.all([loadLinks(),loadStats(),loadKeys(),loadQrCount(),loadOrganisation()]));
 $("createGroupBtn").addEventListener("click",()=>createOrganisationItem("groups"));
 $("createCampaignBtn").addEventListener("click",()=>createOrganisationItem("campaigns"));
