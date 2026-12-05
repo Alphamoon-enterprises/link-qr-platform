@@ -332,3 +332,24 @@
 
 .install-pwa[hidden]{display:none!important}
 .auth-page .install-pwa{padding:9px 11px;border:1px solid #E5DCCB;border-radius:8px;background:#FFFCF6;color:#34434A;font-size:11px;font-weight:700;cursor:pointer}
+
+.auth-page .qr-create-form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.auth-page .qr-create-form>label{min-width:0}
+.auth-page .qr-create-form .qr-content-field{grid-column:1/-1}
+.auth-page .qr-create-form .qr-form-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 110px 110px;gap:10px}
+.auth-page .qr-create-form .qr-form-row label{display:flex;flex-direction:column;gap:7px}
+.auth-page .qr-create-form input[type=color]{height:38px;padding:4px}
+.auth-page .qr-create-form small{font-size:9px;font-weight:500;color:#918878}
+.auth-page .qr-type-tag{display:inline-flex;width:max-content;padding:3px 6px;border-radius:4px;background:#EAE2D2;color:#665B47;font-size:8px;font-weight:800;letter-spacing:.08em}
+.auth-page .qr-type-tag.dynamic{background:#E8EFD9;color:#45603A}
+.auth-page .qr-library-card{grid-template-columns:104px minmax(0,1fr)}
+.auth-page .qr-library-actions .btn:disabled{opacity:.45;cursor:not-allowed}
+.auth-page .qr-edit-dialog{width:min(520px,calc(100% - 28px));border:1px solid #E5DCCB;border-radius:14px;padding:0;background:#F8F3E8;color:#172B35}
+.auth-page .qr-edit-dialog::backdrop{background:#172B35a6}
+.auth-page .qr-edit-dialog form{display:grid;gap:12px;padding:22px}
+.auth-page .qr-edit-dialog label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700}
+.auth-page .qr-edit-dialog input,.auth-page .qr-edit-dialog textarea,.auth-page .qr-edit-dialog select{width:100%;padding:10px;border:1px solid #E5DCCB;border-radius:8px;background:#fff;color:#172B35;font:inherit;font-size:12px}
+.auth-page .qr-edit-dialog .dialog-head{display:flex;justify-content:space-between;align-items:center}
+.auth-page .qr-edit-dialog h2{margin:5px 0;font-size:20px}
+@media(max-width:760px){.auth-page .qr-create-form{grid-template-columns:1fr}.auth-page .qr-create-form .qr-content-field,.auth-page .qr-create-form .qr-form-row{grid-column:auto}.auth-page .qr-create-form .qr-form-row{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:420px){.auth-page .qr-create-form .qr-form-row{grid-template-columns:1fr 1fr}.auth-page .qr-create-form .qr-form-row label:first-child{grid-column:1/-1}}
