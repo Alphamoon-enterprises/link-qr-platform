@@ -65,7 +65,7 @@ The facelift must follow a **simple landing page + independent product pages** s
 | Page | Route | Responsibility |
 |---|---|---|
 | Home | `/` | Brand introduction, primary URL-shortening entry point and clear links to the tools. Keep this page focused and concise. |
-| QR Studio | `/qr-studio.html` | Standalone QR creation experience. Move the QR generator UI and its controls off the homepage into this page. |
+| QR Studio | `/qr-studio.html` | Standalone QR creation experience with local generation and PNG download. |
 | FAQ | `/faq.html` | Frequently asked questions about Smolr and its tools. |
 | Support | `/support.html` | Contact and help information for users. |
 | Sign in | `/signup.html` | Unified Google sign-up/sign-in entry point. |
@@ -104,7 +104,7 @@ The facelift must follow a **simple landing page + independent product pages** s
 - Keep future tools as separate pages when they become real, usable products. Do not add empty or speculative pages to the navigation.
 - Preserve the agreed Smolr visual system and responsive behaviour across all pages.
 
-**Implementation status:** This is the approved facelift architecture and implementation target. The independent QR Studio, FAQ and Support pages are planned until their files and working page content are actually implemented. Do not mark them complete based on this documentation alone.
+**Implementation status:** The focused homepage and standalone QR Studio page are implemented on the facelift branch. FAQ and Support remain planned until their files and working page content are implemented. Do not mark them complete based on this documentation alone.
 
 ---
 
