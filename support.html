@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f3f6">
+<meta name="description" content="Get help with Smolr.">
+<title>Support | Smolr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;750;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#3765f6;--ghost:#f2f3f6;--ink:#191d25;--muted:#697386;--line:#e2e5eb;--surface:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ghost);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.shell{max-width:1160px;margin:auto;padding:0 28px}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:22px;font-weight:800;letter-spacing:-1.2px}
+.mark{width:30px;height:30px;background:var(--blue);color:white;display:grid;place-items:center;border-radius:6px;font-size:19px}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{color:#596273;text-decoration:none;font-size:13px;font-weight:600}
+.nav a:hover{color:var(--blue)}
+.nav .login{border:1px solid var(--line);padding:10px 15px;border-radius:6px;color:var(--ink)}
+.theme-toggle{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:19px;line-height:1;background:var(--surface);border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+.page-space{min-height:calc(100vh - 132px)}
+.footer{border-top:1px solid var(--line);padding:24px 0 32px;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}
+.footer a{color:var(--ink);text-decoration:none;font-weight:700}
+body.dark{color-scheme:dark;--ghost:#121722;--ink:#f1f3f8;--muted:#9ba5b5;--line:#2a3342;--surface:#1a2230}
+body.dark .nav a{color:#adb6c5}
+@media(max-width:760px){.shell{padding:0 18px}.topbar{height:66px}.nav{gap:12px}.nav a:not(.login){display:none}.nav .login{padding:9px 12px}.theme-toggle{width:40px;height:40px}.page-space{min-height:calc(100vh - 122px)}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+<a class="brand" href="/"><span class="mark">s.</span>smolr</a>
+<nav class="nav" aria-label="Main navigation">
+<a href="/#tools">Tools</a>
+<a href="/#features">Features</a>
+<a href="/faq.html">FAQ</a>
+<a href="/support.html">Support</a>
+<a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener">About</a>
+<a class="login" href="/signup.html?intent=signin&amp;next=%2Fdashboard.html">Get me in →</a>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch theme">☾</button>
+</nav>
+</header>
+<main class="page-space" aria-label="Support"></main>
+<footer class="footer">
+<span>© 2026 Alphamoon Enterprises. All rights reserved.</span>
+<span><a href="/faq.html">FAQ</a> &nbsp;·&nbsp; <a href="/support.html">Support</a> &nbsp;·&nbsp; <a href="/terms.html">Terms</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="/acceptable-use.html">Acceptable Use</a> &nbsp;·&nbsp; Made with purpose by <a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener">Alphamoon Enterprises</a></span>
+</footer>
+</div>
+<script>
+document.getElementById('themeToggle').addEventListener('click',()=>{const dark=document.body.classList.toggle('dark');const button=document.getElementById('themeToggle');button.textContent=dark?'☀':'☾';button.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');button.title=dark?'Switch to light theme':'Switch to dark theme';});
+</script>
+</body>
+</html>
