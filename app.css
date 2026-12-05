@@ -306,3 +306,26 @@
 .auth-page .dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 @media(max-width:760px){.auth-page .link-filters{grid-template-columns:1fr 1fr}.auth-page .link-filters .search-field{grid-column:1/-1}}
 @media(max-width:420px){.auth-page .link-filters{grid-template-columns:1fr}.auth-page .link-filters .search-field{grid-column:auto}.auth-page .link-edit-dialog form{padding:18px}.auth-page .link-edit-dialog .form-row{grid-template-columns:1fr}}
+
+.auth-page .qr-studio-panel{grid-column:1/-1;min-height:0}
+.auth-page .product-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.auth-page .product-heading h2{margin:8px 0 4px}
+.auth-page .product-heading p{margin:0;font-size:12px}
+.auth-page .qr-create-form{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(240px,1.5fr) auto;gap:10px;align-items:end;padding:15px;border:1px solid #E5DCCB;border-radius:10px;background:#FFFCF6}
+.auth-page .qr-create-form label{display:flex;flex-direction:column;gap:7px;font-size:10px;font-weight:750;color:#665B47}
+.auth-page .qr-create-form input,.auth-page .qr-create-form textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid #E5DCCB;border-radius:8px;background:#fff;color:#172B35;font:inherit;font-size:12px;resize:vertical}
+.auth-page .qr-create-form .form-message{grid-column:1/-1;margin:0}
+.auth-page .qr-library-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
+.auth-page .qr-library-head h3{margin:0;font-size:14px}
+.auth-page .qr-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.auth-page .qr-library-card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:12px;border:1px solid #E5DCCB;border-radius:10px;background:#FFFCF6;min-width:0}
+.auth-page .qr-library-preview{width:104px;height:104px;display:grid;place-items:center;overflow:hidden;background:#fff;border:1px solid #eee;border-radius:6px}
+.auth-page .qr-library-preview canvas,.auth-page .qr-library-preview img{max-width:96px!important;width:96px!important;height:96px!important;object-fit:contain}
+.auth-page .qr-library-details{min-width:0;display:flex;flex-direction:column;gap:5px}
+.auth-page .qr-library-details strong{font-size:12px;color:#172B35}
+.auth-page .qr-library-details p{margin:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;color:#716F68;font-size:10px;line-height:1.45}
+.auth-page .qr-library-details small{margin-top:auto;color:#918878;font-size:9px}
+.auth-page .qr-library-actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.auth-page .qr-library-actions .btn{padding:7px 9px;font-size:10px}
+.auth-page .qr-studio-note{margin:12px 0 0;color:#918878;font-size:10px;line-height:1.6}
+@media(max-width:760px){.auth-page .qr-create-form{grid-template-columns:1fr}.auth-page .qr-library{grid-template-columns:1fr}.auth-page .qr-library-card{grid-template-columns:88px minmax(0,1fr)}.auth-page .qr-library-preview{width:88px;height:88px}.auth-page .qr-library-preview canvas,.auth-page .qr-library-preview img{width:80px!important;height:80px!important;max-width:80px!important}}
