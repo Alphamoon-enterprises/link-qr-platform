@@ -275,6 +275,8 @@ This section is the source of truth for project progress. Update it in the same 
 - [ ] Verify API key creation and authenticated API requests end-to-end.
 - [x] Implement dashboard controls for editing, pausing, resuming, expiry updates and deletion (production testing still pending).
 - [ ] Add QR record persistence from the QR Studio UI and dynamic QR workflows.
+- [ ] Apply `migrations/0002_link_organisation.sql` to the production D1 database before using link groups/campaigns.
+- [x] Add account-scoped link groups and campaigns to the dashboard on `feature/link-organisation` (production migration pending).
 - [ ] Add richer analytics and date/device/referrer reports.
 - [ ] Add API rate limiting, scopes, quotas, key revocation UI and usage reporting.
 - [ ] Add automated tests, validation and security review.\n- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.\n- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and approve policy versions for public launch.\n- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.\n- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and publish approved policy versions.
@@ -285,6 +287,8 @@ This section is the source of truth for project progress. Update it in the same 
 **Resume here:** Visually verify the refreshed warm-beige signup page on mobile, tablet and desktop, then complete production checks for dashboard link-management actions, QR record persistence/dynamic QR workflows, and API-key creation/authenticated API requests. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
 
 ### Progress log
+
+| 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
 
 | Date | Milestone | Result |
 |---|---|---|
