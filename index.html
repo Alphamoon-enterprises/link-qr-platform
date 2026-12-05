@@ -117,18 +117,21 @@ h1 span::after{content:"";display:block;width:72%;height:5px;background:#FFC928;
 .brand>span{display:none}
 @media(max-width:760px){.brand-mark{width:104px;height:42px}}
 
-/* Hero artwork positioning only — match approved lighthouse reference */
+/* Hero artwork — restrained right-side placement, clear of navigation and tools */
 @media(min-width:761px){
  .hero{position:relative;isolation:isolate}
- .hero-art{position:absolute;z-index:-1;right:calc(-1 * clamp(20px,5vw,64px));top:-34px;bottom:-24px;width:67%;height:auto;display:block;overflow:hidden;background:transparent}
+ .hero>div:first-child{position:relative;z-index:1}
+ .hero-art{position:absolute;z-index:0;right:calc(-1 * clamp(20px,5vw,64px));top:8px;bottom:auto;width:58%;height:390px;display:block;overflow:hidden;background:transparent}
  .hero-art img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:72% center}
- .hero-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.96) 12%,rgba(255,255,255,.72) 30%,rgba(255,255,255,.12) 57%,rgba(255,255,255,0) 74%)}
+ .hero-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff 0%,#fff 27%,rgba(255,255,255,.92) 42%,rgba(255,255,255,.48) 59%,rgba(255,255,255,0) 78%)}
 }
 @media(max-width:760px){
  .hero-art{position:relative;width:100%;height:270px;max-height:270px;margin-top:-4px;overflow:hidden;background:transparent}
  .hero-art img{width:100%;height:100%;max-height:270px;object-fit:cover;object-position:72% center}
  .hero-art:after{content:none}
 }
+.tool-icon{background:#fff3c5;color:#252525}
+.tool-icon svg{display:block;width:19px;height:19px}
 
 </style>
 </head>
@@ -142,7 +145,7 @@ h1 span::after{content:"";display:block;width:72%;height:5px;background:#FFC928;
  <p class="lead">Shorten long URLs, create QR codes, and share smarter — all in one simple platform.</p>
  <div class="hero-actions"><a class="btn secondary" href="#tools" style="text-decoration:none">Explore tools ↓</a></div>
  <div class="preview" id="quickLink" style="margin-top:34px">
-  <div class="preview-head"><strong>Shorten a link</strong><span class="status">FREE TO USE</span></div>
+  <div class="preview-head"><strong>Shorten a link</strong></div>
   <label class="field-label" for="longUrl">Paste your long URL</label>
   <div class="url-row"><input id="longUrl" type="url" placeholder="https://your-long-link.com/..." autocomplete="url"><button class="btn primary" id="shortenBtn">Shorten URL →</button></div>
   <div class="result" id="shortResult"><small>Your live short link</small><div class="result-line"><strong id="shortValue"></strong><button class="btn secondary" id="copyPreview" type="button">Copy</button></div><div class="result-actions"><button class="btn primary" id="createDestinationQr" type="button">Create destination QR ↘</button></div></div>
@@ -152,8 +155,8 @@ h1 span::after{content:"";display:block;width:72%;height:5px;background:#FFC928;
 <div class="hero-art"><img src="./assets/lighthouse-hero.webp" alt="White lighthouse overlooking a misty rocky coastline beneath a golden sun" loading="eager" fetchpriority="high"></div>
 </section>
 <section class="section" id="tools"><div class="section-top"><div><div class="eyebrow">GET STARTED</div><h2>Tools that keep things simple.</h2></div><p>Useful utilities. No unnecessary steps.</p></div>
-<div class="tools"><article class="tool" id="qrStudio"><div class="tool-head"><h3>QR studio</h3><span class="tool-icon">▦</span></div><p>Turn any URL or text into a crisp QR code. Generate and download it right in your browser.</p><div class="qr-layout"><div class="qr-form"><label class="field-label" for="qrText">Destination URL or text</label><input class="qr-input" id="qrText" placeholder="https://example.com"><div class="qr-controls"><button class="btn primary" id="makeQr" type="button">Generate QR</button><button class="btn secondary" id="downloadQr" type="button">Download</button></div></div><div class="qr-preview" id="qrPreview"><span class="qr-placeholder">Your QR code<br>appears here</span></div></div><p class="qr-hint" id="qrHint">QR codes are generated in your browser. No destination is uploaded.</p></article>
-<article class="tool"><div class="tool-head"><h3>Link management</h3><span class="tool-icon">↗</span></div><p>Create branded short links, organize destinations and update them whenever plans change.</p><div style="border:1px solid var(--line);padding:15px;border-radius:6px"><div style="font-size:11px;font-weight:700;margin-bottom:7px">Coming online next</div><div style="font-size:11px;color:var(--muted);line-height:1.7">Custom aliases · Editable destinations · Expiry controls · Link analytics</div></div><p class="notice">Requires the Cloudflare Worker and D1 database backend.</p></article></div>
+<div class="tools"><article class="tool" id="qrStudio"><div class="tool-head"><h3>QR studio</h3><span class="tool-icon" aria-label="QR code icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v2h-2zM19 19h2v2h-2zM14 19h3v2h-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2z" fill="currentColor"/></svg></span></div><p>Turn any URL or text into a crisp QR code. Generate and download it right in your browser.</p><div class="qr-layout"><div class="qr-form"><label class="field-label" for="qrText">Destination URL or text</label><input class="qr-input" id="qrText" placeholder="https://example.com"><div class="qr-controls"><button class="btn primary" id="makeQr" type="button">Generate QR</button><button class="btn secondary" id="downloadQr" type="button">Download</button></div></div><div class="qr-preview" id="qrPreview"><span class="qr-placeholder">Your QR code<br>appears here</span></div></div><p class="qr-hint" id="qrHint">QR codes are generated in your browser. No destination is uploaded.</p></article>
+<article class="tool"><div class="tool-head"><h3>Link management</h3><span class="tool-icon" aria-label="Link management icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7M14 10.5a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 19.2l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><p>Create branded short links, organize destinations and update them whenever plans change.</p><div style="border:1px solid var(--line);padding:15px;border-radius:6px"><div style="font-size:11px;font-weight:700;margin-bottom:7px">Coming online next</div><div style="font-size:11px;color:var(--muted);line-height:1.7">Custom aliases · Editable destinations · Expiry controls · Link analytics</div></div><p class="notice">Requires the Cloudflare Worker and D1 database backend.</p></article></div>
 <div class="feature-grid" id="features"><div class="feature"><h4>Clear by design</h4><p>A focused interface that keeps the important actions easy to find.</p></div><div class="feature"><h4>Built for every screen</h4><p>A responsive experience designed for mobile first, desktop included.</p></div><div class="feature"><h4>Useful insights</h4><p>Understand link activity with practical, readable analytics.</p></div></div></section>
 </main><footer class="footer"><span>© 2026 Alphamoon Enterprises. All rights reserved.</span><span><a href="/terms.html">Terms</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="/acceptable-use.html">Acceptable Use</a> &nbsp;·&nbsp; Made with purpose by <a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener">Alphamoon Enterprises</a></span></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
