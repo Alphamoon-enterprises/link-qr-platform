@@ -29,7 +29,7 @@ let groups=[],campaigns=[],allLinks=[];
 async function loadOrganisation(){
  const [g,c]=await Promise.all([api("/api/groups"),api("/api/campaigns")]);groups=g.data||[];campaigns=c.data||[];
  const fill=(id,items,label)=>{const el=$(id);const selected=el.value;el.innerHTML='<option value="">No '+label+'</option>';for(const item of items){const option=document.createElement("option");option.value=item.id;option.textContent=item.name;el.append(option)}el.value=selected};
- fill("linkGroup",groups,"group");fill("linkCampaign",campaigns,"campaign");
+ fill("linkGroup",groups,"group");fill("linkCampaign",campaigns,"campaign");fill("qrCampaign",campaigns,"campaign");fill("editQrCampaign",campaigns,"campaign");
  const fillFilter=(id,items,label)=>{const el=$(id);const selected=el.value;el.innerHTML='<option value="">All '+label+'s</option>';for(const item of items){const option=document.createElement("option");option.value=item.id;option.textContent=item.name;el.append(option)}el.value=selected};
  fillFilter("filterGroup",groups,"group");fillFilter("filterCampaign",campaigns,"campaign");
  fill("editGroup",groups,"group");fill("editCampaign",campaigns,"campaign");
@@ -114,18 +114,23 @@ function renderQrCodes(items){
  for(const item of items){
   const card=document.createElement("article");card.className="qr-library-card";
   const preview=document.createElement("div");preview.className="qr-library-preview";
-  if(window.QRCode){try{new QRCode(preview,{text:item.content,width:112,height:112,colorDark:"#172B35",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.M})}catch{preview.textContent="Preview unavailable"}}
+  const encoded=item.qr_type==="dynamic"?item.qr_url:item.content;
+  if(window.QRCode){try{new QRCode(preview,{text:encoded,width:112,height:112,colorDark:item.foreground||"#172B35",colorLight:item.background||"#FFFFFF",correctLevel:QRCode.CorrectLevel.H})}catch{preview.textContent="Preview unavailable"}}
   else preview.textContent="QR preview unavailable";
   const details=document.createElement("div");details.className="qr-library-details";
   const title=document.createElement("strong");title.textContent=item.label||"Untitled QR";
-  const content=document.createElement("p");content.textContent=item.content;content.title=item.content;
-  const meta=document.createElement("small");meta.textContent="Saved QR · Created "+new Date(item.created_at).toLocaleDateString();
-  details.append(title,content,meta);
+  const type=document.createElement("span");type.className="qr-type-tag "+(item.qr_type||"static");type.textContent=item.qr_type==="dynamic"?"DYNAMIC":"STATIC";
+  const content=document.createElement("p");content.textContent=item.qr_type==="dynamic"?item.content:item.content;content.title=item.content;
+  const meta=document.createElement("small");meta.textContent=(item.is_active?"Active":"Paused")+" · "+(item.qr_type==="dynamic"?(item.scans||0)+" scans":"Fixed content")+" · "+new Date(item.created_at).toLocaleDateString();
+  details.append(title,type,content,meta);
+  if(item.campaign_name){const campaign=document.createElement("small");campaign.textContent="Campaign · "+item.campaign_name;details.append(campaign)}
   const actions=document.createElement("div");actions.className="qr-library-actions";
-  const download=document.createElement("button");download.type="button";download.className="btn secondary";download.textContent="Download";download.addEventListener("click",()=>downloadQrCard(preview,item));
+  const download=document.createElement("button");download.type="button";download.className="btn secondary";download.textContent="PNG";download.addEventListener("click",()=>downloadQrCard(preview,item));
+  const edit=document.createElement("button");edit.type="button";edit.className="btn secondary";edit.textContent="Edit";edit.addEventListener("click",()=>editQr(item));
+  const toggle=document.createElement("button");toggle.type="button";toggle.className="btn secondary";toggle.textContent=item.is_active?"Pause":"Resume";toggle.disabled=item.qr_type!=="dynamic";toggle.addEventListener("click",()=>toggleQr(item));
   const duplicate=document.createElement("button");duplicate.type="button";duplicate.className="btn secondary";duplicate.textContent="Duplicate";duplicate.addEventListener("click",()=>duplicateQr(item));
   const remove=document.createElement("button");remove.type="button";remove.className="btn secondary";remove.textContent="Delete";remove.addEventListener("click",()=>deleteQr(item));
-  actions.append(download,duplicate,remove);card.append(preview,details,actions);library.append(card);
+  actions.append(download,edit,toggle,duplicate,remove);card.append(preview,details,actions);library.append(card);
  }
 }
 function downloadQrCard(preview,item){
@@ -134,7 +139,7 @@ function downloadQrCard(preview,item){
  const a=document.createElement("a");a.href=url;a.download=(item.label||"smolr-qr").trim().replace(/[^a-z0-9-_]+/gi,"-")+".png";document.body.append(a);a.click();a.remove();
 }
 async function duplicateQr(item){
- try{await api("/api/qr",{method:"POST",body:JSON.stringify({content:item.content,label:(item.label||"QR code")+" copy",link_id:item.link_id||null})});await loadQrCodes();message("qrMessage","QR code duplicated.")}
+ try{await api("/api/qr",{method:"POST",body:JSON.stringify({content:item.content,label:(item.label||"QR code")+" copy",link_id:item.link_id||null,campaign_id:item.campaign_id||null,type:item.qr_type,foreground:item.foreground,background:item.background})});await loadQrCodes();message("qrMessage","QR code duplicated.")}
  catch(e){message("qrMessage",e.message,true)}
 }
 async function deleteQr(item){
@@ -142,14 +147,30 @@ async function deleteQr(item){
  try{await api("/api/qr/"+encodeURIComponent(item.id),{method:"DELETE"});await loadQrCodes();message("qrMessage","QR code deleted.")}
  catch(e){message("qrMessage",e.message,true)}
 }
+let editingQr=null;
+function editQr(item){
+ editingQr=item;$("editQrLabel").value=item.label||"";$("editQrContent").value=item.content;$("editQrCampaign").value=item.campaign_id||"";$("editQrMessage").textContent="";$("qrEditDialog").showModal();
+}
+async function toggleQr(item){
+ try{await api("/api/qr/"+encodeURIComponent(item.id),{method:"PATCH",body:JSON.stringify({is_active:!item.is_active})});await loadQrCodes()}
+ catch(e){message("qrMessage",e.message,true)}
+}
 $("qrCreateForm").addEventListener("submit",async e=>{
  e.preventDefault();message("qrMessage","Saving QR code…");
  try{
   const content=$("qrContent").value.trim();if(!content)throw new Error("Enter a URL or text for your QR code.");
-  await api("/api/qr",{method:"POST",body:JSON.stringify({content,label:$("qrLabel").value.trim(),link_id:$("qrLinkId").value||null})});
-  $("qrCreateForm").reset();await loadQrCodes();message("qrMessage","Static QR saved to your workspace.");
+  const result=await api("/api/qr",{method:"POST",body:JSON.stringify({content,label:$("qrLabel").value.trim(),link_id:$("qrLinkId").value||null,campaign_id:$("qrCampaign").value||null,type:$("qrType").value,foreground:$("qrForeground").value,background:$("qrBackground").value})});
+  $("qrCreateForm").reset();$("qrForeground").value="#172B35";$("qrBackground").value="#FFFFFF";await loadQrCodes();message("qrMessage",(result.data.qr_type==="dynamic"?"Dynamic":"Static")+" QR saved to your workspace.");
  }catch(err){message("qrMessage",err.message,true)}
 });
+$("qrType").addEventListener("change",()=>{$("qrContent").placeholder=$("qrType").value==="dynamic"?"https://example.com":"https://example.com or any text";$("qrContentHint").textContent=$("qrType").value==="dynamic"?"Dynamic QR requires a website URL. You can change it later without reprinting.":"Static QR stores the exact text or URL. It cannot be changed after printing.";});
+$("qrEditForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!editingQr)return;
+ try{await api("/api/qr/"+encodeURIComponent(editingQr.id),{method:"PATCH",body:JSON.stringify({label:$("editQrLabel").value,content:$("editQrContent").value,campaign_id:$("editQrCampaign").value||null})});$("qrEditDialog").close();editingQr=null;await loadQrCodes();message("qrMessage","QR code updated.")}
+ catch(err){message("editQrMessage",err.message,true)}
+});
+$("closeQrEdit").addEventListener("click",()=>{$("qrEditDialog").close();editingQr=null});
+$("cancelQrEdit").addEventListener("click",()=>{$("qrEditDialog").close();editingQr=null});
 async function loadKeys(){const r=await api("/api/keys");$("keysList").innerHTML=r.data.map(k=>'<div class="key-row"><strong>'+escapeHtml(k.name)+'</strong> · '+escapeHtml(k.key_prefix)+'•••• · <span class="muted">Created '+new Date(k.created_at).toLocaleDateString()+'</span></div>').join("")||'<p class="muted tiny">No API keys created yet.</p>'}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("linkForm").addEventListener("submit",async e=>{
