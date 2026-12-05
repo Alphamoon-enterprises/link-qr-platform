@@ -291,6 +291,56 @@ body.dark .hero{
   }
 }
 
+
+/* Combined hero: intro and primary URL shortener share one visual section. */
+.hero{
+  min-height:0;
+  padding:clamp(54px,6vw,78px) 0 58px;
+  background-image:
+    linear-gradient(90deg,#fff 0%,rgba(255,255,255,.98) 34%,rgba(255,255,255,.78) 53%,rgba(255,255,255,.08) 82%),
+    linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 24%),
+    url('./assets/lighthouse-hero.webp');
+  background-repeat:no-repeat;
+  background-position:center,center,right center;
+  background-size:100% 100%,100% 100%,auto 100%;
+}
+.hero-content{width:min(760px,100%);max-width:760px}
+.hero-shortener{
+  width:min(760px,100%);
+  margin:30px 0 0;
+  padding:22px;
+  background:rgba(255,255,255,.97);
+  border:1px solid #E7E7E3;
+  border-radius:12px;
+  box-shadow:0 12px 36px rgba(37,37,37,.07);
+}
+.hero-shortener .preview-head{margin-bottom:18px}
+@media(max-width:760px){
+  .hero{
+    padding:36px 0 42px;
+    background-image:
+      linear-gradient(180deg,#fff 0%,rgba(255,255,255,.97) 36%,rgba(255,255,255,.82) 62%,rgba(255,255,255,.38) 100%),
+      url('./assets/lighthouse-hero.webp');
+    background-position:center,center bottom;
+    background-size:100% 100%,100% auto;
+  }
+  .hero-content{width:100%;max-width:560px}
+  .hero-shortener{width:100%;margin-top:26px;padding:18px}
+}
+body.dark .hero{
+  background-image:
+    linear-gradient(90deg,#121722 0%,rgba(18,23,34,.98) 34%,rgba(18,23,34,.78) 53%,rgba(18,23,34,.08) 82%),
+    linear-gradient(0deg,#121722 0%,rgba(18,23,34,0) 24%),
+    url('./assets/lighthouse-hero.webp');
+}
+body.dark .hero-shortener{background:rgba(26,34,48,.97);border-color:#2a3342}
+@media(max-width:760px){
+  body.dark .hero{
+    background-image:
+      linear-gradient(180deg,#121722 0%,rgba(18,23,34,.97) 36%,rgba(18,23,34,.82) 62%,rgba(18,23,34,.38) 100%),
+      url('./assets/lighthouse-hero.webp');
+  }
+}
 </style>
 </head>
 <body><div class="shell">
@@ -303,10 +353,7 @@ body.dark .hero{
  <p class="lead">Shorten long URLs, create QR codes, and share smarter — all in one simple platform.</p>
  <div class="hero-actions"><a class="btn secondary" href="#tools" style="text-decoration:none">Explore tools ↓</a></div>
 </div>
-</section>
-
-<section class="quick-link-section" aria-label="Shorten a link">
-<div class="preview" id="quickLink">
+<div class="preview hero-shortener" id="quickLink" aria-label="Shorten a link">
  <div class="preview-head"><strong>Shorten a link</strong></div>
  <label class="field-label" for="longUrl">Paste your long URL</label>
  <div class="url-row"><input id="longUrl" type="url" placeholder="https://your-long-link.com/..." autocomplete="url"><button class="btn primary" id="shortenBtn">Shorten URL →</button></div>
