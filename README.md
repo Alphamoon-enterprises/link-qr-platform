@@ -304,7 +304,8 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Progress log
 
-| 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |\n| 2026-12-05 | Smolr Pages demo | Added a sample business-page preview clearly labelled as non-publishable and linked it from the dashboard |\n| 2026-12-05 | Static QR Studio foundation | Added saved static QR creation, previews, PNG download, duplication and owner-scoped deletion; dynamic QR remains a separate milestone |
+| 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |\n| 2026-12-05 | Smolr Pages demo | Added a sample business-page preview clearly labelled as non-publishable and linked it from the dashboard |
+| 2026-12-05 | Static QR Studio foundation | Added saved static QR creation, previews, PNG download, duplication and owner-scoped deletion; dynamic QR remains a separate milestone |
 | 2026-12-05 | Link API query correction | Fixed duplicate SQL alias in link click-count query and included group/campaign IDs for the dashboard editor and filters |\nn| 2026-12-05 | Dashboard experience layer | Added workspace navigation and clearly labelled QR Studio, Pages, Notifications and Plans previews with warm-paper styling on `feature/dashboard-experience`; visual verification pending |\n| 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
 
 | Date | Milestone | Result |
