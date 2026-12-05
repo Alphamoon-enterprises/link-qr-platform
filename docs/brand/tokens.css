@@ -1,0 +1,76 @@
+/* Smolr V2 design tokens — draft stylesheet.
+   Reference implementation for the V2 facelift.
+   Not imported into the production page yet. */
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --smolr-charcoal: #252525;
+  --smolr-yellow: #FFC928;
+  --smolr-yellow-soft: #FFF5CC;
+
+  /* Surfaces */
+  --smolr-white: #FFFFFF;
+  --smolr-off-white: #F5F5F2;
+  --smolr-surface: #FFFFFF;
+
+  /* Text */
+  --smolr-text: var(--smolr-charcoal);
+  --smolr-text-muted: #64748B;
+  --smolr-text-inverse: #FFFFFF;
+
+  /* Borders and focus */
+  --smolr-border: #E7E7E3;
+  --smolr-focus: #B88700;
+
+  /* Typography */
+  --smolr-font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Radius */
+  --smolr-radius-sm: 0.625rem;
+  --smolr-radius-md: 0.875rem;
+  --smolr-radius-card: 1.125rem;
+  --smolr-radius-pill: 999px;
+
+  /* Spacing scale: 4px base */
+  --smolr-space-1: 0.25rem;
+  --smolr-space-2: 0.5rem;
+  --smolr-space-3: 0.75rem;
+  --smolr-space-4: 1rem;
+  --smolr-space-6: 1.5rem;
+  --smolr-space-8: 2rem;
+  --smolr-space-12: 3rem;
+  --smolr-space-16: 4rem;
+  --smolr-space-20: 5rem;
+
+  /* Layout */
+  --smolr-content-width: 75rem;
+  --smolr-page-gutter: clamp(1rem, 4vw, 2.5rem);
+
+  /* Motion */
+  --smolr-motion-fast: 140ms ease;
+  --smolr-motion-standard: 200ms ease;
+}
+
+html {
+  font-family: var(--smolr-font-family);
+  color: var(--smolr-text);
+  background: var(--smolr-white);
+}
+
+:focus-visible {
+  outline: 3px solid var(--smolr-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
