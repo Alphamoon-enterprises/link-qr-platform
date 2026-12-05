@@ -130,7 +130,7 @@ export async function onRequest({ request, env }) {
   const user = await requireUser(request, env);
   if (!user) return fail("Sign-in required.", 401);
   if (path === "/api/links" && request.method === "GET") {
-    const rows = await env.DB.prepare(`SELECT l.id, l.slug, l.destination_url, l.title, l.is_active, l.expires_at, l.created_at,
+    const rows = await env.DB.prepare(`SELECT l.id, l.slug, l.destination_url, l.title, l.is_active, l.expires_at, l.created_at, g.name AS group_name, c.name AS campaign_name,
       (SELECT COUNT(*) FROM click_events c WHERE c.link_id = l.id) AS clicks
       FROM links l LEFT JOIN link_groups g ON g.id=l.group_id LEFT JOIN campaigns c ON c.id=l.campaign_id WHERE l.user_id = ? ORDER BY l.created_at DESC LIMIT 200`).bind(user.id).all();
     return json({ data: rows.results });
@@ -143,12 +143,6 @@ export async function onRequest({ request, env }) {
         if (!owned) return fail("Selected " + field.replace("_id","") + " does not belong to this account.");
       }
     }
-    try { const link = await createLink(user.id, body, env); const short_url = new URL("/s/" + encodeURIComponent(link.slug), request.url).toString(); return json({ data: { ...link, short_url } }, 201); }
-    catch (e) { return fail(e.message); }
-  }
-  /* legacy create handler replaced */
-  if (false && path === "/api/links" && request.method === "POST") {
-    const body = await request.json().catch(() => ({}));
     try { const link = await createLink(user.id, body, env); const short_url = new URL("/s/" + encodeURIComponent(link.slug), request.url).toString(); return json({ data: { ...link, short_url } }, 201); }
     catch (e) { return fail(e.message); }
   }
@@ -171,6 +165,8 @@ export async function onRequest({ request, env }) {
           title=CASE WHEN ? THEN ? ELSE title END,
           is_active=CASE WHEN ? THEN ? ELSE is_active END,
           expires_at=CASE WHEN ? THEN ? ELSE expires_at END,
+          group_id=CASE WHEN ? THEN ? ELSE group_id END,
+          campaign_id=CASE WHEN ? THEN ? ELSE campaign_id END,
           updated_at=CURRENT_TIMESTAMP
           WHERE id=? AND user_id=?`)
           .bind(
@@ -179,6 +175,8 @@ export async function onRequest({ request, env }) {
             body.title !== undefined ? 1 : 0, body.title ?? null,
             body.is_active !== undefined ? 1 : 0, body.is_active ? 1 : 0,
             body.expires_at !== undefined ? 1 : 0, body.expires_at || null,
+            body.group_id !== undefined ? 1 : 0, body.group_id || null,
+            body.campaign_id !== undefined ? 1 : 0, body.campaign_id || null,
             link.id, user.id
           ).run();
       } catch { return fail("Alias is already in use."); }
