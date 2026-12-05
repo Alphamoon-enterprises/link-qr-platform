@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Smolr",
+  "short_name": "Smolr",
+  "description": "Make links smaller. Make impact bigger.",
+  "start_url": "/dashboard.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F1E9D9",
+  "theme_color": "#F1E9D9",
+  "icons": [
+    { "src": "/assets/smolr-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
