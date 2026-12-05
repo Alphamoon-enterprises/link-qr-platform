@@ -19,7 +19,6 @@
 <title>Smolr — Make links smaller.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 
 <style>
 :root{color-scheme:light;--blue:#3765f6;--mint:#70fc8e;--mist:#c0c6d0;--ghost:#f2f3f6;--ink:#191d25;--muted:#697386;--line:#e2e5eb;--surface:#fff;--soft:#f7f8fa;--qrbg:#fff}
@@ -180,8 +179,10 @@ h1 span::after{content:none !important;display:none !important}
 <div class="hero-art"><img src="./assets/lighthouse-hero.webp" alt="White lighthouse overlooking a misty rocky coastline beneath a golden sun" loading="eager" fetchpriority="high"></div>
 </section>
 <section class="section" id="tools"><div class="section-top"><div><div class="eyebrow">GET STARTED</div><h2>Tools that keep things simple.</h2></div><p>Useful utilities. No unnecessary steps.</p></div>
-<div class="tools"><article class="tool" id="qrStudio"><div class="tool-head"><h3>QR studio</h3><span class="tool-icon" aria-label="QR code icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v2h-2zM19 19h2v2h-2zM14 19h3v2h-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2z" fill="currentColor"/></svg></span></div><p>Turn any URL or text into a crisp QR code. Generate and download it right in your browser.</p><div class="qr-layout"><div class="qr-form"><label class="field-label" for="qrText">Destination URL or text</label><input class="qr-input" id="qrText" placeholder="https://example.com"><div class="qr-controls"><button class="btn primary" id="makeQr" type="button">Generate QR</button><button class="btn secondary" id="downloadQr" type="button">Download</button></div></div><div class="qr-preview" id="qrPreview"><span class="qr-placeholder">Your QR code<br>appears here</span></div></div><p class="qr-hint" id="qrHint">QR codes are generated in your browser. No destination is uploaded.</p></article>
-<article class="tool"><div class="tool-head"><h3>Link management</h3><span class="tool-icon" aria-label="Link management icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7M14 10.5a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 19.2l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><p>Create branded short links, organize destinations and update them whenever plans change.</p><div style="border:1px solid var(--line);padding:15px;border-radius:6px"><div style="font-size:11px;font-weight:700;margin-bottom:7px">Coming online next</div><div style="font-size:11px;color:var(--muted);line-height:1.7">Custom aliases · Editable destinations · Expiry controls · Link analytics</div></div><p class="notice">Requires the Cloudflare Worker and D1 database backend.</p></article></div>
+<div class="tools">
+<article class="tool"><div class="tool-head"><h3>QR Studio</h3><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v2h-2zM19 19h2v2h-2zM14 19h3v2h-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></div><p>Create QR codes for links, events and everyday sharing. Generate and download them privately in your browser.</p><a class="btn primary" href="/qr-studio.html" style="display:inline-block;text-decoration:none">Open QR Studio →</a></article>
+<article class="tool"><div class="tool-head"><h3>Link management</h3><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7M14 10.5a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 19.2l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><p>Manage your short links, update destinations and understand how they perform from one workspace.</p><a class="btn secondary" href="/signup.html?intent=signin&amp;next=%2Fdashboard.html" style="display:inline-block;text-decoration:none">Go to dashboard →</a></article>
+</div>
 <div class="feature-grid" id="features"><div class="feature"><h4>Clear by design</h4><p>A focused interface that keeps the important actions easy to find.</p></div><div class="feature"><h4>Built for every screen</h4><p>A responsive experience designed for mobile first, desktop included.</p></div><div class="feature"><h4>Useful insights</h4><p>Understand link activity with practical, readable analytics.</p></div></div></section>
 </main><footer class="footer"><span>© 2026 Alphamoon Enterprises. All rights reserved.</span><span><a href="/terms.html">Terms</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="/acceptable-use.html">Acceptable Use</a> &nbsp;·&nbsp; Made with purpose by <a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener">Alphamoon Enterprises</a></span></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -203,30 +204,6 @@ $('shortenBtn').addEventListener('click',async()=>{
  }catch(e){toast(e.message||'Something went wrong. Please try again.')}finally{button.disabled=false;button.textContent='Smolr it →'}
 });
 $('copyPreview').addEventListener('click',async()=>{if(!previewShortUrl){toast('Create a live link first.');return}try{await navigator.clipboard.writeText(previewShortUrl);toast('Live short link copied.')}catch(e){toast('Copy is unavailable in this browser.')}});
-let qrGenerated=false;
-function generateQr(value){if(!value){toast('Enter a URL or text first.');return false}if(!window.QRCode){toast('QR generator is loading. Please try again.');return false}$('qrPreview').innerHTML='';new QRCode($('qrPreview'),{text:value,width:112,height:112,colorDark:'#191d25',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});qrGenerated=true;return true}
-$('makeQr').addEventListener('click',()=>{if(generateQr($('qrText').value.trim()))toast('QR code generated.')});
-$('createDestinationQr').addEventListener('click',()=>{if(!previewShortUrl){toast('Create a live short link first.');return}$('qrText').value=previewShortUrl;$('qrHint').textContent='This QR code opens your live Smolr short link.';if(generateQr(previewShortUrl)){ $('qrStudio').scrollIntoView({behavior:'smooth',block:'center'});$('qrText').focus({preventScroll:true});toast('Live short link added to QR Studio.')}});
-$('downloadQr').addEventListener('click',()=>{
- const source=$('qrPreview').querySelector('canvas')||$('qrPreview').querySelector('img');
- if(!qrGenerated||!source){toast('Generate a QR code first.');return}
- const saveWithQuietZone=(image)=>{
-  const quiet=20;
-  const width=image.naturalWidth||image.width;
-  const height=image.naturalHeight||image.height;
-  const output=document.createElement('canvas');
-  output.width=width+quiet*2;output.height=height+quiet*2;
-  const context=output.getContext('2d');
-  context.fillStyle='#ffffff';context.fillRect(0,0,output.width,output.height);
-  context.imageSmoothingEnabled=false;
-  context.drawImage(image,quiet,quiet,width,height);
-  const a=document.createElement('a');a.href=output.toDataURL('image/png');a.download='smolr-qr.png';
-  document.body.appendChild(a);a.click();a.remove();
- };
- if(source instanceof HTMLCanvasElement){saveWithQuietZone(source)}
- else if(source.complete&&source.naturalWidth){saveWithQuietZone(source)}
- else{source.addEventListener('load',()=>saveWithQuietZone(source),{once:true})}
-});
 // Resume a pending Quick Link creation after Google authentication.
 const resumeParams=new URLSearchParams(location.search);
 if(resumeParams.get('create')==='1'&&resumeParams.get('destination')){
