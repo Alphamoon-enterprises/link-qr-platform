@@ -30,6 +30,7 @@
 .auth-main{display:flex;align-items:center;justify-content:center;padding:clamp(30px,7vh,76px) 16px}
 .auth-card{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:480px;margin:0;padding:clamp(26px,5vw,42px);border-radius:16px;gap:0}
 .auth-brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:25px;font-weight:800;letter-spacing:-1.2px;text-decoration:none}
+.auth-logo{display:block;width:150px;height:64px;max-width:100%;object-fit:contain;object-position:left center}
 .auth-brand .mark{width:42px;height:42px;border-radius:10px;font-size:25px}
 .auth-tagline{margin:16px 0 34px!important;font-size:clamp(21px,4vw,27px)!important;line-height:1.2!important;font-weight:800;letter-spacing:-.8px;color:var(--ink)}
 .auth-tagline span{color:var(--blue)}
