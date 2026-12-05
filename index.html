@@ -117,17 +117,17 @@ h1 span::after{content:"";display:block;width:72%;height:5px;background:#FFC928;
 .brand>span{display:none}
 @media(max-width:760px){.brand-mark{width:104px;height:42px}}
 
-/* Hero artwork — restrained right-side placement, clear of navigation and tools */
+/* Hero artwork — balanced right-side composition, matched to the approved reference */
 @media(min-width:761px){
  .hero{position:relative;isolation:isolate}
- .hero>div:first-child{position:relative;z-index:1}
- .hero-art{position:absolute;z-index:0;right:calc(-1 * clamp(20px,5vw,64px));top:8px;bottom:auto;width:58%;height:390px;display:block;overflow:hidden;background:transparent}
- .hero-art img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:72% center}
- .hero-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff 0%,#fff 27%,rgba(255,255,255,.92) 42%,rgba(255,255,255,.48) 59%,rgba(255,255,255,0) 78%)}
+ .hero>div:first-child{position:relative;z-index:1;max-width:510px}
+ .hero-art{position:absolute;z-index:0;right:calc(-1 * clamp(20px,5vw,64px));top:-8px;bottom:auto;width:64%;height:430px;display:block;overflow:hidden;background:transparent}
+ .hero-art img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center center}
+ .hero-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.98) 18%,rgba(255,255,255,.82) 34%,rgba(255,255,255,.38) 52%,rgba(255,255,255,0) 70%)}
 }
 @media(max-width:760px){
- .hero-art{position:relative;width:100%;height:270px;max-height:270px;margin-top:-4px;overflow:hidden;background:transparent}
- .hero-art img{width:100%;height:100%;max-height:270px;object-fit:cover;object-position:72% center}
+ .hero-art{position:relative;width:100%;height:250px;max-height:250px;margin-top:0;overflow:hidden;background:transparent}
+ .hero-art img{width:100%;height:100%;max-height:250px;object-fit:cover;object-position:center center}
  .hero-art:after{content:none}
 }
 .tool-icon{background:#fff3c5;color:#252525}
