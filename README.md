@@ -243,6 +243,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Current status
 
+- [x] Complete FAQ and Support pages with current-feature guidance, troubleshooting and security reminders.\n- [x] Restore the approved lighthouse homepage artwork and warm-paper/yellow accent direction, add Pages/Developer navigation, and connect homepage Quick Link QR handoff to the dashboard.\n
 - [x] Add a PWA manifest, Smolr app icon, install prompt handling, root-scoped service worker and branded offline fallback.
 - [ ] Verify installability and offline behaviour on Android Chrome and iOS Safari; confirm cached shell never caches API or redirect responses.
 
@@ -295,7 +296,7 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Verify link creation, custom alias, `/s/:slug` redirect and click tracking end-to-end (user confirmed redirect and click count).
 - [ ] Verify API key creation and authenticated API requests end-to-end.
 - [x] Implement dashboard controls for editing, pausing, resuming, expiry updates and deletion (production testing still pending).
-- [ ] Add QR record persistence from the QR Studio UI and dynamic QR workflows.
+- [x] Add static QR record persistence and management from the dashboard QR Studio UI.\n- [ ] Implement dynamic QR token/redirect schema, scan attribution and dynamic QR workflows.
 - [ ] Apply `migrations/0002_link_organisation.sql` to the production D1 database before using link groups/campaigns.
 - [x] Add account-scoped link groups and campaigns to the dashboard on `feature/link-organisation` (production migration pending).
 - [ ] Add richer analytics and date/device/referrer reports.
@@ -309,11 +310,11 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Verify link and static QR create/edit/duplicate/delete flows against a test D1 database and mobile browsers; then plan the dynamic QR schema and redirect implementation and production checks for dashboard link-management actions, QR record persistence/dynamic QR workflows, and API-key creation/authenticated API requests. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
+**Resume here:** Visually verify the integrated lighthouse homepage and dashboard on mobile/desktop; run link and static QR create/edit/duplicate/delete flows against a test D1 database; then design dynamic QR redirects and complete PWA device verification. Keep production migrations and deployment separate until approved. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
 
 ### Progress log
 
-| 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |
+| 2026-12-05 | Lighthouse homepage integration | Integrated the approved lighthouse hero and logo assets, warm paper palette, product navigation and Quick Link-to-QR handoff on the feature branch |\n| 2026-12-05 | FAQ and Support content | Replaced empty page shells with product FAQs and practical support/troubleshooting guidance |\n| 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |
 | 2026-12-05 | PWA foundation | Added installable web app manifest, bee app icon, install prompt handler, offline service worker and fallback page; device verification pending |
 | 2026-12-05 | Developer API preview | Added a developer landing page that lists only current endpoints and labels playground, scopes, quotas and additional APIs as planned |
 | 2026-12-05 | Smolr Pages demo | Added a sample business-page preview clearly labelled as non-publishable and linked it from the dashboard |
