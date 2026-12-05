@@ -331,3 +331,12 @@ Do not mark an item complete merely because code exists; mark it complete only a
 - Updated homepage hero copy, Quick Link action (**Smolr it →**) and navigation CTA (**Get me in →**).
 - Standardized visible business attribution to **Alphamoon Enterprises**.
 - Policy links have been wired into the interface; initial policy draft pages are now present; legal review, contact details and final operational commitments remain pending before public launch.
+
+
+---
+
+## Design decisions and facelifts
+
+Significant product and visual decisions are recorded separately so the main README remains a practical technical and product reference.
+
+- **[Smolr Brand Evolution — Blue to Yellow](docs/brand-evolution-blue-to-yellow.md):** bee identity, minimal visual direction, colour system, homepage structure, dedicated QR Studio and authentication-card facelift. This is the active facelift record; implementation and live verification are tracked separately.
