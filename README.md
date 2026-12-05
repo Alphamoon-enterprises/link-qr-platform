@@ -296,7 +296,11 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Add account-scoped link groups and campaigns to the dashboard on `feature/link-organisation` (production migration pending).
 - [ ] Add richer analytics and date/device/referrer reports.
 - [ ] Add API rate limiting, scopes, quotas, key revocation UI and usage reporting.
-- [ ] Add automated tests, validation and security review.\n- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.\n- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and approve policy versions for public launch.\n- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.\n- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and publish approved policy versions.
+- [ ] Add automated tests, validation and security review.
+- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.
+- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and approve policy versions for public launch.
+- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.
+- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and publish approved policy versions.
 - [ ] Add payment gateway and subscription billing (ON HOLD pending GST readiness).
 
 ### Next action / resume point
@@ -305,9 +309,12 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Progress log
 
-| 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |\n| 2026-12-05 | Developer API preview | Added a developer landing page that lists only current endpoints and labels playground, scopes, quotas and additional APIs as planned |\n| 2026-12-05 | Smolr Pages demo | Added a sample business-page preview clearly labelled as non-publishable and linked it from the dashboard |
+| 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |
+| 2026-12-05 | Developer API preview | Added a developer landing page that lists only current endpoints and labels playground, scopes, quotas and additional APIs as planned |
+| 2026-12-05 | Smolr Pages demo | Added a sample business-page preview clearly labelled as non-publishable and linked it from the dashboard |
 | 2026-12-05 | Static QR Studio foundation | Added saved static QR creation, previews, PNG download, duplication and owner-scoped deletion; dynamic QR remains a separate milestone |
-| 2026-12-05 | Link API query correction | Fixed duplicate SQL alias in link click-count query and included group/campaign IDs for the dashboard editor and filters |\nn| 2026-12-05 | Dashboard experience layer | Added workspace navigation and clearly labelled QR Studio, Pages, Notifications and Plans previews with warm-paper styling on `feature/dashboard-experience`; visual verification pending |\n| 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
+| 2026-12-05 | Link API query correction | Fixed duplicate SQL alias in link click-count query and included group/campaign IDs for the dashboard editor and filters |\nn| 2026-12-05 | Dashboard experience layer | Added workspace navigation and clearly labelled QR Studio, Pages, Notifications and Plans previews with warm-paper styling on `feature/dashboard-experience`; visual verification pending |
+| 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
 
 | Date | Milestone | Result |
 |---|---|---|
