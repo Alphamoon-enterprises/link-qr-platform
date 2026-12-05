@@ -155,7 +155,8 @@ The current deployment is a static Pages site. The server-side functions become 
 
 ```text
 .
-├── index.html                 # Public landing page and QR generator
+├── index.html                 # Public landing page and Quick Link
+├── qr-studio.html             # Dedicated browser-based QR creation page
 ├── dashboard.html             # Google sign-in and user workspace
 ├── signup.html                 # Unified Google sign-up/sign-in entry point
 ├── signup.js                   # Shared Google authentication flow and safe return navigation
@@ -173,7 +174,8 @@ The current deployment is a static Pages site. The server-side functions become 
 ├── privacy.html               # Privacy Policy draft
 ├── acceptable-use.html        # Acceptable Use Policy draft
 ├── docs/
-│   └── API.md                 # Developer API reference
+│   ├── API.md                 # Developer API reference
+│   └── brand-evolution-blue-to-yellow.md # Smolr brand facelift decision record
 ├── _headers                   # Static security headers
 └── README.md                  # Product specification and living progress
 ```
@@ -340,3 +342,27 @@ Do not mark an item complete merely because code exists; mark it complete only a
 Significant product and visual decisions are recorded separately so the main README remains a practical technical and product reference.
 
 - **[Smolr Brand Evolution — Blue to Yellow](docs/brand-evolution-blue-to-yellow.md):** bee identity, minimal visual direction, colour system, homepage structure, dedicated QR Studio and authentication-card facelift. This is the active facelift record; implementation and live verification are tracked separately.
+
+### Active facelift branch: `facelift/blue-to-yellow`
+
+- [x] Record the bee identity and minimal visual direction.
+- [x] Rebuild the public homepage structure and copy.
+- [x] Move basic QR generation to a dedicated `/qr-studio.html` page.
+- [x] Refresh the unified Google authentication card styling.
+- [x] Exclude the new static QR Studio page from Pages Functions routing.
+- [ ] Review the branch at mobile and desktop widths.
+- [ ] Verify Quick Link authentication return and link creation.
+- [ ] Verify QR generation, PNG download and homepage URL handoff.
+- [ ] Verify Google sign-in and static page delivery on Cloudflare Pages.
+
+**Deployment status:** These changes are committed to the facelift branch only. Production deployment and browser/device verification have not yet been performed.
+
+
+### 2026-12-05 — Blue to Yellow facelift
+- Created the separate brand decision record at `docs/brand-evolution-blue-to-yellow.md`.
+- Started the `facelift/blue-to-yellow` branch to keep the redesign isolated from production.
+- Rebuilt the homepage with a minimal bee identity, navy/blue/yellow palette, clearer Quick Link invitation, QR Studio promotion and simpler benefit copy.
+- Added a dedicated basic QR Studio page with browser-side QR generation, PNG download and short-link handoff.
+- Refreshed the unified Google authentication card while preserving the existing Google sign-in flow.
+- Added the QR Studio static-page exclusion to `_routes.json`.
+- Source changes are committed on the facelift branch; visual, functional and production verification remain pending.
