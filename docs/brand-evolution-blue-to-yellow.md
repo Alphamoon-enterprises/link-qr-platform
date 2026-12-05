@@ -35,6 +35,22 @@ Smolr is evolving from a blue-only utility interface into a more distinctive, fr
 
 Blue remains the primary action colour. Yellow is an accent, not a replacement for all blue controls. This preserves continuity while making the bee identity recognisable.
 
+## Bee brand language and flight-path signature
+
+**Approved footer sign-off:** “Thanks for 🐝-ing here!”
+
+- Use this exact phrase as Smolr's small, friendly footer signature across the homepage, QR Studio, authentication and dashboard surfaces.
+- Keep the sign-off visually quiet: small type, normal footer hierarchy, and no badge, banner or oversized mascot treatment.
+- “Let it 🐝” may be used sparingly in campaign or onboarding copy, not as a replacement for clear product instructions.
+- Keep the bee itself as a helpful companion, not a character that competes with the product.
+
+### Dashed flight path
+
+- A fine, simple dashed flight path may appear as a small decorative detail in footers, welcome/empty states or successful-action moments.
+- Use it selectively and vary its placement; do not draw a large path across every screen.
+- Keep it low-contrast, lightweight and secondary to the content. Avoid continuous animation by default; if motion is later introduced, respect reduced-motion preferences.
+- Treat the path as decoration and hide it from assistive technology so it does not add noise to screen-reader output.
+
 ## Voice and copy principles
 
 - Use short, polite, everyday words.
@@ -73,6 +89,7 @@ This facelift covers public homepage presentation, a dedicated basic QR Studio p
 
 ## Implementation and verification checklist
 
+- [x] Record the approved bee footer sign-off and subtle flight-path guidance.
 - [ ] Review the facelift branch at mobile and desktop widths.
 - [ ] Verify Quick Link signed-out flow and return-to-create behaviour.
 - [ ] Verify authenticated link creation and copy action.
