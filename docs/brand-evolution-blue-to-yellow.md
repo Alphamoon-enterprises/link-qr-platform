@@ -102,3 +102,8 @@ This facelift covers public homepage presentation, a dedicated basic QR Studio p
 ## Design rationale
 
 “Blue to Yellow” describes the identity evolution, not a literal replacement of blue with yellow. Blue remains the primary interaction colour; yellow gives the bee its own recognisable accent. The aim is a calmer, cleaner interface with a memorable symbol — not a crowded mascot-led landing page.
+
+
+## Experience Layer page architecture
+
+The approved public navigation, page map, footer system, authenticated workspace structure and next milestone are recorded separately in [docs/experience-layer-architecture.md](experience-layer-architecture.md). The header remains intentionally minimal: Home, QR Studio and one unified Google sign-in/get-started entry. FAQ and Contact are separate footer-linked pages.
