@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F1E9D9">
+<meta name="description" content="Preview Smolr Pages — simple, shareable pages for your business and ideas.">
+<title>Smolr Pages — Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#F1E9D9;--card:#FAF7EF;--ink:#172B35;--muted:#716F68;--line:#E5DCCB;--honey:#E8B936;--brown:#A68C69}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.shell{max-width:1080px;margin:auto;padding:0 24px}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:22px;font-weight:800;letter-spacing:-1px}.mark{width:32px;height:32px;display:grid;place-items:center;background:var(--honey);border-radius:9px;font-size:18px}
+.back{color:#80621D;text-decoration:none;font-size:12px;font-weight:700}
+.hero{padding:54px 0 30px;max-width:760px}.eyebrow{color:#96701C;font-size:10px;font-weight:800;letter-spacing:1.4px}.hero h1{margin:12px 0;font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-2.7px}.hero h1 span{color:#98731D}.hero p{max-width:590px;color:var(--muted);font-size:14px;line-height:1.75}
+.preview-wrap{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:30px;align-items:start;padding-bottom:70px}
+.demo-frame{padding:16px;border:1px solid var(--line);border-radius:20px;background:#E8DFCE;box-shadow:0 20px 60px rgba(66,53,32,.08)}
+.sample-page{max-width:520px;margin:auto;padding:22px;border:1px solid #EEE5D6;border-radius:14px;background:#FFFCF6}
+.cover{height:150px;position:relative;overflow:hidden;border-radius:10px;background:linear-gradient(135deg,#E8C88E,#C18B58 58%,#6B7662)}
+.cover:before,.cover:after{content:"";position:absolute;border-radius:50%;background:rgba(255,250,238,.35)}
+.cover:before{width:190px;height:190px;right:-22px;top:-90px}.cover:after{width:120px;height:120px;left:32px;bottom:-72px}
+.avatar{width:66px;height:66px;margin:-33px 0 0 18px;position:relative;display:grid;place-items:center;border:4px solid #FFFCF6;border-radius:50%;background:#F0E2C8;color:#6D562D;font-size:22px;font-weight:800}
+.sample-page h2{margin:12px 0 4px;font-size:24px;letter-spacing:-1px}.sample-tag{color:#92733D;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}.sample-copy{margin:10px 0 16px;color:#777166;font-size:12px;line-height:1.7}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action{padding:11px 8px;border:1px solid #E5DCCB;border-radius:8px;background:#F7F0E4;color:#4F493E;text-align:center;font-size:11px;font-weight:700}
+.sample-section{margin-top:24px}.sample-section h3{margin:0 0 10px;font-size:14px}.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.service{padding:12px;border:1px solid #EEE5D6;border-radius:8px}.service b{display:block;font-size:11px}.service span{display:block;margin-top:5px;color:#827B6E;font-size:10px;line-height:1.5}
+.page-footer{margin-top:22px;padding-top:15px;border-top:1px solid #EEE5D6;color:#9B907E;text-align:center;font-size:9px}
+.side{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.status{display:inline-flex;padding:6px 9px;border-radius:20px;background:#F0E5CE;color:#80621D;font-size:9px;font-weight:800;letter-spacing:.7px}.side h2{margin:14px 0 8px;font-size:20px;letter-spacing:-.8px}.side p,.side li{color:var(--muted);font-size:12px;line-height:1.7}.side ul{padding-left:18px}.side .btn{display:block;margin-top:18px;padding:12px;border-radius:8px;background:var(--ink);color:#FFF9ED;text-align:center;text-decoration:none;font-size:11px;font-weight:750}
+.footer{display:flex;justify-content:space-between;gap:14px;padding:22px 0 30px;border-top:1px solid var(--line);color:#817765;font-size:10px}.footer a{color:var(--ink);text-decoration:none;font-weight:700}
+@media(max-width:760px){.shell{padding:0 16px}.topbar{height:64px}.hero{padding:42px 0 22px}.hero h1{letter-spacing:-1.8px}.preview-wrap{grid-template-columns:1fr;gap:14px;padding-bottom:42px}.demo-frame{padding:9px}.sample-page{padding:16px}.cover{height:125px}.side{order:-1}.footer{flex-direction:column}}
+</style>
+<link rel="manifest" href="/manifest.json">
+<style>
+.install-pwa{padding:9px 11px;border:1px solid #E5DCCB;border-radius:8px;background:#FFFCF6;color:#34434A;font:700 11px Inter,system-ui,sans-serif;cursor:pointer}
+.install-pwa[hidden]{display:none!important}
+.header-actions{display:flex;align-items:center;gap:12px}
+</style>
+</head>
+<body><div class="shell">
+<header class="topbar"><a class="brand" href="/"><span class="mark">s.</span>smolr</a><div class="header-actions"><button class="install-pwa" data-install-pwa type="button" hidden>Install app</button><a class="back" href="/dashboard.html">← Back to workspace</a></div></header>
+<main>
+<section class="hero"><div class="eyebrow">A FIRST LOOK AT SMOLR PAGES</div><h1>Your business deserves a <span>little space.</span></h1><p>One simple page for the things people need to know — what you do, what you offer and how to reach you. Here's a sample of the experience we're building.</p></section>
+<section class="preview-wrap" aria-label="Smolr Pages sample preview">
+<div class="demo-frame"><article class="sample-page">
+<div class="cover" aria-hidden="true"></div><div class="avatar" aria-hidden="true">M</div>
+<div class="sample-tag">Sample business page</div><h2>Meadow & Muse</h2><p class="sample-copy">Thoughtful everyday pieces, handpicked with care. Explore our latest collection and get in touch for details.</p>
+<div class="actions"><div class="action">View collection ↗</div><div class="action">Message us ↗</div></div>
+<section class="sample-section"><h3>A little of what we do</h3><div class="service-grid"><div class="service"><b>Everyday edit</b><span>Easy pieces for the everyday.</span></div><div class="service"><b>Occasion wear</b><span>Something special for your moments.</span></div><div class="service"><b>Gift picks</b><span>Small finds, thoughtfully chosen.</span></div><div class="service"><b>Personal help</b><span>Need a hand? We're happy to help.</span></div></div></section>
+<div class="page-footer">A sample layout made with Smolr Pages</div>
+</article></div>
+<aside class="side"><span class="status">PREVIEW · NOT PUBLISHABLE</span><h2>Smolr Pages is on its way.</h2><p>This is a visual demo, not a live customer page. Page creation, publishing, custom URLs and analytics are still in development.</p><ul><li>Mobile-first business pages</li><li>Links, services and contact actions</li><li>QR sharing and simple insights</li></ul><a class="btn" href="/dashboard.html">Back to Smolr workspace</a></aside>
+</section>
+</main>
+<footer class="footer"><span>© 2026 Alphamoon Enterprises.</span><span><a href="/faq.html">FAQ</a> · <a href="/support.html">Support</a> · <a href="/privacy.html">Privacy</a></span></footer>
+</div><script src="/pwa.js" defer></script>
+</body></html>

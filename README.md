@@ -243,6 +243,31 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Current status
 
+- [x] Complete FAQ and Support pages with current-feature guidance, troubleshooting and security reminders.
+- [x] Restore the approved lighthouse homepage artwork and warm-paper/yellow accent direction, add Pages/Developer navigation, and connect homepage Quick Link QR handoff to the dashboard.
+
+- [x] Add a PWA manifest, Smolr app icon, install prompt handling, root-scoped service worker and branded offline fallback.
+- [ ] Verify installability and offline behaviour on Android Chrome and iOS Safari; confirm cached shell never caches API or redirect responses.
+
+- [x] Add the Smolr developer API preview page with a clear distinction between implemented API v1 endpoints and roadmap items.
+
+- [x] Add a clearly labelled Smolr Pages demo preview and link it from the dashboard; publishing remains unavailable.
+
+- [x] Expand QR Studio with static and dynamic QR creation, editable dynamic destinations, campaign association, colour controls, PNG export, pause/resume, duplication and deletion.
+- [x] Add stable `/q/:token` redirects and owner-scoped QR scan analytics; legacy QR records remain static by default.
+- [ ] Apply migration `0003_dynamic_qr.sql` to a test D1 database and verify create/edit/pause/resume/scan tracking on mobile and desktop.
+- [ ] Verify PNG export, contrast/scannability and QR destination changes before production.
+
+- [x] Add link search and group/campaign/status filters to the dashboard library on `feature/dashboard-experience`.
+- [x] Replace prompt-based link editing with an owner-scoped edit dialog for destination, alias, title, group, campaign and expiry.
+- [x] Add owner-controlled expiry when creating a link; the API validates future expiry values.
+- [x] Add link duplication with a fresh generated slug and copied destination/title/group/campaign; duplicated links start without expiry.
+- [ ] Verify link filters, edits, duplication and expiry end-to-end against a test D1 database before production.
+- [x] Correct the links-list SQL click-count subquery alias and return group/campaign IDs required by dashboard filters and editing.
+
+- [ ] Visually verify the dashboard experience layer on mobile and desktop.
+- [x] Add the initial dashboard experience layer on `feature/dashboard-experience`: warm-paper styling, workspace navigation, and clearly labelled QR Studio, Pages, Notifications and Plans preview cards. This is a UI foundation only; preview cards do not imply those services are fully implemented.
+
 - [x] Initial Smolr landing page and visual identity.
 - [x] Responsive layout and light/dark theme toggle.
 - [x] Browser QR generation and PNG download.
@@ -274,17 +299,35 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Verify link creation, custom alias, `/s/:slug` redirect and click tracking end-to-end (user confirmed redirect and click count).
 - [ ] Verify API key creation and authenticated API requests end-to-end.
 - [x] Implement dashboard controls for editing, pausing, resuming, expiry updates and deletion (production testing still pending).
-- [ ] Add QR record persistence from the QR Studio UI and dynamic QR workflows.
+- [x] Add static QR record persistence and management from the dashboard QR Studio UI.
+- [x] Implement dynamic QR token/redirect schema, scan attribution and dashboard workflows on `feature/dynamic-qr-studio`; D1 migration and end-to-end verification pending.
+- [ ] Apply `migrations/0002_link_organisation.sql` to the production D1 database before using link groups/campaigns.
+- [x] Add account-scoped link groups and campaigns to the dashboard on `feature/link-organisation` (production migration pending).
 - [ ] Add richer analytics and date/device/referrer reports.
 - [ ] Add API rate limiting, scopes, quotas, key revocation UI and usage reporting.
-- [ ] Add automated tests, validation and security review.\n- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.\n- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and approve policy versions for public launch.\n- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.\n- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and publish approved policy versions.
+- [ ] Add automated tests, validation and security review.
+- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.
+- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and approve policy versions for public launch.
+- [x] Add initial Terms of Service, Privacy Policy and Acceptable Use Policy draft pages and link them from the site.
+- [ ] Complete legal review, add official support/privacy contact details, finalize retention/deletion practices and publish approved policy versions.
 - [ ] Add payment gateway and subscription billing (ON HOLD pending GST readiness).
 
 ### Next action / resume point
 
-**Resume here:** Visually verify the refreshed warm-beige signup page on mobile, tablet and desktop, then complete production checks for dashboard link-management actions, QR record persistence/dynamic QR workflows, and API-key creation/authenticated API requests. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
+**Resume here:** Apply `migrations/0003_dynamic_qr.sql` after confirming `0002_link_organisation.sql` is applied in a test D1 database; test dynamic QR create/edit/pause/resume/scan analytics and static QR regression; visually verify on mobile/desktop. Keep production migrations and deployment separate until approved. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
 
 ### Progress log
+
+| 2026-12-05 | Lighthouse homepage integration | Integrated the approved lighthouse hero and logo assets, warm paper palette, product navigation and Quick Link-to-QR handoff on the feature branch |
+| 2026-12-05 | FAQ and Support content | Replaced empty page shells with product FAQs and practical support/troubleshooting guidance |
+| 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |
+| 2026-12-05 | PWA foundation | Added installable web app manifest, bee app icon, install prompt handler, offline service worker and fallback page; device verification pending |
+| 2026-12-05 | Developer API preview | Added a developer landing page that lists only current endpoints and labels playground, scopes, quotas and additional APIs as planned |
+| 2026-12-05 | Smolr Pages demo | Added a sample business-page preview clearly labelled as non-publishable and linked it from the dashboard |
+| 2026-12-05 | Static QR Studio foundation | Added saved static QR creation, previews, PNG download, duplication and owner-scoped deletion |\n| 2026-12-05 | Dynamic QR Studio | Added stable `/q/:token` redirects, editable destinations, pause/resume, campaign association, colour controls and scan attribution on `feature/dynamic-qr-studio`; migration and end-to-end verification pending |
+| 2026-12-05 | Link API query correction | Fixed duplicate SQL alias in link click-count query and included group/campaign IDs for the dashboard editor and filters |
+| 2026-12-05 | Dashboard experience layer | Added workspace navigation and clearly labelled QR Studio, Pages, Notifications and Plans previews with warm-paper styling on `feature/dashboard-experience`; visual verification pending |
+| 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
 
 | Date | Milestone | Result |
 |---|---|---|

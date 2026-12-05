@@ -76,8 +76,8 @@ async function createLink(userId, body, env) {
   }
   const id = randomId();
   try {
-    await env.DB.prepare("INSERT INTO links (id, user_id, slug, destination_url, title, expires_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(id, userId, slug, destination, String(body.title || "").slice(0, 100) || null, body.expires_at || null).run();
+    await env.DB.prepare("INSERT INTO links (id, user_id, slug, destination_url, title, expires_at, group_id, campaign_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(id, userId, slug, destination, String(body.title || "").slice(0, 100) || null, body.expires_at || null, body.group_id || null, body.campaign_id || null).run();
   } catch (e) {
     if (String(e).includes("UNIQUE")) throw new Error("That short alias is already taken.");
     throw e;
@@ -94,6 +94,12 @@ async function apiV1(request, env, path) {
   }
   if (path === "/api/v1/links" && method === "POST") {
     const body = await request.json().catch(() => ({}));
+    for (const [field, table] of [["group_id","link_groups"],["campaign_id","campaigns"]]) {
+      if (body[field]) {
+        const owned = await env.DB.prepare("SELECT id FROM " + table + " WHERE id=? AND user_id=?").bind(body[field],user.id).first();
+        if (!owned) return fail("Selected " + field.replace("_id","") + " does not belong to this account.");
+      }
+    }
     try {
       const link = await createLink(user.id, body, env);
       return json({ data: { ...link, short_url: new URL("/s/" + link.slug, request.url).toString() } }, 201);
@@ -130,13 +136,19 @@ export async function onRequest({ request, env }) {
   const user = await requireUser(request, env);
   if (!user) return fail("Sign-in required.", 401);
   if (path === "/api/links" && request.method === "GET") {
-    const rows = await env.DB.prepare(`SELECT l.id, l.slug, l.destination_url, l.title, l.is_active, l.expires_at, l.created_at,
-      (SELECT COUNT(*) FROM click_events c WHERE c.link_id = l.id) AS clicks
-      FROM links l WHERE l.user_id = ? ORDER BY l.created_at DESC LIMIT 200`).bind(user.id).all();
+    const rows = await env.DB.prepare(`SELECT l.id, l.slug, l.destination_url, l.title, l.is_active, l.expires_at, l.created_at, l.group_id, l.campaign_id, g.name AS group_name, c.name AS campaign_name,
+      (SELECT COUNT(*) FROM click_events ce WHERE ce.link_id = l.id) AS clicks
+      FROM links l LEFT JOIN link_groups g ON g.id=l.group_id LEFT JOIN campaigns c ON c.id=l.campaign_id WHERE l.user_id = ? ORDER BY l.created_at DESC LIMIT 200`).bind(user.id).all();
     return json({ data: rows.results });
   }
   if (path === "/api/links" && request.method === "POST") {
     const body = await request.json().catch(() => ({}));
+    for (const [field, table] of [["group_id","link_groups"],["campaign_id","campaigns"]]) {
+      if (body[field]) {
+        const owned = await env.DB.prepare("SELECT id FROM " + table + " WHERE id=? AND user_id=?").bind(body[field],user.id).first();
+        if (!owned) return fail("Selected " + field.replace("_id","") + " does not belong to this account.");
+      }
+    }
     try { const link = await createLink(user.id, body, env); const short_url = new URL("/s/" + encodeURIComponent(link.slug), request.url).toString(); return json({ data: { ...link, short_url } }, 201); }
     catch (e) { return fail(e.message); }
   }
@@ -148,6 +160,12 @@ export async function onRequest({ request, env }) {
       const body = await request.json().catch(() => ({}));
       if (body.destination_url !== undefined && !validDestination(body.destination_url)) return fail("Invalid destination URL.");
       if (body.slug !== undefined && !slugValid(body.slug)) return fail("Invalid alias.");
+      for (const [field, table] of [["group_id","link_groups"],["campaign_id","campaigns"]]) {
+        if (body[field]) {
+          const owned = await env.DB.prepare("SELECT id FROM " + table + " WHERE id=? AND user_id=?").bind(body[field],user.id).first();
+          if (!owned) return fail("Selected " + field.replace("_id","") + " does not belong to this account.");
+        }
+      }
       if (body.expires_at) {
         const expiry = Date.parse(body.expires_at);
         if (!Number.isFinite(expiry) || expiry <= Date.now()) return fail("Expiry must be a valid future date and time.");
@@ -159,6 +177,8 @@ export async function onRequest({ request, env }) {
           title=CASE WHEN ? THEN ? ELSE title END,
           is_active=CASE WHEN ? THEN ? ELSE is_active END,
           expires_at=CASE WHEN ? THEN ? ELSE expires_at END,
+          group_id=CASE WHEN ? THEN ? ELSE group_id END,
+          campaign_id=CASE WHEN ? THEN ? ELSE campaign_id END,
           updated_at=CURRENT_TIMESTAMP
           WHERE id=? AND user_id=?`)
           .bind(
@@ -167,6 +187,8 @@ export async function onRequest({ request, env }) {
             body.title !== undefined ? 1 : 0, body.title ?? null,
             body.is_active !== undefined ? 1 : 0, body.is_active ? 1 : 0,
             body.expires_at !== undefined ? 1 : 0, body.expires_at || null,
+            body.group_id !== undefined ? 1 : 0, body.group_id || null,
+            body.campaign_id !== undefined ? 1 : 0, body.campaign_id || null,
             link.id, user.id
           ).run();
       } catch { return fail("Alias is already in use."); }
@@ -177,18 +199,86 @@ export async function onRequest({ request, env }) {
       return json({ ok: true });
     }
   }
+  const organisationMatch = path.match(/^\/api\/(groups|campaigns)(?:\/([a-f0-9]+))?$/);
+  if (organisationMatch) {
+    const table = organisationMatch[1] === "groups" ? "link_groups" : "campaigns";
+    const kind = organisationMatch[1] === "groups" ? "group" : "campaign";
+    const itemId = organisationMatch[2];
+    if (request.method === "GET" && !itemId) {
+      const rows = await env.DB.prepare("SELECT id, name, created_at FROM " + table + " WHERE user_id=? ORDER BY name COLLATE NOCASE").bind(user.id).all();
+      return json({ data: rows.results });
+    }
+    if (request.method === "POST" && !itemId) {
+      const body = await request.json().catch(() => ({}));
+      const name = String(body.name || "").trim().slice(0, 80);
+      if (!name) return fail("A " + kind + " name is required.");
+      const id = randomId();
+      try { await env.DB.prepare("INSERT INTO " + table + " (id,user_id,name) VALUES (?,?,?)").bind(id,user.id,name).run(); }
+      catch (e) { if (String(e).includes("UNIQUE")) return fail("That " + kind + " already exists."); throw e; }
+      return json({ data: { id, name } }, 201);
+    }
+    if (request.method === "DELETE" && itemId) {
+      const owned = await env.DB.prepare("SELECT id FROM " + table + " WHERE id=? AND user_id=?").bind(itemId,user.id).first();
+      if (!owned) return fail(kind + " not found.",404);
+      await env.DB.prepare("DELETE FROM " + table + " WHERE id=? AND user_id=?").bind(itemId,user.id).run();
+      return json({ ok:true });
+    }
+  }
   if (path === "/api/qr" && request.method === "GET") {
-    const rows = await env.DB.prepare("SELECT id, link_id, label, content, created_at FROM qr_codes WHERE user_id = ? ORDER BY created_at DESC LIMIT 100").bind(user.id).all();
-    return json({ data: rows.results });
+    const rows = await env.DB.prepare(`SELECT q.id,q.link_id,q.campaign_id,q.label,q.content,q.qr_type,q.token,q.is_active,q.foreground,q.background,q.created_at,q.updated_at,c.name AS campaign_name,(SELECT COUNT(*) FROM qr_scan_events e WHERE e.qr_id=q.id) AS scans FROM qr_codes q LEFT JOIN campaigns c ON c.id=q.campaign_id WHERE q.user_id=? ORDER BY q.created_at DESC LIMIT 100`).bind(user.id).all();
+    const origin = new URL(request.url).origin;
+    return json({ data: rows.results.map(q => ({...q, qr_url:q.qr_type==="dynamic" ? origin+"/q/"+q.token : null})) });
   }
   if (path === "/api/qr" && request.method === "POST") {
     const body = await request.json().catch(() => ({}));
+    const type = body.type === "dynamic" ? "dynamic" : "static";
     const content = String(body.content || "").trim();
     if (!content || content.length > 2048) return fail("QR content is required and must be under 2,048 characters.");
-    const id = randomId();
-    await env.DB.prepare("INSERT INTO qr_codes (id, user_id, link_id, label, content) VALUES (?, ?, ?, ?, ?)")
-      .bind(id, user.id, body.link_id || null, String(body.label || "").slice(0, 100) || null, content).run();
-    return json({ data: { id, content, label: body.label || null } }, 201);
+    if (type === "dynamic") { try { const u = new URL(content); if (!["http:","https:"].includes(u.protocol)) throw new Error(); } catch { return fail("Dynamic QR destinations must be valid HTTP or HTTPS URLs."); } }
+    if (body.link_id) {
+      const ownedLink = await env.DB.prepare("SELECT id FROM links WHERE id=? AND user_id=?").bind(body.link_id,user.id).first();
+      if (!ownedLink) return fail("Selected link does not belong to this account.");
+    }
+    if (body.campaign_id) {
+      const ownedCampaign = await env.DB.prepare("SELECT id FROM campaigns WHERE id=? AND user_id=?").bind(body.campaign_id,user.id).first();
+      if (!ownedCampaign) return fail("Selected campaign does not belong to this account.");
+    }
+    const id = randomId(), token = type === "dynamic" ? b64url(crypto.getRandomValues(new Uint8Array(12))) : null;
+    const foreground = /^#[0-9a-fA-F]{6}$/.test(body.foreground || "") ? body.foreground : "#172B35";
+    const background = /^#[0-9a-fA-F]{6}$/.test(body.background || "") ? body.background : "#FFFFFF";
+    await env.DB.prepare("INSERT INTO qr_codes (id,user_id,link_id,campaign_id,label,content,qr_type,token,is_active,foreground,background,updated_at) VALUES (?,?,?,?,?,?,?,?,1,?,?,CURRENT_TIMESTAMP)")
+      .bind(id,user.id,body.link_id||null,body.campaign_id||null,String(body.label||"").slice(0,100)||null,content,type,token,foreground,background).run();
+    const origin = new URL(request.url).origin;
+    return json({ data:{id,content,label:body.label||null,qr_type:type,token,qr_url:token?origin+"/q/"+token:null,is_active:1,foreground,background,scans:0} },201);
+  }
+  const qrMatch = path.match(/^\/api\/qr\/([a-f0-9]+)$/);
+  if (qrMatch && request.method === "PATCH") {
+    const body = await request.json().catch(() => ({}));
+    const current = await env.DB.prepare("SELECT * FROM qr_codes WHERE id=? AND user_id=?").bind(qrMatch[1],user.id).first();
+    if (!current) return fail("QR code not found.",404);
+    const content = body.content === undefined ? current.content : String(body.content||"").trim();
+    if (current.qr_type !== "dynamic" && content !== current.content) return fail("Static QR content cannot be changed. Create a new QR code for different content.");
+    if (!content || content.length > 2048) return fail("QR content is required and must be under 2,048 characters.");
+    if (current.qr_type === "dynamic") { try { const u=new URL(content); if(!["http:","https:"].includes(u.protocol)) throw new Error(); } catch { return fail("Dynamic QR destinations must be valid HTTP or HTTPS URLs."); } }
+    if (body.campaign_id) { const c=await env.DB.prepare("SELECT id FROM campaigns WHERE id=? AND user_id=?").bind(body.campaign_id,user.id).first(); if(!c)return fail("Selected campaign does not belong to this account."); }
+    const label = body.label === undefined ? current.label : String(body.label||"").slice(0,100)||null;
+    const campaign = body.campaign_id === undefined ? current.campaign_id : body.campaign_id||null;
+    const active = body.is_active === undefined ? current.is_active : (body.is_active ? 1 : 0);
+    await env.DB.prepare("UPDATE qr_codes SET label=?,content=?,campaign_id=?,is_active=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=?").bind(label,content,campaign,active,qrMatch[1],user.id).run();
+    return json({ok:true});
+  }
+  const qrAnalyticsMatch = path.match(/^\/api\/qr\/([a-f0-9]+)\/analytics$/);
+  if (qrAnalyticsMatch && request.method === "GET") {
+    const owned = await env.DB.prepare("SELECT id FROM qr_codes WHERE id=? AND user_id=?").bind(qrAnalyticsMatch[1],user.id).first();
+    if (!owned) return fail("QR code not found.",404);
+    const total = await env.DB.prepare("SELECT COUNT(*) AS total FROM qr_scan_events WHERE qr_id=?").bind(qrAnalyticsMatch[1]).first();
+    const recent = await env.DB.prepare("SELECT scanned_at,country,device_type,referrer FROM qr_scan_events WHERE qr_id=? ORDER BY scanned_at DESC LIMIT 20").bind(qrAnalyticsMatch[1]).all();
+    return json({data:{total:total.total||0,recent:recent.results}});
+  }
+  if (qrMatch && request.method === "DELETE") {
+    const result = await env.DB.prepare("DELETE FROM qr_codes WHERE id=? AND user_id=?").bind(qrMatch[1],user.id).run();
+    if (!result.meta?.changes) return fail("QR code not found.",404);
+    return json({ ok:true });
   }
   if (path === "/api/keys" && request.method === "GET") {
     const rows = await env.DB.prepare("SELECT id, name, key_prefix, last_used_at, created_at FROM api_keys WHERE user_id = ? ORDER BY created_at DESC").bind(user.id).all();
