@@ -12,5 +12,5 @@ export async function onRequest({ request, env, params }) {
   const ua = request.headers.get("User-Agent") || "";
   const device = /ipad|tablet/i.test(ua) ? "tablet" : /mobile|android|iphone/i.test(ua) ? "mobile" : "desktop";
   await env.DB.prepare("INSERT INTO qr_scan_events (qr_id,referrer,country,device_type) VALUES (?,?,?,?)").bind(qr.id,referrer,country,device).run();
-  return Response.redirect(destination.toString(),302);
+  return new Response(null,{status:302,headers:{"Location":destination.toString(),"Cache-Control":"no-store"}});
 }
