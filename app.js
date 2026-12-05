@@ -80,8 +80,9 @@ function localDateTime(value){
  const date=new Date(value);if(Number.isNaN(date.getTime()))return "";
  return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);
 }
+let editingLink=null;
 function editLink(link){
- $("editDestination").value=link.destination_url;$("editAlias").value=link.slug;$("editTitle").value=link.title||"";
+ editingLink=link; $("editDestination").value=link.destination_url;$("editAlias").value=link.slug;$("editTitle").value=link.title||"";
  $("editGroup").value=link.group_id||"";$("editCampaign").value=link.campaign_id||"";$("editExpiry").value=localDateTime(link.expires_at);
  $("editLinkMessage").textContent="";$("linkEditDialog").showModal();
 }
