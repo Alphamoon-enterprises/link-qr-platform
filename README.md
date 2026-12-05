@@ -381,3 +381,22 @@ Significant product and visual decisions are recorded separately so the main REA
 - Added the sign-off to the homepage, QR Studio, sign-in and dashboard footers using restrained footer styling.
 - Recorded the dashed flight path as a subtle, selective decorative brand detail; it should not clutter every screen or distract from product tasks.
 - Updated the separate Blue to Yellow facelift record and the main README tracker.
+
+
+## Experience Layer — approved page architecture
+
+See [docs/experience-layer-architecture.md](docs/experience-layer-architecture.md) for the approved page map and milestone checklist.
+
+- Main navigation: Home, QR Studio, unified Sign in / Get started.
+- Footer pages: FAQ, Contact & Support, Terms, Privacy and Acceptable Use.
+- Dashboard: keep Settings and Notifications as sections until the corresponding features are implemented.
+- Next milestone: **Smolr — The Experience Layer**. Complete brand assets, public-site polish, QR Studio and authentication QA, FAQ/Contact pages, dashboard feedback states and responsive/accessibility testing before PWA or Web Push work.
+- Contact page publication is gated on confirming a real support channel. Do not invent contact details or support commitments.
+
+
+### 2026-12-05 — Experience Layer architecture approved
+- Confirmed minimal primary navigation: Home, QR Studio and one unified Google sign-in/get-started entry.
+- Approved separate footer-linked FAQ and Contact & Support pages.
+- Kept Settings and Notifications as dashboard sections until real functionality justifies separate routes.
+- Created `docs/experience-layer-architecture.md` as the decision record and next-milestone checklist.
+- Next milestone is Smolr — The Experience Layer; PWA, Web Push and the five-delivery notification trial remain later milestones.
