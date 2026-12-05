@@ -232,10 +232,20 @@ export async function onRequest({ request, env }) {
     const body = await request.json().catch(() => ({}));
     const content = String(body.content || "").trim();
     if (!content || content.length > 2048) return fail("QR content is required and must be under 2,048 characters.");
+    if (body.link_id) {
+      const ownedLink = await env.DB.prepare("SELECT id FROM links WHERE id=? AND user_id=?").bind(body.link_id,user.id).first();
+      if (!ownedLink) return fail("Selected link does not belong to this account.");
+    }
     const id = randomId();
     await env.DB.prepare("INSERT INTO qr_codes (id, user_id, link_id, label, content) VALUES (?, ?, ?, ?, ?)")
       .bind(id, user.id, body.link_id || null, String(body.label || "").slice(0, 100) || null, content).run();
     return json({ data: { id, content, label: body.label || null } }, 201);
+  }
+  const qrMatch = path.match(new RegExp("^/api/qr/([a-f0-9]+)$"));
+  if (qrMatch && request.method === "DELETE") {
+    const result = await env.DB.prepare("DELETE FROM qr_codes WHERE id=? AND user_id=?").bind(qrMatch[1],user.id).run();
+    if (!result.meta?.changes) return fail("QR code not found.",404);
+    return json({ ok:true });
   }
   if (path === "/api/keys" && request.method === "GET") {
     const rows = await env.DB.prepare("SELECT id, name, key_prefix, last_used_at, created_at FROM api_keys WHERE user_id = ? ORDER BY created_at DESC").bind(user.id).all();
