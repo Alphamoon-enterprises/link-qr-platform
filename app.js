@@ -24,7 +24,7 @@ function renderGoogle(){
   else window.addEventListener("resize",mountButton);
  },150);
 }
-async function showDashboard(){ $("authCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("userLabel").textContent=currentUser.name+" · "+currentUser.email;await Promise.all([loadLinks(),loadKeys(),loadStats(),loadQrCodes(),loadOrganisation()])}
+async function showDashboard(){ $("authCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("userLabel").textContent=currentUser.name+" · "+currentUser.email;await Promise.all([loadLinks(),loadKeys(),loadStats(),loadQrCodes(),loadOrganisation()]);const params=new URLSearchParams(location.search);const pendingQr=params.get("qrContent");if(pendingQr){$("qrContent").value=pendingQr;$("qrLinkId").value=params.get("qrLinkId")||"";setTimeout(()=>$("qrWorkspace").scrollIntoView({behavior:"smooth",block:"start"}),120);history.replaceState({}, "", location.pathname+"#qrWorkspace")}}
 let groups=[],campaigns=[],allLinks=[];
 async function loadOrganisation(){
  const [g,c]=await Promise.all([api("/api/groups"),api("/api/campaigns")]);groups=g.data||[];campaigns=c.data||[];
@@ -146,7 +146,7 @@ $("qrCreateForm").addEventListener("submit",async e=>{
  e.preventDefault();message("qrMessage","Saving QR code…");
  try{
   const content=$("qrContent").value.trim();if(!content)throw new Error("Enter a URL or text for your QR code.");
-  await api("/api/qr",{method:"POST",body:JSON.stringify({content,label:$("qrLabel").value.trim()})});
+  await api("/api/qr",{method:"POST",body:JSON.stringify({content,label:$("qrLabel").value.trim(),link_id:$("qrLinkId").value||null})});
   $("qrCreateForm").reset();await loadQrCodes();message("qrMessage","Static QR saved to your workspace.");
  }catch(err){message("qrMessage",err.message,true)}
 });
