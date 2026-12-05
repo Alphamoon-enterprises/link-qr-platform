@@ -154,6 +154,12 @@ export async function onRequest({ request, env }) {
       const body = await request.json().catch(() => ({}));
       if (body.destination_url !== undefined && !validDestination(body.destination_url)) return fail("Invalid destination URL.");
       if (body.slug !== undefined && !slugValid(body.slug)) return fail("Invalid alias.");
+      for (const [field, table] of [["group_id","link_groups"],["campaign_id","campaigns"]]) {
+        if (body[field]) {
+          const owned = await env.DB.prepare("SELECT id FROM " + table + " WHERE id=? AND user_id=?").bind(body[field],user.id).first();
+          if (!owned) return fail("Selected " + field.replace("_id","") + " does not belong to this account.");
+        }
+      }
       if (body.expires_at) {
         const expiry = Date.parse(body.expires_at);
         if (!Number.isFinite(expiry) || expiry <= Date.now()) return fail("Expiry must be a valid future date and time.");
