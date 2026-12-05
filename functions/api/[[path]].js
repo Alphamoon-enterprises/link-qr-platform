@@ -131,7 +131,7 @@ export async function onRequest({ request, env }) {
   if (!user) return fail("Sign-in required.", 401);
   if (path === "/api/links" && request.method === "GET") {
     const rows = await env.DB.prepare(`SELECT l.id, l.slug, l.destination_url, l.title, l.is_active, l.expires_at, l.created_at, g.name AS group_name, c.name AS campaign_name,
-      (SELECT COUNT(*) FROM click_events c WHERE c.link_id = l.id) AS clicks
+      (SELECT COUNT(*) FROM click_events ce WHERE ce.link_id = l.id) AS clicks
       FROM links l LEFT JOIN link_groups g ON g.id=l.group_id LEFT JOIN campaigns c ON c.id=l.campaign_id WHERE l.user_id = ? ORDER BY l.created_at DESC LIMIT 200`).bind(user.id).all();
     return json({ data: rows.results });
   }
