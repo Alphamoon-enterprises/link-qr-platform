@@ -253,9 +253,10 @@ This section is the source of truth for project progress. Update it in the same 
 
 - [x] Add a clearly labelled Smolr Pages demo preview and link it from the dashboard; publishing remains unavailable.
 
-- [x] Add a static QR Studio create/list/download/duplicate/delete flow using the existing owner-scoped QR records API.
-- [x] Validate QR linked-link ownership and add owner-scoped QR deletion; dynamic QR remains a separate follow-up.
-- [ ] Verify QR create, download, duplicate and delete against a test D1 database and supported mobile browsers.
+- [x] Expand QR Studio with static and dynamic QR creation, editable dynamic destinations, campaign association, colour controls, PNG export, pause/resume, duplication and deletion.
+- [x] Add stable `/q/:token` redirects and owner-scoped QR scan analytics; legacy QR records remain static by default.
+- [ ] Apply migration `0003_dynamic_qr.sql` to a test D1 database and verify create/edit/pause/resume/scan tracking on mobile and desktop.
+- [ ] Verify PNG export, contrast/scannability and QR destination changes before production.
 
 - [x] Add link search and group/campaign/status filters to the dashboard library on `feature/dashboard-experience`.
 - [x] Replace prompt-based link editing with an owner-scoped edit dialog for destination, alias, title, group, campaign and expiry.
