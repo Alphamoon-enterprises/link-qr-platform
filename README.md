@@ -254,7 +254,8 @@ This section is the source of truth for project progress. Update it in the same 
 - [x] Dashboard starter with Google sign-in, link creation/listing and API key generation.
 - [x] Homepage quick-link creation uses the same authenticated link API as the dashboard.
 - [x] Unified responsive Google authentication entry point with intent-aware copy and safe return navigation; homepage Quick Link resumes after authentication.
-- [x] Responsive vertical authentication card with Smolr branding, generous spacing, left-aligned content and Google button sizing.
+- [x] Responsive vertical authentication card with Smolr branding, generous spacing, left-aligned content and responsive Google button sizing.
+- [x] Warm beige/cream authentication visual refresh with a subtle bee flight-path illustration, left-aligned Google sign-in and in-card Alphamoon/legal footer.
 - [x] Developer API reference (initial v1).
 - [x] Cloudflare Pages/D1 setup documentation.
 - [x] Create the production D1 database and record its ID in `wrangler.toml`.
@@ -281,7 +282,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Continue the existing core-platform verification before starting the Smolr Pages build: test the deployed signup flow and Google authentication at mobile/tablet/desktop widths, verify dashboard link-management actions against production D1, then complete QR record persistence and dynamic QR workflows. Also verify API-key creation and authenticated API requests. Smolr Pages is now documented as a proposed product roadmap only; do not begin its implementation until the core link/QR workflows are stable and the first local-business use cases are validated. Keep billing on hold pending GST readiness.
+**Resume here:** Visually verify the refreshed warm-beige signup page on mobile, tablet and desktop, then complete production checks for dashboard link-management actions, QR record persistence/dynamic QR workflows, and API-key creation/authenticated API requests. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
 
 ### Progress log
 
@@ -297,6 +298,7 @@ This section is the source of truth for project progress. Update it in the same 
 | 2026-12-03 | Link management | Added dashboard Edit, Pause/Resume and Delete controls, plus expiry editing support in the authenticated API; production verification pending |
 | 2026-12-05 | Homepage Quick Link | Replaced the fake demo slug with authenticated `/api/links` creation, canonical `/s/:slug` display/copy, and QR handoff using the live short URL; production verification pending |
 | 2026-12-05 | Authentication UX and responsive Google sign-in | Added a dedicated `/signup.html` page, redirected signed-out homepage link creation directly to signup, preserved return navigation to Quick Link after authentication, and made Google Identity Services buttons responsive to container width; live-device verification pending |
+| 2026-12-05 | Warm beige authentication refresh | Updated the vertical sign-in card with a warm beige/cream palette, subtle bee flight-path illustration, generous whitespace, left-aligned content, Google sign-in and in-card Alphamoon/legal footer; live-device visual verification pending |
 | 2026-12-05 | Smolr Pages product roadmap | Documented the proposed free-first Pages direction, Kerala target segments, priority templates, shared page-builder capabilities, Canva-friendly exports, cost controls and phased validation plan; planning only, not implemented |
 
 ## Commit and progress-maintenance rule
