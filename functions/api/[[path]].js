@@ -246,7 +246,7 @@ export async function onRequest({ request, env }) {
     const id = randomId(), token = type === "dynamic" ? b64url(crypto.getRandomValues(new Uint8Array(12))) : null;
     const foreground = /^#[0-9a-fA-F]{6}$/.test(body.foreground || "") ? body.foreground : "#172B35";
     const background = /^#[0-9a-fA-F]{6}$/.test(body.background || "") ? body.background : "#FFFFFF";
-    await env.DB.prepare("INSERT INTO qr_codes (id,user_id,link_id,campaign_id,label,content,qr_type,token,is_active,foreground,background) VALUES (?,?,?,?,?,?,?,?,1,?,?)")
+    await env.DB.prepare("INSERT INTO qr_codes (id,user_id,link_id,campaign_id,label,content,qr_type,token,is_active,foreground,background,updated_at) VALUES (?,?,?,?,?,?,?,?,1,?,?,CURRENT_TIMESTAMP)")
       .bind(id,user.id,body.link_id||null,body.campaign_id||null,String(body.label||"").slice(0,100)||null,content,type,token,foreground,background).run();
     const origin = new URL(request.url).origin;
     return json({ data:{id,content,label:body.label||null,qr_type:type,token,qr_url:token?origin+"/q/"+token:null,is_active:1,foreground,background,scans:0} },201);
