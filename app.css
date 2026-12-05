@@ -278,3 +278,5 @@
  .auth-page .product-panel{min-height:190px}
  .auth-page .panel{padding:17px}
 }
+
+.auth-page .preview-note{margin-top:auto;padding-top:12px;color:#8A795D;font-size:11px;line-height:1.5}
