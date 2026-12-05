@@ -56,6 +56,39 @@ Payment gateway and paid subscription activation are deliberately **on hold** un
 
 ---
 
+## Facelift page architecture
+
+The facelift must follow a **simple landing page + independent product pages** structure. Do not keep expanding the homepage into a long, all-in-one tools page.
+
+### Public pages
+
+| Page | Route | Responsibility |
+|---|---|---|
+| Home | `/` | Brand introduction, primary URL-shortening entry point and clear links to the tools. Keep this page focused and concise. |
+| QR Studio | `/qr-studio.html` | Standalone QR creation experience. Move the QR generator UI and its controls off the homepage into this page. |
+| FAQ | `/faq.html` | Frequently asked questions about Smolr and its tools. |
+| Support | `/support.html` | Contact and help information for users. |
+| Sign in | `/signup.html` | Unified Google sign-up/sign-in entry point. |
+
+### Authenticated and policy pages
+
+- Dashboard: `/dashboard.html` — authenticated workspace for managing links, QR records and API keys.
+- Terms: `/terms.html`
+- Privacy: `/privacy.html`
+- Acceptable Use: `/acceptable-use.html`
+
+### Navigation and homepage rules
+
+- Keep the top navigation simple: **Tools**, **FAQ**, **Support**, **Sign in** and **Get started** where appropriate to the viewport.
+- The Tools navigation should lead users to the available standalone tool pages; do not create placeholder destinations that appear functional.
+- The homepage may retain the primary URL-shortening form and concise tool-preview/entry cards, but the full QR Studio generator belongs only on `/qr-studio.html`.
+- Keep future tools as separate pages when they become real, usable products. Do not add empty or speculative pages to the navigation.
+- Preserve the agreed Smolr visual system and responsive behaviour across all pages.
+
+**Implementation status:** This is the approved facelift architecture and implementation target. The independent QR Studio, FAQ and Support pages are planned until their files and working page content are actually implemented. Do not mark them complete based on this documentation alone.
+
+---
+
 ## Planned product expansion: Smolr Pages
 
 **Product direction:** Smolr is not intended to be a Bitly clone. The goal is to grow it incrementally into a practical link-management and lightweight online-presence platform for small businesses, creators and professionals, beginning with customers in Kochi, Thiruvananthapuram, Kozhikode and urban/semi-urban areas across Kerala.
@@ -155,8 +188,8 @@ The current deployment is a static Pages site. The server-side functions become 
 
 ```text
 .
-├── index.html                 # Public landing page and QR generator
-├── dashboard.html             # Google sign-in and user workspace
+├── index.html                 # Focused public landing page and URL-shortening entry point
+├── qr-studio.html             # Standalone QR creation experience (facelift target)\n├── faq.html                   # FAQ page (facelift target)\n├── support.html               # Support page (facelift target)\n├── dashboard.html             # Google sign-in and user workspace
 ├── signup.html                 # Unified Google sign-up/sign-in entry point
 ├── signup.js                   # Shared Google authentication flow and safe return navigation
 ├── app.css                    # Shared site, dashboard and authentication styles
