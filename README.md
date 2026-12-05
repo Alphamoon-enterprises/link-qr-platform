@@ -243,6 +243,12 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Current status
 
+- [x] Add link search and group/campaign/status filters to the dashboard library on `feature/dashboard-experience`.
+- [x] Replace prompt-based link editing with an owner-scoped edit dialog for destination, alias, title, group, campaign and expiry.
+- [x] Add owner-controlled expiry when creating a link; the API validates future expiry values.
+- [x] Add link duplication with a fresh generated slug and copied destination/title/group/campaign; duplicated links start without expiry.
+- [ ] Verify link filters, edits, duplication and expiry end-to-end against a test D1 database before production.
+
 - [ ] Visually verify the dashboard experience layer on mobile and desktop.
 - [x] Add the initial dashboard experience layer on `feature/dashboard-experience`: warm-paper styling, workspace navigation, and clearly labelled QR Studio, Pages, Notifications and Plans preview cards. This is a UI foundation only; preview cards do not imply those services are fully implemented.
 
@@ -287,11 +293,11 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Verify the dashboard experience layer on mobile and desktop, fix any layout/accessibility issues, then continue dashboard QR management and production checks for dashboard link-management actions, QR record persistence/dynamic QR workflows, and API-key creation/authenticated API requests. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
+**Resume here:** Verify the new link search/filter/edit/duplicate/expiry flows against a test D1 database; then continue dashboard QR management and production checks for dashboard link-management actions, QR record persistence/dynamic QR workflows, and API-key creation/authenticated API requests. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
 
 ### Progress log
 
-| 2026-12-05 | Dashboard experience layer | Added workspace navigation and clearly labelled QR Studio, Pages, Notifications and Plans previews with warm-paper styling on `feature/dashboard-experience`; visual verification pending |\n| 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
+| 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |\n| 2026-12-05 | Dashboard experience layer | Added workspace navigation and clearly labelled QR Studio, Pages, Notifications and Plans previews with warm-paper styling on `feature/dashboard-experience`; visual verification pending |\n| 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
 
 | Date | Milestone | Result |
 |---|---|---|
