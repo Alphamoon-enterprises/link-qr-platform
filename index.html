@@ -44,7 +44,7 @@ html{scroll-behavior:smooth}
 body{background:#fff;color:#252525;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
 .shell{max-width:1240px;padding:0 clamp(20px,5vw,64px)}
 .topbar{height:82px;border-bottom:1px solid #EFEFEA}
-.brand{font-size:30px;letter-spacing:-1.7px;color:#252525}.brand-mark{width:32px;height:32px}
+.brand{font-size:30px;letter-spacing:-1.7px;color:#252525}.brand-mark{width:112px;height:auto;object-fit:contain}
 .mark{width:auto;height:auto;background:transparent;color:#252525;font-size:0}
 .brand::first-letter{color:#252525}
 .nav{gap:clamp(16px,2.5vw,34px)}
@@ -113,7 +113,7 @@ h1 span::after{content:"";display:block;width:72%;height:5px;background:#FFC928;
 </style>
 </head>
 <body><div class="shell">
-<header class="topbar"><a class="brand" href="#" aria-label="Smolr home"><img class="brand-mark" src="/assets/smolr-bee.svg" alt=""><span>smolr<span style="color:#FFC928">.</span></span></a><nav class="nav"><a href="#tools">Tools</a><a href="#features">Features</a><a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener">About</a><a class="login" href="/signup.html?intent=signin&amp;next=%2Fdashboard.html">Get me in →</a><button class="btn secondary theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Switch theme">☾</button></nav></header>
+<header class="topbar"><a class="brand" href="#" aria-label="Smolr home"><img class="brand-mark" src="./assets/logo/smolr-logo.webp" alt="Smolr"></a><nav class="nav"><a href="#tools">Tools</a><a href="#features">Features</a><a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener">About</a><a class="login" href="/signup.html?intent=signin&amp;next=%2Fdashboard.html">Get me in →</a><button class="btn secondary theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Switch theme">☾</button></nav></header>
 <main>
 <section class="hero">
 <div>
@@ -129,7 +129,7 @@ h1 span::after{content:"";display:block;width:72%;height:5px;background:#FFC928;
   <div class="mini-stats"><div class="stat"><b>Free</b><span>No signup to explore</span></div><div class="stat"><b>Fast</b><span>Simple workflow</span></div><div class="stat"><b>QR</b><span>Built-in studio</span></div></div>
  </div>
 </div>
-<div class="hero-art"><img src="/assets/lighthouse-hero.svg" alt="White lighthouse overlooking a misty rocky coastline beneath a golden sun" loading="eager" fetchpriority="high"></div>
+<div class="hero-art"><img src="./assets/illustration/lighthouse-hero.webp" alt="White lighthouse overlooking a misty rocky coastline beneath a golden sun" loading="eager" fetchpriority="high"></div>
 </section>
 <section class="section" id="tools"><div class="section-top"><div><div class="eyebrow">GET STARTED</div><h2>Tools that keep things simple.</h2></div><p>Useful utilities. No unnecessary steps.</p></div>
 <div class="tools"><article class="tool" id="qrStudio"><div class="tool-head"><h3>QR studio</h3><span class="tool-icon">▦</span></div><p>Turn any URL or text into a crisp QR code. Generate and download it right in your browser.</p><div class="qr-layout"><div class="qr-form"><label class="field-label" for="qrText">Destination URL or text</label><input class="qr-input" id="qrText" placeholder="https://example.com"><div class="qr-controls"><button class="btn primary" id="makeQr" type="button">Generate QR</button><button class="btn secondary" id="downloadQr" type="button">Download</button></div></div><div class="qr-preview" id="qrPreview"><span class="qr-placeholder">Your QR code<br>appears here</span></div></div><p class="qr-hint" id="qrHint">QR codes are generated in your browser. No destination is uploaded.</p></article>
