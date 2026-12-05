@@ -127,6 +127,7 @@ function renderQrCodes(items){
   const actions=document.createElement("div");actions.className="qr-library-actions";
   const download=document.createElement("button");download.type="button";download.className="btn secondary";download.textContent="PNG";download.addEventListener("click",()=>downloadQrCard(preview,item));
   const edit=document.createElement("button");edit.type="button";edit.className="btn secondary";edit.textContent="Edit";edit.addEventListener("click",()=>editQr(item));
+  if(item.qr_type==="dynamic"){const insights=document.createElement("button");insights.type="button";insights.className="btn secondary";insights.textContent="Scans";insights.addEventListener("click",()=>showQrAnalytics(item));actions.append(insights)}
   const toggle=document.createElement("button");toggle.type="button";toggle.className="btn secondary";toggle.textContent=item.is_active?"Pause":"Resume";toggle.disabled=item.qr_type!=="dynamic";toggle.addEventListener("click",()=>toggleQr(item));
   const duplicate=document.createElement("button");duplicate.type="button";duplicate.className="btn secondary";duplicate.textContent="Duplicate";duplicate.addEventListener("click",()=>duplicateQr(item));
   const remove=document.createElement("button");remove.type="button";remove.className="btn secondary";remove.textContent="Delete";remove.addEventListener("click",()=>deleteQr(item));
@@ -149,7 +150,11 @@ async function deleteQr(item){
 }
 let editingQr=null;
 function editQr(item){
- editingQr=item;$("editQrLabel").value=item.label||"";$("editQrContent").value=item.content;$("editQrCampaign").value=item.campaign_id||"";$("editQrMessage").textContent="";$("qrEditDialog").showModal();
+ editingQr=item;$("editQrLabel").value=item.label||"";$("editQrContent").value=item.content;$("editQrContent").disabled=item.qr_type!=="dynamic";$("editQrContent").title=item.qr_type==="dynamic"?"Changing this destination will not change the printed QR.":"Static QR content is fixed when created."; $("editQrCampaign").value=item.campaign_id||"";$("editQrMessage").textContent="";$("qrEditDialog").showModal();
+}
+async function showQrAnalytics(item){
+ try{const r=await api("/api/qr/"+encodeURIComponent(item.id)+"/analytics");const box=$("qrAnalyticsContent");box.replaceChildren();const total=document.createElement("p");total.className="qr-analytics-total";total.textContent=(r.data.total||0)+" recorded scans";box.append(total);if(!r.data.recent?.length){const empty=document.createElement("p");empty.className="muted tiny";empty.textContent="No scans yet. Share the QR to start collecting activity.";box.append(empty)}else{for(const scan of r.data.recent){const row=document.createElement("div");row.className="qr-scan-row";const date=document.createElement("strong");date.textContent=new Date(scan.scanned_at+"Z").toLocaleString();const meta=document.createElement("small");meta.textContent=[scan.device_type||"Unknown device",scan.country||"Unknown region",scan.referrer||"Direct / unavailable"].join(" · ");row.append(date,meta);box.append(row)}}$("qrAnalyticsDialog").showModal()}
+ catch(e){message("qrMessage",e.message,true)}
 }
 async function toggleQr(item){
  try{await api("/api/qr/"+encodeURIComponent(item.id),{method:"PATCH",body:JSON.stringify({is_active:!item.is_active})});await loadQrCodes()}
@@ -170,6 +175,7 @@ $("qrEditForm").addEventListener("submit",async e=>{
  catch(err){message("editQrMessage",err.message,true)}
 });
 $("closeQrEdit").addEventListener("click",()=>{$("qrEditDialog").close();editingQr=null});
+$("closeQrAnalytics").addEventListener("click",()=>$("qrAnalyticsDialog").close());
 $("cancelQrEdit").addEventListener("click",()=>{$("qrEditDialog").close();editingQr=null});
 async function loadKeys(){const r=await api("/api/keys");$("keysList").innerHTML=r.data.map(k=>'<div class="key-row"><strong>'+escapeHtml(k.name)+'</strong> · '+escapeHtml(k.key_prefix)+'•••• · <span class="muted">Created '+new Date(k.created_at).toLocaleDateString()+'</span></div>').join("")||'<p class="muted tiny">No API keys created yet.</p>'}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
