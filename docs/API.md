@@ -84,6 +84,6 @@ curl -X POST "https://smolr.pages.dev/api/v1/links" \
 ## Current limitations
 
 - API v1 currently supports link listing and creation.
-- Analytics are basic click counts; richer breakdowns are planned.
+- Dynamic QR scans currently record timestamp, referrer, country and device category; richer date-range reports and deduplication are not implemented.
 - API rate limits, granular scopes, usage quotas and key rotation are not implemented yet.
 - Google OAuth requires a Google Cloud OAuth Web client ID configured in Cloudflare Pages.
