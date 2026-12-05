@@ -4,18 +4,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Smolr makes links smaller and connections bigger. Create, manage and measure short links and QR codes.">
-<link rel="canonical" href="https://smolr.pages.dev/">
+<link rel="canonical" href="https://alphamoon-enterprises.github.io/link-qr-platform/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Smolr">
-<meta property="og:url" content="https://smolr.pages.dev/">
+<meta property="og:url" content="https://alphamoon-enterprises.github.io/link-qr-platform/">
 <meta property="og:title" content="Smolr — Make links smaller.">
 <meta property="og:description" content="Smolr makes links smaller and connections bigger. Create, manage and measure short links and QR codes.">
-<meta property="og:image" content="https://smolr.pages.dev/assets/og-image.jpg">
+<meta property="og:image" content="https://alphamoon-enterprises.github.io/link-qr-platform/assets/og-image.jpg">
 <meta property="og:image:alt" content="Smolr — Make links smaller.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Smolr — Make links smaller.">
 <meta name="twitter:description" content="Smolr makes links smaller and connections bigger. Create, manage and measure short links and QR codes.">
-<meta name="twitter:image" content="https://smolr.pages.dev/assets/og-image.jpg">
+<meta name="twitter:image" content="https://alphamoon-enterprises.github.io/link-qr-platform/assets/og-image.jpg">
 <title>Smolr — Make links smaller.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -116,61 +116,54 @@ h1 span::after{content:"";display:block;width:72%;height:5px;background:#FFC928;
 .brand>span{display:none}
 @media(max-width:760px){.brand-mark{width:104px;height:42px}}
 
-/* Hero artwork — layered background behind the hero content */
+/* Hero — true CSS background with clean right anchor & soft edge fades */
 .hero{
  position:relative;
  display:block;
- isolation:isolate;
  min-height:620px;
  padding:clamp(64px,8vw,100px) 0 64px;
+ background-image:
+  linear-gradient(to top, #ffffff 0%, transparent 18%),
+  linear-gradient(to right, #ffffff 38%, rgba(255,255,255,0.85) 52%, transparent 74%),
+  url('./assets/lighthouse-hero.webp');
+ background-repeat:no-repeat;
+ background-position:center, center, right center;
+ background-size:100% 100%, 100% 100%, auto 100%;
 }
-.hero>div:first-child{
+.hero-content{
  position:relative;
  z-index:1;
  width:min(560px,54%);
  min-width:0;
 }
-.hero-art{
- position:absolute;
- z-index:-1;
- inset:0;
- width:100%;
- height:100%;
- min-width:0;
- margin:0;
- overflow:hidden;
- border-radius:0;
- background:transparent;
- -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 17%,#000 100%);
- mask-image:linear-gradient(to right,transparent 0%,#000 17%,#000 100%);
+body.dark .hero{
+ background-image:
+  linear-gradient(to top, #121722 0%, transparent 18%),
+  linear-gradient(to right, #121722 40%, rgba(18,23,34,0.88) 54%, transparent 76%),
+  url('./assets/lighthouse-hero.webp');
 }
-.hero-art img{
- display:block;
- width:100%;
- height:100%;
- max-height:none;
- object-fit:cover;
- object-position:center 40%;
-}
-body.dark .hero-art img{filter:brightness(.9) contrast(1.04)}
 @media(max-width:900px) and (min-width:761px){
  .hero{min-height:580px}
- .hero>div:first-child{width:min(540px,58%)}
- .hero-art img{object-position:58% 40%}
+ .hero-content{width:min(540px,58%)}
 }
 @media(max-width:760px){
  .hero{
   min-height:0;
-  padding:36px 0 38px;
+  padding:36px 0 260px;
+  background-image:
+   linear-gradient(to bottom, #ffffff 55%, transparent 70%),
+   linear-gradient(to top, #ffffff 0%, transparent 10%),
+   url('./assets/lighthouse-hero.webp');
+  background-position:center, center, center bottom;
+  background-size:100% 100%, 100% 100%, 100% auto;
  }
- .hero>div:first-child{width:100%;max-width:560px}
- .hero-art{
-  inset:auto 0 0;
-  height:38%;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 100%);
-  mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 100%);
+ body.dark .hero{
+  background-image:
+   linear-gradient(to bottom, #121722 55%, transparent 70%),
+   linear-gradient(to top, #121722 0%, transparent 10%),
+   url('./assets/lighthouse-hero.webp');
  }
- .hero-art img{object-position:center 40%}
+ .hero-content{width:100%;max-width:560px}
 }
 /* Smolr shape system: rounded rectangles, no pill/oval controls */
 .btn,
@@ -199,10 +192,10 @@ h1 span::after{content:none !important;display:none !important}
 </style>
 </head>
 <body><div class="shell">
-<header class="topbar"><a class="brand" href="#" aria-label="Smolr home"><img class="brand-mark" src="./assets/smolr-logo.webp" alt="Smolr"></a><nav class="nav"><a href="#tools">Tools</a><a href="#features">Features</a><a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener">About</a><a class="login" href="/signup.html?intent=signin&amp;next=%2Fdashboard.html">Get me in →</a><button class="btn secondary theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Switch theme">☾</button></nav></header>
+<header class="topbar"><a class="brand" href="#" aria-label="Smolr home"><img class="brand-mark" src="./assets/smolr-logo.webp" alt="Smolr"></a><nav class="nav"><a href="#tools">Tools</a><a href="#features">Features</a><a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener">About</a><a class="login" href="./signup.html?intent=signin&amp;next=%2Fdashboard.html">Get me in →</a><button class="btn secondary theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Switch theme">☾</button></nav></header>
 <main>
 <section class="hero">
-<div>
+<div class="hero-content">
  <div class="eyebrow"><span class="dot"></span> SMALL TOOLS. BIG POSSIBILITIES.</div>
  <h1>Make it <span>shorter.</span></h1>
  <p class="lead">Shorten long URLs, create QR codes, and share smarter — all in one simple platform.</p>
@@ -215,15 +208,14 @@ h1 span::after{content:none !important;display:none !important}
   <div class="mini-stats"><div class="stat"><b>Free</b><span>No signup to explore</span></div><div class="stat"><b>Fast</b><span>Simple workflow</span></div><div class="stat"><b>QR</b><span>Built-in studio</span></div></div>
  </div>
 </div>
-<div class="hero-art"><img src="./assets/lighthouse-hero.webp" alt="White lighthouse overlooking a misty rocky coastline beneath a golden sun" loading="eager" fetchpriority="high"></div>
 </section>
 <section class="section" id="tools"><div class="section-top"><div><div class="eyebrow">GET STARTED</div><h2>Tools that keep things simple.</h2></div><p>Useful utilities. No unnecessary steps.</p></div>
 <div class="tools">
-<article class="tool"><div class="tool-head"><h3>QR Studio</h3><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v2h-2zM19 19h2v2h-2zM14 19h3v2h-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></div><p>Create QR codes for links, events and everyday sharing. Generate and download them privately in your browser.</p><a class="btn primary" href="/qr-studio.html" style="display:inline-block;text-decoration:none">Open QR Studio →</a></article>
-<article class="tool"><div class="tool-head"><h3>Link management</h3><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7M14 10.5a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 19.2l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><p>Manage your short links, update destinations and understand how they perform from one workspace.</p><a class="btn secondary" href="/signup.html?intent=signin&amp;next=%2Fdashboard.html" style="display:inline-block;text-decoration:none">Go to dashboard →</a></article>
+<article class="tool"><div class="tool-head"><h3>QR Studio</h3><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v2h-2zM19 19h2v2h-2zM14 19h3v2h-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></div><p>Create QR codes for links, events and everyday sharing. Generate and download them privately in your browser.</p><a class="btn primary" href="./qr-studio.html" style="display:inline-block;text-decoration:none">Open QR Studio →</a></article>
+<article class="tool"><div class="tool-head"><h3>Link management</h3><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7M14 10.5a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 19.2l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><p>Manage your short links, update destinations and understand how they perform from one workspace.</p><a class="btn secondary" href="./signup.html?intent=signin&amp;next=%2Fdashboard.html" style="display:inline-block;text-decoration:none">Go to dashboard →</a></article>
 </div>
 <div class="feature-grid" id="features"><div class="feature"><h4>Clear by design</h4><p>A focused interface that keeps the important actions easy to find.</p></div><div class="feature"><h4>Built for every screen</h4><p>A responsive experience designed for mobile first, desktop included.</p></div><div class="feature"><h4>Useful insights</h4><p>Understand link activity with practical, readable analytics.</p></div></div></section>
-</main><footer class="footer"><span>© 2026 Alphamoon Enterprises. All rights reserved.</span><span><a href="/terms.html">Terms</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="/acceptable-use.html">Acceptable Use</a> &nbsp;·&nbsp; Made with purpose by <a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener">Alphamoon Enterprises</a></span></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main><footer class="footer"><span>© 2026 Alphamoon Enterprises. All rights reserved.</span><span><a href="./terms.html">Terms</a> &nbsp;·&nbsp; <a href="./privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="./acceptable-use.html">Acceptable Use</a> &nbsp;·&nbsp; Made with purpose by <a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener">Alphamoon Enterprises</a></span></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=id=>document.getElementById(id);
 let toastTimer;function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
@@ -236,7 +228,7 @@ $('shortenBtn').addEventListener('click',async()=>{
  try{
   const response=await fetch('/api/links',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({destination_url:destination.href})});
   const result=await response.json().catch(()=>({}));
-  if(response.status===401){const returnTo='/?create=1&destination='+encodeURIComponent(destination.href)+'#quickLink';window.location.assign('/signup.html?intent=shorten&next='+encodeURIComponent(returnTo));return}
+  if(response.status===401){const returnTo='./?create=1&destination='+encodeURIComponent(destination.href)+'#quickLink';window.location.assign('./signup.html?intent=shorten&next='+encodeURIComponent(returnTo));return}
   if(!response.ok)throw new Error(result.error||'Could not create the short link.');
   previewDestination=destination.href;previewShortUrl=result.data?.short_url||new URL('/s/'+encodeURIComponent(result.data.slug),location.origin).toString();
   $('shortValue').textContent=previewShortUrl;$('shortResult').classList.add('visible');toast('Your live short link is ready.');
