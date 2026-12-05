@@ -126,6 +126,7 @@ function renderQrCodes(items){
   if(item.campaign_name){const campaign=document.createElement("small");campaign.textContent="Campaign · "+item.campaign_name;details.append(campaign)}
   const actions=document.createElement("div");actions.className="qr-library-actions";
   const download=document.createElement("button");download.type="button";download.className="btn secondary";download.textContent="PNG";download.addEventListener("click",()=>downloadQrCard(preview,item));
+  if(item.qr_type==="dynamic"){const copyUrl=document.createElement("button");copyUrl.type="button";copyUrl.className="btn secondary";copyUrl.textContent="Copy QR link";copyUrl.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(item.qr_url);copyUrl.textContent="Copied"}catch{message("qrMessage","Clipboard access is unavailable in this browser.",true)}});actions.append(copyUrl)}
   const edit=document.createElement("button");edit.type="button";edit.className="btn secondary";edit.textContent="Edit";edit.addEventListener("click",()=>editQr(item));
   if(item.qr_type==="dynamic"){const insights=document.createElement("button");insights.type="button";insights.className="btn secondary";insights.textContent="Scans";insights.addEventListener("click",()=>showQrAnalytics(item));actions.append(insights)}
   const toggle=document.createElement("button");toggle.type="button";toggle.className="btn secondary";toggle.textContent=item.is_active?"Pause":"Resume";toggle.disabled=item.qr_type!=="dynamic";toggle.addEventListener("click",()=>toggleQr(item));
@@ -133,6 +134,10 @@ function renderQrCodes(items){
   const remove=document.createElement("button");remove.type="button";remove.className="btn secondary";remove.textContent="Delete";remove.addEventListener("click",()=>deleteQr(item));
   actions.append(download,edit,toggle,duplicate,remove);card.append(preview,details,actions);library.append(card);
  }
+}
+function qrContrast(foreground,background){
+ const lum=hex=>{const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};
+ const a=lum(foreground),b=lum(background);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
 }
 function downloadQrCard(preview,item){
  const canvas=preview.querySelector("canvas"),img=preview.querySelector("img"),url=canvas?.toDataURL("image/png")||img?.src;
@@ -164,6 +169,7 @@ $("qrCreateForm").addEventListener("submit",async e=>{
  e.preventDefault();message("qrMessage","Saving QR code…");
  try{
   const content=$("qrContent").value.trim();if(!content)throw new Error("Enter a URL or text for your QR code.");
+  if(qrContrast($("qrForeground").value,$("qrBackground").value)<4.5)throw new Error("Choose QR colours with stronger contrast (at least 4.5:1) for reliable scanning.");
   const result=await api("/api/qr",{method:"POST",body:JSON.stringify({content,label:$("qrLabel").value.trim(),link_id:$("qrLinkId").value||null,campaign_id:$("qrCampaign").value||null,type:$("qrType").value,foreground:$("qrForeground").value,background:$("qrBackground").value})});
   $("qrCreateForm").reset();$("qrForeground").value="#172B35";$("qrBackground").value="#FFFFFF";await loadQrCodes();message("qrMessage",(result.data.qr_type==="dynamic"?"Dynamic":"Static")+" QR saved to your workspace.");
  }catch(err){message("qrMessage",err.message,true)}
