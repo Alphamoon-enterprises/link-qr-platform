@@ -288,7 +288,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Progress log
 
-| 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
+| 2026-12-05 | Dashboard experience layer | Added workspace navigation and clearly labelled QR Studio, Pages, Notifications and Plans previews with warm-paper styling on `feature/dashboard-experience`; visual verification pending |\n| 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
 
 | Date | Milestone | Result |
 |---|---|---|
