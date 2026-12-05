@@ -314,15 +314,21 @@ Do not mark an item complete merely because code exists; mark it complete only a
 
 ---
 
-## Brand system
+## Brand system — Blue to Yellow
 
-- True Cobalt: `#3765F6`
-- Neon Mint: `#70FC8E`
-- Cool Mist: `#C0C6D0`
-- Ghost Grey: `#F2F3F6`
-- Obsidian: `#191D25`
+The active facelift direction is recorded in [docs/brand-evolution-blue-to-yellow.md](docs/brand-evolution-blue-to-yellow.md).
+
+- Deep navy: `#06151E`
+- Cobalt blue: `#2563FF` (primary actions and links)
+- Warm yellow: `#FFC400` (bee identity accent)
+- Warm cream: `#FFFAF0` (page canvas)
+- White: `#FFFFFF` (cards and input surfaces)
+- Soft grey: `#E8E9EB` (borders and dividers)
 - Typeface: Inter
-- UI principle: minimal, modern, mobile-first, purposeful spacing and restrained curves.
+- Logo: independent bee symbol beside the Smolr wordmark
+- UI principle: minimal, mobile-first, friendly and polished; generous whitespace and restrained decoration.
+
+This is the new facelift direction on `facelift/blue-to-yellow`; it is not yet the verified production identity.
 
 
 ### 2026-12-05 — Unified authentication and homepage refresh
