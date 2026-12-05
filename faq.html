@@ -37,7 +37,19 @@ body.dark .nav a{color:#adb6c5}
 .install-pwa[hidden]{display:none!important}
 .header-actions{display:flex;align-items:center;gap:12px}
 </style>
-</head>
+<style>
+:root{--blue:#96701C;--ghost:#F1E9D9;--ink:#172B35;--muted:#716F68;--line:#E5DCCB;--surface:#FAF7EF}
+body{background:var(--ghost);color:var(--ink)}
+.nav a{color:#6E675A}.nav .login{color:var(--ink);background:#FAF7EF}
+.help-content{max-width:900px;margin:0 auto;padding:54px 0 72px}
+.help-hero{max-width:680px;margin-bottom:28px}.help-hero h1{margin:12px 0;font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-2px}.help-hero h1 span{color:#98731D}.help-hero>p{max-width:580px;color:var(--muted);font-size:14px;line-height:1.75}
+.faq-list{display:grid;gap:9px}.faq-list details,.support-card,.support-report{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.faq-list details{padding:17px 19px}.faq-list summary{cursor:pointer;color:var(--ink);font-size:13px;font-weight:750;list-style:none}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary:after{content:"+";float:right;color:#96701C;font-size:18px}.faq-list details[open] summary:after{content:"−"}.faq-list details p{margin:12px 24px 0 0;color:var(--muted);font-size:12px;line-height:1.75}
+.help-bottom{margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:12px;background:#F8F0E1}.help-bottom strong{font-size:14px}.help-bottom p{color:var(--muted);font-size:12px;line-height:1.6}.help-bottom a{color:#80621D;font-size:12px;font-weight:750;text-decoration:none}
+.support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.support-card{padding:20px}.support-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#F0E5CE;color:#80621D;font-weight:800}.support-card h2{margin:13px 0 8px;font-size:15px}.support-card ul{padding-left:17px;margin:0;color:var(--muted);font-size:11px;line-height:1.85}
+.support-report{margin-top:14px;padding:22px}.support-report h2{margin:8px 0 16px;font-size:20px}.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.report-grid b{font-size:11px}.report-grid p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.6}.security-note{margin:16px 0 0;padding:12px;border-radius:8px;background:#F0EBDD;color:#77664A;font-size:10px;line-height:1.6}
+@media(max-width:760px){.help-content{padding:38px 0 48px}.help-hero h1{letter-spacing:-1.5px}.support-grid,.report-grid{grid-template-columns:1fr}.faq-list details{padding:15px}.help-bottom,.support-report{padding:18px}}
+</style></head>
 <body>
 <div class="shell">
 <header class="topbar">
@@ -52,7 +64,21 @@ body.dark .nav a{color:#adb6c5}
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch theme">☾</button>
 </nav>
 </header>
-<main class="page-space" aria-label="Frequently Asked Questions"></main>
+<main class="page-space help-content" aria-label="Frequently Asked Questions">
+<section class="help-hero"><div class="eyebrow">A FEW QUICK ANSWERS</div><h1>Good questions.<br><span>Simple answers.</span></h1><p>Here's how the current Smolr experience works, and what's still on the way.</p></section>
+<section class="faq-list">
+<details open><summary>What is Smolr?</summary><p>Smolr is a link and QR workspace. You can create short links, organise them with groups and campaigns, manage expiry and view basic click activity.</p></details>
+<details><summary>Do I need an account to create a managed short link?</summary><p>Yes. Sign in with Google to save and manage links in your workspace. The public homepage may offer a quick-start flow, but managed links belong to an account.</p></details>
+<details><summary>Can I change a short link's destination later?</summary><p>Yes. Edit the link in your dashboard to change its destination while keeping its Smolr short URL. You can also pause or resume it.</p></details>
+<details><summary>Can I set a link expiry?</summary><p>Yes. Owners can choose a future date and time or leave expiry empty for a link that never expires. Expiry is checked by the redirect service.</p></details>
+<details><summary>Are QR codes static or dynamic?</summary><p>The current QR Studio supports saved static QR codes that encode their content directly. Dynamic QR codes with a stable Smolr redirect address, editable destinations and scan analytics are planned separately.</p></details>
+<details><summary>Can I organise links?</summary><p>Yes. Groups help organise links by purpose, while campaigns help keep links associated with a promotion or activity.</p></details>
+<details><summary>What analytics are available?</summary><p>The current workspace provides basic click totals. Detailed reports such as device, country, referrer and unique-visitor analysis are not yet available.</p></details>
+<details><summary>Does Smolr have an API?</summary><p>A limited developer API is available for listing and creating short links with an API key. More endpoints, a request playground, quotas and rate-limit controls are still in development.</p></details>
+<details><summary>What happens to links if I reach a plan limit?</summary><p>Smolr's plan entitlements and final limits are still being prepared. Existing links should not be silently deleted when limits are reached. Check the plan information shown in the product before relying on a quota.</p></details>
+</section>
+<div class="help-bottom"><strong>Still need a hand?</strong><p>Visit Support for troubleshooting steps and guidance on what information to include when reporting a problem.</p><a href="/support.html">Go to Support ↗</a></div>
+</main>
 <footer class="footer">
 <span>© 2026 Alphamoon Enterprises. All rights reserved.</span>
 <span><a href="/faq.html">FAQ</a> &nbsp;·&nbsp; <a href="/support.html">Support</a> &nbsp;·&nbsp; <a href="/terms.html">Terms</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="/acceptable-use.html">Acceptable Use</a> &nbsp;·&nbsp; Made with purpose by <a href="https://alpha-moon.pages.dev" target="_blank" rel="noopener">Alphamoon Enterprises</a></span>
