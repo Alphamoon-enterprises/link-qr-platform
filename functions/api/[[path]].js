@@ -257,6 +257,7 @@ export async function onRequest({ request, env }) {
     const current = await env.DB.prepare("SELECT * FROM qr_codes WHERE id=? AND user_id=?").bind(qrMatch[1],user.id).first();
     if (!current) return fail("QR code not found.",404);
     const content = body.content === undefined ? current.content : String(body.content||"").trim();
+    if (current.qr_type !== "dynamic" && content !== current.content) return fail("Static QR content cannot be changed. Create a new QR code for different content.");
     if (!content || content.length > 2048) return fail("QR content is required and must be under 2,048 characters.");
     if (current.qr_type === "dynamic") { try { const u=new URL(content); if(!["http:","https:"].includes(u.protocol)) throw new Error(); } catch { return fail("Dynamic QR destinations must be valid HTTP or HTTPS URLs."); } }
     if (body.campaign_id) { const c=await env.DB.prepare("SELECT id FROM campaigns WHERE id=? AND user_id=?").bind(body.campaign_id,user.id).first(); if(!c)return fail("Selected campaign does not belong to this account."); }
