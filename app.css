@@ -353,3 +353,10 @@
 .auth-page .qr-edit-dialog h2{margin:5px 0;font-size:20px}
 @media(max-width:760px){.auth-page .qr-create-form{grid-template-columns:1fr}.auth-page .qr-create-form .qr-content-field,.auth-page .qr-create-form .qr-form-row{grid-column:auto}.auth-page .qr-create-form .qr-form-row{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:420px){.auth-page .qr-create-form .qr-form-row{grid-template-columns:1fr 1fr}.auth-page .qr-create-form .qr-form-row label:first-child{grid-column:1/-1}}
+
+.auth-page .qr-analytics-content{display:grid;gap:9px;margin-top:14px}
+.auth-page .qr-analytics-total{margin:0;padding:14px;border-radius:9px;background:#EAE2D2;color:#172B35;font-size:18px;font-weight:800}
+.auth-page .qr-scan-row{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid #E5DCCB}
+.auth-page .qr-scan-row strong{font-size:11px}
+.auth-page .qr-scan-row small{font-size:9px;color:#716F68;overflow-wrap:anywhere}
+.auth-page .qr-edit-dialog textarea:disabled{background:#F1EBDD;color:#716F68;opacity:1}
