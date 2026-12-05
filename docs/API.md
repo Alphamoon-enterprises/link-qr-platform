@@ -56,7 +56,7 @@ These endpoints are used by the Smolr dashboard and require a signed-in Google s
 - `GET /api/me` — current profile.
 - `GET|POST /api/links` — list and create links.
 - `PATCH|DELETE /api/links/:id` — update or delete an owned link.
-- `GET|POST /api/qr` — list and save QR records.
+- `GET|POST /api/qr` — list and save QR records.\n- `DELETE /api/qr/:id` — delete an owned QR record.
 - `GET|POST /api/keys` — list and create API keys.
 - `DELETE /api/keys/:id` — revoke an API key.
 - `GET /api/analytics/summary` — account link and click totals.
