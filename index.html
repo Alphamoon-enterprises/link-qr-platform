@@ -374,6 +374,48 @@ body.dark .hero-shortener{background:rgba(26,34,48,.97);border-color:#2a3342}
   .hero-shortener{width:100%;max-width:560px}
 }
 
+
+/* Final hero spacing system: one consistent inset on all four sides. */
+.hero{
+  padding:clamp(24px,5vw,58px);
+  border:0;
+  border-radius:12px;
+  overflow:hidden;
+}
+.hero-content,
+.hero-shortener{
+  width:100%;
+  max-width:760px;
+  margin-left:0;
+}
+.lead{
+  width:100%;
+  max-width:470px;
+  margin:0;
+}
+.hero-shortener{
+  margin-top:30px;
+  margin-bottom:0;
+  padding:22px;
+}
+.hero-shortener .preview-head{
+  width:100%;
+  max-width:none;
+  margin-bottom:18px;
+}
+@media(max-width:760px){
+  .hero{
+    padding:20px;
+    border-radius:8px;
+  }
+  .hero-content,
+  .hero-shortener{max-width:none}
+  .hero-shortener{
+    margin-top:20px;
+    padding:18px;
+  }
+}
+
 </style>
 </head>
 <body><div class="shell">
