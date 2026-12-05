@@ -24,7 +24,7 @@ function renderGoogle(){
   else window.addEventListener("resize",mountButton);
  },150);
 }
-async function showDashboard(){ $("authCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("userLabel").textContent=currentUser.name+" · "+currentUser.email;await Promise.all([loadLinks(),loadKeys(),loadStats(),loadQrCount(),loadOrganisation()])}
+async function showDashboard(){ $("authCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("userLabel").textContent=currentUser.name+" · "+currentUser.email;await Promise.all([loadLinks(),loadKeys(),loadStats(),loadQrCodes(),loadOrganisation()])}
 let groups=[],campaigns=[],allLinks=[];
 async function loadOrganisation(){
  const [g,c]=await Promise.all([api("/api/groups"),api("/api/campaigns")]);groups=g.data||[];campaigns=c.data||[];
@@ -104,7 +104,52 @@ async function deleteLink(link){
  catch(e){alert(e.message)}
 }
 async function loadStats(){try{const r=await api("/api/analytics/summary");$("linkCount").textContent=r.data.links||0;$("clickCount").textContent=r.data.clicks||0}catch{}}
-async function loadQrCount(){try{const r=await api("/api/qr");$("qrCount").textContent=r.data.length}catch{}}
+async function loadQrCodes(){
+ try{const r=await api("/api/qr");const items=r.data||[];$("qrCount").textContent=items.length;$("qrLibraryCount").textContent=items.length+" saved";renderQrCodes(items)}
+ catch(e){message("qrMessage",e.message,true)}
+}
+function renderQrCodes(items){
+ const library=$("qrLibrary");library.replaceChildren();
+ if(!items.length){const empty=document.createElement("p");empty.className="muted tiny";empty.textContent="No saved QR codes yet. Create your first one above.";library.append(empty);return}
+ for(const item of items){
+  const card=document.createElement("article");card.className="qr-library-card";
+  const preview=document.createElement("div");preview.className="qr-library-preview";
+  if(window.QRCode){try{new QRCode(preview,{text:item.content,width:112,height:112,colorDark:"#172B35",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.M})}catch{preview.textContent="Preview unavailable"}}
+  else preview.textContent="QR preview unavailable";
+  const details=document.createElement("div");details.className="qr-library-details";
+  const title=document.createElement("strong");title.textContent=item.label||"Untitled QR";
+  const content=document.createElement("p");content.textContent=item.content;content.title=item.content;
+  const meta=document.createElement("small");meta.textContent="Static QR · Created "+new Date(item.created_at).toLocaleDateString();
+  details.append(title,content,meta);
+  const actions=document.createElement("div");actions.className="qr-library-actions";
+  const download=document.createElement("button");download.type="button";download.className="btn secondary";download.textContent="Download";download.addEventListener("click",()=>downloadQrCard(preview,item));
+  const duplicate=document.createElement("button");duplicate.type="button";duplicate.className="btn secondary";duplicate.textContent="Duplicate";duplicate.addEventListener("click",()=>duplicateQr(item));
+  const remove=document.createElement("button");remove.type="button";remove.className="btn secondary";remove.textContent="Delete";remove.addEventListener("click",()=>deleteQr(item));
+  actions.append(download,duplicate,remove);card.append(preview,details,actions);library.append(card);
+ }
+}
+function downloadQrCard(preview,item){
+ const canvas=preview.querySelector("canvas"),img=preview.querySelector("img"),url=canvas?.toDataURL("image/png")||img?.src;
+ if(!url){message("qrMessage","QR image is not ready yet.",true);return}
+ const a=document.createElement("a");a.href=url;a.download=(item.label||"smolr-qr").trim().replace(/[^a-z0-9-_]+/gi,"-")+".png";document.body.append(a);a.click();a.remove();
+}
+async function duplicateQr(item){
+ try{await api("/api/qr",{method:"POST",body:JSON.stringify({content:item.content,label:(item.label||"QR code")+" copy"})});await loadQrCodes();message("qrMessage","QR code duplicated.")}
+ catch(e){message("qrMessage",e.message,true)}
+}
+async function deleteQr(item){
+ if(!confirm("Delete this saved QR code? This cannot be undone."))return;
+ try{await api("/api/qr/"+encodeURIComponent(item.id),{method:"DELETE"});await loadQrCodes();message("qrMessage","QR code deleted.")}
+ catch(e){message("qrMessage",e.message,true)}
+}
+$("qrCreateForm").addEventListener("submit",async e=>{
+ e.preventDefault();message("qrMessage","Saving QR code…");
+ try{
+  const content=$("qrContent").value.trim();if(!content)throw new Error("Enter a URL or text for your QR code.");
+  await api("/api/qr",{method:"POST",body:JSON.stringify({content,label:$("qrLabel").value.trim()})});
+  $("qrCreateForm").reset();await loadQrCodes();message("qrMessage","Static QR saved to your workspace.");
+ }catch(err){message("qrMessage",err.message,true)}
+});
 async function loadKeys(){const r=await api("/api/keys");$("keysList").innerHTML=r.data.map(k=>'<div class="key-row"><strong>'+escapeHtml(k.name)+'</strong> · '+escapeHtml(k.key_prefix)+'•••• · <span class="muted">Created '+new Date(k.created_at).toLocaleDateString()+'</span></div>').join("")||'<p class="muted tiny">No API keys created yet.</p>'}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("linkForm").addEventListener("submit",async e=>{
@@ -130,7 +175,7 @@ $("linkEditForm").addEventListener("submit",async e=>{
 });
 $("closeLinkEdit").addEventListener("click",()=>{$("linkEditDialog").close();editingLink=null});
 $("cancelLinkEdit").addEventListener("click",()=>{$("linkEditDialog").close();editingLink=null});
-$("refreshBtn").addEventListener("click",()=>Promise.all([loadLinks(),loadStats(),loadKeys(),loadQrCount(),loadOrganisation()]));
+$("refreshBtn").addEventListener("click",()=>Promise.all([loadLinks(),loadStats(),loadKeys(),loadQrCodes(),loadOrganisation()]));
 $("createGroupBtn").addEventListener("click",()=>createOrganisationItem("groups"));
 $("createCampaignBtn").addEventListener("click",()=>createOrganisationItem("campaigns"));
 $("logoutBtn").addEventListener("click",async()=>{await api("/api/auth/logout",{method:"POST",body:"{}"});location.reload()});
