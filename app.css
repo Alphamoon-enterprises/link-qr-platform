@@ -45,3 +45,49 @@
 .auth-legal a{color:var(--ink);font-weight:650;text-decoration:underline;text-underline-offset:2px}
 .auth-page .auth-footer{width:100%;text-align:center}
 @media(max-width:640px){.auth-main{padding:24px 0}.auth-card{padding:26px 22px}.auth-tagline{margin:14px 0 28px!important}.auth-intro{margin-bottom:22px}}
+
+
+/* Dashboard responsive layout — prevent intrinsic-width overflow on small screens. */
+.auth-main{width:100%;min-width:0}
+.dashboard{width:100%;max-width:100%;min-width:0}
+.dashboard *{min-width:0}
+.dashboard .welcome{gap:16px;flex-wrap:wrap}
+.dashboard .welcome>div{min-width:0;flex:1 1 220px}
+.dashboard .welcome h1{overflow-wrap:anywhere}
+.dashboard .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dashboard .stat-card{min-width:0}
+.dashboard .panel{width:100%;min-width:0}
+.dashboard .panel-head{gap:12px;flex-wrap:wrap}
+.dashboard .panel-head>div{min-width:0;flex:1 1 200px}
+.dashboard .link-form input,.dashboard .api-create input{min-width:0;max-width:100%}
+.dashboard .form-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dashboard .table-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.dashboard table{min-width:620px}
+.dashboard .api-create{flex-wrap:wrap}
+.dashboard .api-create input{flex:1 1 220px}
+.dashboard .dashboard-logo{display:block;width:124px;height:54px;max-width:100%;object-fit:contain;object-position:left center}
+@media(max-width:640px){
+  .auth-main{display:block;padding:20px 0}
+  .dashboard{padding:22px 0 40px}
+  .dashboard .welcome{align-items:flex-start;margin-bottom:18px}
+  .dashboard .welcome>div{flex-basis:100%}
+  .dashboard .welcome h1{font-size:clamp(28px,8vw,36px)}
+  .dashboard .stats{grid-template-columns:1fr;gap:10px}
+  .dashboard .stat-card{padding:16px}
+  .dashboard .panel{padding:16px}
+  .dashboard .form-row{grid-template-columns:1fr;gap:12px}
+  .dashboard .panel-head{align-items:flex-start}
+  .dashboard .panel-head>button{flex:0 0 auto}
+  .dashboard .api-create{flex-direction:column}
+  .dashboard .api-create input{width:100%;flex:auto}
+  .dashboard .dashboard-logo{width:116px;height:50px}
+  .auth-page .app-shell{padding-left:16px;padding-right:16px}
+  .auth-page .app-header{gap:12px}
+  .auth-page .back-link{white-space:nowrap;font-size:12px}
+}
+@media(max-width:360px){
+  .auth-page .app-shell{padding-left:12px;padding-right:12px}
+  .dashboard .panel{padding:13px}
+  .dashboard .dashboard-logo{width:108px;height:46px}
+  .auth-page .back-link{font-size:11px}
+}
