@@ -299,7 +299,7 @@ This section is the source of truth for project progress. Update it in the same 
 - [ ] Verify API key creation and authenticated API requests end-to-end.
 - [x] Implement dashboard controls for editing, pausing, resuming, expiry updates and deletion (production testing still pending).
 - [x] Add static QR record persistence and management from the dashboard QR Studio UI.
-- [ ] Implement dynamic QR token/redirect schema, scan attribution and dynamic QR workflows.
+- [x] Implement dynamic QR token/redirect schema, scan attribution and dashboard workflows on `feature/dynamic-qr-studio`; D1 migration and end-to-end verification pending.
 - [ ] Apply `migrations/0002_link_organisation.sql` to the production D1 database before using link groups/campaigns.
 - [x] Add account-scoped link groups and campaigns to the dashboard on `feature/link-organisation` (production migration pending).
 - [ ] Add richer analytics and date/device/referrer reports.
@@ -313,7 +313,7 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Next action / resume point
 
-**Resume here:** Visually verify the integrated lighthouse homepage and dashboard on mobile/desktop; run link and static QR create/edit/duplicate/delete flows against a test D1 database; then design dynamic QR redirects and complete PWA device verification. Keep production migrations and deployment separate until approved. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
+**Resume here:** Apply `migrations/0003_dynamic_qr.sql` after confirming `0002_link_organisation.sql` is applied in a test D1 database; test dynamic QR create/edit/pause/resume/scan analytics and static QR regression; visually verify on mobile/desktop. Keep production migrations and deployment separate until approved. Smolr Pages remains a proposed roadmap; keep billing on hold pending GST readiness.
 
 ### Progress log
 
@@ -323,7 +323,7 @@ This section is the source of truth for project progress. Update it in the same 
 | 2026-12-05 | PWA foundation | Added installable web app manifest, bee app icon, install prompt handler, offline service worker and fallback page; device verification pending |
 | 2026-12-05 | Developer API preview | Added a developer landing page that lists only current endpoints and labels playground, scopes, quotas and additional APIs as planned |
 | 2026-12-05 | Smolr Pages demo | Added a sample business-page preview clearly labelled as non-publishable and linked it from the dashboard |
-| 2026-12-05 | Static QR Studio foundation | Added saved static QR creation, previews, PNG download, duplication and owner-scoped deletion; dynamic QR remains a separate milestone |
+| 2026-12-05 | Static QR Studio foundation | Added saved static QR creation, previews, PNG download, duplication and owner-scoped deletion |\n| 2026-12-05 | Dynamic QR Studio | Added stable `/q/:token` redirects, editable destinations, pause/resume, campaign association, colour controls and scan attribution on `feature/dynamic-qr-studio`; migration and end-to-end verification pending |
 | 2026-12-05 | Link API query correction | Fixed duplicate SQL alias in link click-count query and included group/campaign IDs for the dashboard editor and filters |
 | 2026-12-05 | Dashboard experience layer | Added workspace navigation and clearly labelled QR Studio, Pages, Notifications and Plans previews with warm-paper styling on `feature/dashboard-experience`; visual verification pending |
 | 2026-12-05 | Link organisation foundation | Added group/campaign schema migration, owner-scoped API endpoints and dashboard selectors on `feature/link-organisation`; apply migration before testing |
