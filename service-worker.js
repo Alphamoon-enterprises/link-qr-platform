@@ -9,7 +9,7 @@ self.addEventListener("activate",event=>{
 self.addEventListener("fetch",event=>{
  const request=event.request,url=new URL(request.url);
  if(request.method!=="GET"||url.origin!==self.location.origin)return;
- if(url.pathname.startsWith("/api/")||url.pathname.startsWith("/s/"))return;
+ if(url.pathname.startsWith("/api/")||url.pathname.startsWith("/s/")||url.pathname.startsWith("/q/"))return;
  if(request.mode==="navigate"){
   event.respondWith(fetch(request).then(response=>{
    if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(request,copy))}
