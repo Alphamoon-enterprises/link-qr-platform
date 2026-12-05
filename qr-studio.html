@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Create and download QR codes for links and text with Smolr QR Studio. Generated privately in your browser.">
+<link rel="canonical" href="https://smolr.pages.dev/qr-studio.html">
+<title>QR Studio — Smolr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<style>
+:root{color-scheme:light;--ink:#252525;--muted:#64748B;--line:#E7E7E3;--yellow:#FFC928;--soft:#FFFDF7}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.shell{max-width:1160px;margin:auto;padding:0 clamp(20px,5vw,64px)}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #EFEFEA}
+.brand img{display:block;width:104px;height:44px;object-fit:contain;object-position:left center}
+nav{display:flex;gap:24px;align-items:center}nav a{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none}
+main{max-width:780px;margin:0 auto;padding:76px 0 100px}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:.08em;color:#8A6800;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,54px);letter-spacing:-.045em;line-height:1.08;margin:14px 0}
+.lead{font-size:15px;line-height:1.7;color:var(--muted);margin:0 0 30px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,32px);display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:center}
+label{display:block;font-size:12px;font-weight:700;margin:0 0 9px}
+input{width:100%;min-width:0;padding:14px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;outline:none}
+input:focus{border-color:#D4A900;box-shadow:0 0 0 3px #FFC92830}
+.actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+button,.button{border:1px solid var(--line);border-radius:8px;padding:13px 17px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.primary{background:var(--yellow);border-color:var(--yellow);color:#252525}.secondary{background:#fff;color:#252525}
+.preview{width:100%;aspect-ratio:1;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;padding:18px;background:#fff;overflow:hidden}
+.preview canvas,.preview img{display:block;width:100%!important;height:auto!important;max-width:194px!important;image-rendering:pixelated}
+.placeholder{font-size:11px;color:#9AA2AF;text-align:center;line-height:1.6}
+.hint{font-size:11px;color:var(--muted);line-height:1.6;margin:18px 0 0}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#252525;color:#fff;padding:11px 16px;border-radius:8px;font-size:12px;display:none}
+.toast.show{display:block}
+@media(max-width:640px){header{height:68px}nav{gap:14px}nav a:first-child{display:none}main{padding:52px 0 70px}.panel{grid-template-columns:1fr;gap:22px}.preview{max-width:260px;margin:auto}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a class="brand" href="/" aria-label="Smolr home"><img src="./assets/smolr-logo.webp" alt="Smolr"></a><nav><a href="/#tools">Tools</a><a href="/faq.html">FAQ</a><a href="/support.html">Support</a></nav></header>
+<main>
+<div class="eyebrow">SMOLR TOOL · QR STUDIO</div>
+<h1>Create QR codes, made simple.</h1>
+<p class="lead">Turn a URL or text into a crisp QR code. Generate and download it right in your browser — your destination is not uploaded.</p>
+<section class="panel" aria-label="QR code generator">
+<div>
+<label for="qrText">Destination URL or text</label>
+<input id="qrText" type="text" placeholder="https://example.com" autocomplete="url">
+<div class="actions"><button class="primary" id="generate" type="button">Generate QR</button><button class="secondary" id="download" type="button">Download PNG</button></div>
+<p class="hint" id="hint">Your QR code is generated locally in this browser. A quiet margin is included in downloaded images to help scanners read the code.</p>
+</div>
+<div class="preview" id="preview" aria-live="polite"><span class="placeholder">Your QR code<br>appears here</span></div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const el=id=>document.getElementById(id);
+let generated=false,timer;
+function toast(message){const t=el('toast');t.textContent=message;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),2400)}
+function makeQr(){const value=el('qrText').value.trim();if(!value){toast('Enter a URL or text first.');return false}if(!window.QRCode){toast('QR Studio is loading. Try again in a moment.');return false}el('preview').innerHTML='';new QRCode(el('preview'),{text:value,width:192,height:192,colorDark:'#191d25',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});generated=true;return true}
+el('generate').addEventListener('click',()=>{if(makeQr())toast('QR code generated.')});
+el('qrText').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(makeQr())toast('QR code generated.')}});
+el('download').addEventListener('click',()=>{const source=el('preview').querySelector('canvas')||el('preview').querySelector('img');if(!generated||!source){toast('Generate a QR code first.');return}
+const save=image=>{const quiet=24,w=image.naturalWidth||image.width,h=image.naturalHeight||image.height,out=document.createElement('canvas');out.width=w+quiet*2;out.height=h+quiet*2;const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(image,quiet,quiet,w,h);const a=document.createElement('a');a.href=out.toDataURL('image/png');a.download='smolr-qr.png';document.body.appendChild(a);a.click();a.remove();toast('QR code downloaded with a clear margin.')};
+if(source instanceof HTMLCanvasElement)save(source);else if(source.complete&&source.naturalWidth)save(source);else source.addEventListener('load',()=>save(source),{once:true});
+});
+</script>
+</body>
+</html>
