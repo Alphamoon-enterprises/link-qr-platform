@@ -237,14 +237,11 @@ body.dark .hero{
 }
 
 
-/* Hero composition: introduction and quick-link form share one hero section. */
+/* Hero composition: introduction + benefit stats, with the URL form in its own section. */
 .hero{
   min-height:0;
-  padding:clamp(64px,7vw,92px) 0 56px;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:36px;
+  padding:clamp(64px,7vw,92px) 0 52px;
+  display:block;
   background-image:
     linear-gradient(90deg,#fff 0%,rgba(255,255,255,.98) 34%,rgba(255,255,255,.78) 53%,rgba(255,255,255,.08) 82%),
     linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 24%),
@@ -254,24 +251,24 @@ body.dark .hero{
   background-size:100% 100%,100% 100%,auto 100%;
 }
 .hero-content{width:min(760px,100%);max-width:760px}
-.hero-link-preview{
+.hero .mini-stats{
   width:min(760px,100%);
+  margin-top:34px;
+}
+.quick-link-section{padding:0 0 52px}
+.quick-link-section .preview{
+  max-width:760px;
   margin:0;
   padding:22px;
-  background:rgba(255,255,255,.96);
+  background:rgba(255,255,255,.98);
   border:1px solid #E7E7E3;
   border-radius:12px;
   box-shadow:0 12px 36px rgba(37,37,37,.06);
-  backdrop-filter:blur(5px);
 }
-.hero-link-preview .preview-head{margin-bottom:18px}
-@media(max-width:900px) and (min-width:761px){
-  .hero{gap:32px}
-}
+.quick-link-section .preview-head{margin-bottom:18px}
 @media(max-width:760px){
   .hero{
-    gap:30px;
-    padding:38px 0 44px;
+    padding:38px 0 38px;
     background-image:
       linear-gradient(180deg,#fff 0%,rgba(255,255,255,.97) 44%,rgba(255,255,255,.78) 66%,rgba(255,255,255,.24) 100%),
       url('./assets/lighthouse-hero.webp');
@@ -279,7 +276,9 @@ body.dark .hero{
     background-size:100% 100%,100% auto;
   }
   .hero-content{width:100%;max-width:560px}
-  .hero-link-preview{width:100%;padding:18px}
+  .hero .mini-stats{width:100%;margin-top:28px}
+  .quick-link-section{padding:0 0 42px}
+  .quick-link-section .preview{max-width:none;padding:18px}
 }
 body.dark .hero{
   background-image:
@@ -307,14 +306,19 @@ body.dark .hero{
  <p class="lead">Shorten long URLs, create QR codes, and share smarter — all in one simple platform.</p>
  <div class="hero-actions"><a class="btn secondary" href="#tools" style="text-decoration:none">Explore tools ↓</a></div>
 </div>
-<div class="preview hero-link-preview" id="quickLink" aria-label="Shorten a link">
+<div class="mini-stats" aria-label="Smolr benefits">
+ <div class="stat"><b>Free</b><span>No signup to explore</span></div>
+ <div class="stat"><b>Fast</b><span>Simple workflow</span></div>
+ <div class="stat"><b>QR</b><span>Built-in studio</span></div>
+</div>
+</section>
 
-  <div class="preview-head"><strong>Shorten a link</strong></div>
-  <label class="field-label" for="longUrl">Paste your long URL</label>
-  <div class="url-row"><input id="longUrl" type="url" placeholder="https://your-long-link.com/..." autocomplete="url"><button class="btn primary" id="shortenBtn">Shorten URL →</button></div>
-  <div class="result" id="shortResult"><small>Your live short link</small><div class="result-line"><strong id="shortValue"></strong><button class="btn secondary" id="copyPreview" type="button">Copy</button></div><div class="result-actions"><button class="btn primary" id="createDestinationQr" type="button">Create destination QR ↘</button></div></div>
-  <div class="mini-stats"><div class="stat"><b>Free</b><span>No signup to explore</span></div><div class="stat"><b>Fast</b><span>Simple workflow</span></div><div class="stat"><b>QR</b><span>Built-in studio</span></div></div>
-
+<section class="quick-link-section" aria-label="Shorten a link">
+<div class="preview" id="quickLink">
+ <div class="preview-head"><strong>Shorten a link</strong></div>
+ <label class="field-label" for="longUrl">Paste your long URL</label>
+ <div class="url-row"><input id="longUrl" type="url" placeholder="https://your-long-link.com/..." autocomplete="url"><button class="btn primary" id="shortenBtn">Shorten URL →</button></div>
+ <div class="result" id="shortResult"><small>Your live short link</small><div class="result-line"><strong id="shortValue"></strong><button class="btn secondary" id="copyPreview" type="button">Copy</button></div><div class="result-actions"><button class="btn primary" id="createDestinationQr" type="button">Create destination QR ↘</button></div></div>
 </div>
 </section>
 
