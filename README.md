@@ -243,6 +243,9 @@ This section is the source of truth for project progress. Update it in the same 
 
 ### Current status
 
+- [x] Add a PWA manifest, Smolr app icon, install prompt handling, root-scoped service worker and branded offline fallback.
+- [ ] Verify installability and offline behaviour on Android Chrome and iOS Safari; confirm cached shell never caches API or redirect responses.
+
 - [x] Add the Smolr developer API preview page with a clear distinction between implemented API v1 endpoints and roadmap items.
 
 - [x] Add a clearly labelled Smolr Pages demo preview and link it from the dashboard; publishing remains unavailable.
@@ -311,6 +314,7 @@ This section is the source of truth for project progress. Update it in the same 
 ### Progress log
 
 | 2026-12-05 | Link workspace controls | Added link search and filters, edit dialog for group/campaign/expiry, create-time expiry validation and duplicate action on `feature/dashboard-experience`; test-D1 verification pending |
+| 2026-12-05 | PWA foundation | Added installable web app manifest, bee app icon, install prompt handler, offline service worker and fallback page; device verification pending |
 | 2026-12-05 | Developer API preview | Added a developer landing page that lists only current endpoints and labels playground, scopes, quotas and additional APIs as planned |
 | 2026-12-05 | Smolr Pages demo | Added a sample business-page preview clearly labelled as non-publishable and linked it from the dashboard |
 | 2026-12-05 | Static QR Studio foundation | Added saved static QR creation, previews, PNG download, duplication and owner-scoped deletion; dynamic QR remains a separate milestone |
