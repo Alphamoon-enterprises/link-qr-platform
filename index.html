@@ -345,6 +345,35 @@ body.dark .hero-shortener{background:rgba(26,34,48,.97);border-color:#2a3342}
       url('./assets/lighthouse-hero.webp');
   }
 }
+
+/* Final hero refinement: aligned wrapper, consistent text width, soft corners. */
+.hero{
+  border:0;
+  border-radius:12px;
+  overflow:hidden;
+  padding-bottom:clamp(20px,5vw,64px);
+}
+.hero-content,
+.hero-shortener{
+  width:min(760px,100%);
+  max-width:760px;
+}
+.lead,
+.hero-shortener .preview-head{
+  width:100%;
+  max-width:470px;
+}
+.lead{margin-bottom:0}
+.hero-shortener{
+  margin-left:0;
+  margin-bottom:0;
+}
+@media(max-width:760px){
+  .hero{border-radius:8px;padding-bottom:20px}
+  .hero-content,
+  .hero-shortener{width:100%;max-width:560px}
+}
+
 </style>
 </head>
 <body><div class="shell">
