@@ -91,3 +91,24 @@
   .dashboard .dashboard-logo{width:108px;height:46px}
   .auth-page .back-link{font-size:11px}
 }
+
+
+/* Authentication footer — shared Smolr identity and bee wordplay. */
+.auth-page .auth-footer{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  width:100%;margin-top:auto;padding:26px 0 30px;
+  border-top:1px solid var(--line);text-align:center;
+}
+.auth-footer-brand{display:inline-flex;align-items:center;text-decoration:none}
+.auth-footer-logo{display:block;width:112px;height:48px;max-width:100%;object-fit:contain}
+.auth-footer-tagline{margin:0;color:var(--ink);font-size:14px;font-weight:750;letter-spacing:-.2px}
+.auth-footer-credit{margin:0;color:var(--muted);font-size:12px}
+.auth-footer-credit strong{color:var(--ink)}
+.auth-footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.auth-footer-links a{color:var(--ink);font-size:12px;font-weight:650;text-decoration:none}
+.auth-footer-copyright{margin:2px 0 0;color:var(--muted);font-size:11px}
+@media(max-width:640px){
+ .auth-page .auth-footer{gap:9px;padding:22px 0 26px}
+ .auth-footer-logo{width:104px;height:44px}
+ .auth-footer-links{gap:14px}
+}
